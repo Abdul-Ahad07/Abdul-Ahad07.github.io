@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MILI AI — Your Smart AI Voice Assistant</title>
+<meta name="description" content="MILI AI is a smart voice assistant for Android. Talk to her, and she controls your phone — calls, WhatsApp, reminders, alarms, apps and more.">
+<style>
+:root{--c:#19d3ff;--bg:#04091a;--card:rgba(12,32,74,.55);--line:rgba(25,211,255,.35);--text:#e8f6ff;--muted:#8fb4d4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(120% 70% at 50% 0,#0b2a66 0%,#04091a 55%,#02040c 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:var(--c);text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(4,9,26,.72);border-bottom:1px solid rgba(25,211,255,.18)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;letter-spacing:4px;font-size:18px;color:#fff;text-shadow:0 0 14px var(--c)}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{font-size:13px;color:#a9cbe6}
+nav a:hover{color:var(--c)}
+.hero{text-align:center;padding:56px 0 30px}
+.orb{width:190px;height:190px;margin:0 auto 22px;position:relative;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(25,211,255,.22),rgba(4,9,26,.1) 60%);box-shadow:0 0 60px rgba(25,211,255,.35),inset 0 0 40px rgba(25,211,255,.2);border:1px solid rgba(25,211,255,.45)}
+.orb::before,.orb::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(25,211,255,.5)}
+.orb::before{inset:-14px;border-style:dashed;animation:spin 16s linear infinite}
+.orb::after{inset:14px;border-color:rgba(47,107,255,.55);animation:spin 9s linear infinite reverse}
+.orb span{font-size:44px;font-weight:800;letter-spacing:3px;color:#fff;text-shadow:0 0 22px var(--c)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(30px,6vw,48px);letter-spacing:2px;line-height:1.15}
+.hero h1 span{color:var(--c);text-shadow:0 0 22px rgba(25,211,255,.55)}
+.hero p.sub{color:var(--muted);margin:12px auto 24px;max-width:620px;font-size:16px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:14px;font-weight:700;font-size:15px;border:1px solid var(--line);color:#fff;background:rgba(25,211,255,.14);transition:.2s}
+.btn:hover{background:rgba(25,211,255,.28);box-shadow:0 0 22px rgba(25,211,255,.35)}
+.btn.primary{background:linear-gradient(135deg,#19d3ff,#2f6bff);border-color:transparent;color:#03102a}
+.btn.primary:hover{box-shadow:0 0 28px rgba(25,211,255,.6)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 10px}
+.stat{padding:16px 10px;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stat b{display:block;font-size:24px;color:var(--c)}
+.stat small{color:var(--muted);font-size:12px}
+section{padding:44px 0}
+h2{font-size:26px;margin-bottom:8px}
+h2 .dot{color:var(--c)}
+.lead{color:var(--muted);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.card h3{font-size:16px;margin-bottom:6px;color:#fff}
+.card p{font-size:13.5px;color:var(--muted)}
+.card .ico{font-size:22px;display:block;margin-bottom:8px}
+.dlbox{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:24px;text-align:center}
+.dlbox h3{font-size:20px;margin-bottom:4px}
+.dlbox .meta{color:var(--muted);font-size:13px;margin-bottom:16px}
+.steps{counter-reset:s;list-style:none;margin-top:20px;text-align:left;max-width:640px;margin-left:auto;margin-right:auto}
+.steps li{position:relative;padding:10px 0 10px 42px;font-size:14px;color:#cfe6f7;border-bottom:1px dashed rgba(25,211,255,.15)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(25,211,255,.2);border:1px solid var(--line);color:var(--c);font-weight:700;font-size:13px}
+.warn{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);color:#ffd98a;font-size:13px;text-align:left}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;flex-direction:column}
+.plan h3{font-size:18px}
+.plan .price{font-size:26px;font-weight:800;color:var(--c);margin:8px 0 2px}
+.plan .per{color:var(--muted);font-size:12px;margin-bottom:12px}
+.plan ul{list-style:none;margin:0 0 16px;font-size:13.5px;color:#cfe6f7}
+.plan li{padding:4px 0}
+.plan li::before{content:"✓ ";color:var(--c)}
+.plan .btn{margin-top:auto;text-align:center}
+.plan.best{border-color:var(--c);box-shadow:0 0 30px rgba(25,211,255,.22)}
+.plan .tag{display:inline-block;font-size:11px;letter-spacing:1px;color:#03102a;background:var(--c);padding:2px 8px;border-radius:20px;margin-bottom:8px;font-weight:700}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.link{display:block;padding:16px;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--card);color:#fff;font-size:14px}
+.link:hover{border-color:var(--c)}
+footer{border-top:1px solid rgba(25,211,255,.15);padding:26px 0 40px;color:var(--muted);font-size:12.5px;text-align:center}
+footer a{color:#a9cbe6}
+.policy{font-size:13.5px;color:#cfe6f7}
+.policy h3{margin:18px 0 6px;font-size:15px;color:#fff}
+.policy p{margin-bottom:8px}
+@media(max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .links{grid-template-columns:repeat(2,1fr)}
+  nav{gap:10px}
+  nav a{font-size:12px}
+  header .wrap{height:auto;padding:10px 0;flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">MILI AI</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#pro">MILI AI PRO</a>
+      <a href="#community">Community</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="orb"><span>MILI</span></div>
+    <h1>Meet <span>MILI AI</span></h1>
+    <p class="sub">Your smart AI voice assistant for Android. Talk to her — she can open apps, call contacts, send WhatsApp messages and calls, set alarms and reminders, and much more.</p>
+    <div class="btns">
+      <a class="btn primary" href="#download">Download Free APK</a>
+      <a class="btn" href="#pro">MILI AI PRO</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>106</b><small>languages</small></div>
+      <div class="stat"><b>30</b><small>voices</small></div>
+      <div class="stat"><b>17</b><small>phone tools</small></div>
+      <div class="stat"><b>7 days</b><small>memory</small></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>What MILI can do<span class="dot">.</span></h2>
+    <p class="lead">Real-time voice conversation, powered by Gemini Live.</p>
+    <div class="grid">
+      <div class="card"><span class="ico">🎙️</span><h3>Voice conversation</h3><p>Talk naturally in Hindi, Urdu, English or 100+ other languages. She answers in voice.</p></div>
+      <div class="card"><span class="ico">📱</span><h3>Phone control</h3><p>Open apps, call contacts, flashlight, volume, alarms, timers, phone settings, websites.</p></div>
+      <div class="card"><span class="ico">💬</span><h3>WhatsApp</h3><p>Prepare WhatsApp or SMS messages, and start WhatsApp voice or video calls.</p></div>
+      <div class="card"><span class="ico">⏰</span><h3>Reminders &amp; routines</h3><p>Reminders, daily tasks, battery-low and charging alerts, start on phone boot.</p></div>
+      <div class="card"><span class="ico">🧠</span><h3>Memory</h3><p>She remembers the last 7 days of your conversations and can tell you what you talked about.</p></div>
+      <div class="card"><span class="ico">⌨️</span><h3>Chat mode</h3><p>No voice? Type your message in the Chat tab and she replies.</p></div>
+      <div class="card"><span class="ico">🗣️</span><h3>30 voices</h3><p>Female and male voices — pick the one you like from Settings.</p></div>
+      <div class="card"><span class="ico">🌙</span><h3>Background working</h3><p>She keeps working in the background for a limited time after you leave the app.</p></div>
+      <div class="card"><span class="ico">👤</span><h3>Your character</h3><p>Set her name, gender, your own name, and the language she should reply in.</p></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Download MILI AI — Free<span class="dot">.</span></h2>
+    <p class="lead">The free version. Install directly — no Play Store needed.</p>
+    <div class="dlbox">
+      <h3>MILI AI V5</h3>
+      <div class="meta">APK · 4.1 MB · Version 1.2 · Android 5.1+</div>
+      <a class="btn primary" href="downloads/MILI-AI-V5.apk" download>Download APK</a>
+      <ol class="steps">
+        <li>Tap <b>Download APK</b> and wait for the file to finish downloading.</li>
+        <li>Open the downloaded file. If Android asks, allow <b>Install unknown apps</b> for your browser.</li>
+        <li>If Play Protect shows a warning, tap <b>More details → Install anyway</b> (the app is safe, it is just not from the Play Store).</li>
+        <li>Open MILI AI, allow the permissions, then go to <b>Settings → Gemini API Keys</b> and add your free API key (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>).</li>
+      </ol>
+      <div class="warn">Note: MILI needs your own free Gemini API key to work. In Settings tap <b>Get Free Api Key</b> to get one.</div>
+    </div>
+  </section>
+
+  <section id="pro">
+    <h2>MILI AI PRO<span class="dot">.</span></h2>
+    <p class="lead">The paid version — no limits, lifetime memory, and more features.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Monthly</h3>
+        <div class="price">Ask on WhatsApp</div>
+        <div class="per">1 month access</div>
+        <ul>
+          <li>Unlimited reminders &amp; daily tasks</li>
+          <li>Unlimited background working</li>
+          <li>Lifetime memory</li>
+          <li>All PRO features</li>
+        </ul>
+        <a class="btn" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20to%20buy%20MILI%20AI%20PRO%20(Monthly)" target="_blank" rel="noopener">Buy Monthly</a>
+      </div>
+      <div class="plan best">
+        <span class="tag">BEST VALUE</span>
+        <h3>Yearly</h3>
+        <div class="price">Ask on WhatsApp</div>
+        <div class="per">12 months access</div>
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>Save more than monthly</li>
+          <li>Priority support</li>
+          <li>All future updates</li>
+        </ul>
+        <a class="btn primary" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20to%20buy%20MILI%20AI%20PRO%20(Yearly)" target="_blank" rel="noopener">Buy Yearly</a>
+      </div>
+      <div class="plan">
+        <h3>Lifetime</h3>
+        <div class="price">Ask on WhatsApp</div>
+        <div class="per">one time payment</div>
+        <ul>
+          <li>Everything in Yearly</li>
+          <li>One payment, forever</li>
+          <li>All future PRO features</li>
+        </ul>
+        <a class="btn" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20to%20buy%20MILI%20AI%20PRO%20(Lifetime)" target="_blank" rel="noopener">Buy Lifetime</a>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:18px">How it works: tap a plan → message us on WhatsApp → pay → you get an <b>activation code</b> for your phone. The app is locked until you enter the code.</div>
+  </section>
+
+  <section id="community">
+    <h2>Join the community<span class="dot">.</span></h2>
+    <div class="links">
+      <a class="link" href="https://whatsapp.com/channel/0029VbE8JmxG3R3rg39P8N3V" target="_blank" rel="noopener">WhatsApp Channel</a>
+      <a class="link" href="https://www.tiktok.com/@mili.ai.pro.01" target="_blank" rel="noopener">TikTok</a>
+      <a class="link" href="https://t.me/ueqCwyKxZHxhNTdk" target="_blank" rel="noopener">Telegram Group</a>
+      <a class="link" href="https://www.facebook.com/share/1CyzaE45NH/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy Policy<span class="dot">.</span></h2>
+    <div class="card policy">
+      <p>MILI AI works on your phone. Your conversations are saved on your device (the last 7 days) and are used to give MILI her memory.</p>
+      <h3>What we use</h3>
+      <p>Voice and text are sent to Google's Gemini API to generate replies. Your Gemini API key is stored only on your phone.</p>
+      <h3>Permissions</h3>
+      <p>Microphone (to hear you), Contacts and Phone (to call contacts by name), Notifications (for reminders), and Storage for the app's data.</p>
+      <h3>What we don't do</h3>
+      <p>We do not collect, sell or share your personal data. There is no account and no server of ours — everything stays on your device.</p>
+      <h3>Contact</h3>
+      <p>Questions? WhatsApp: <a href="https://wa.me/923056217647" target="_blank" rel="noopener">+92 305 6217647</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>MILI AI — made with ♥ by Rose Digital</p>
+    <p style="margin-top:6px"><a href="#download">Download</a> · <a href="#pro">MILI AI PRO</a> · <a href="#community">Community</a> · <a href="#privacy">Privacy</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
