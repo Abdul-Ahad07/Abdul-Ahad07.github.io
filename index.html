@@ -4,96 +4,210 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MILI AI — Your Smart AI Voice Assistant</title>
-<meta name="description" content="MILI AI is a smart voice assistant for Android. Talk to her, and she controls your phone — calls, WhatsApp, reminders, alarms, apps and more.">
+<meta name="description" content="MILI AI is a smart voice assistant for Android. Talk to her and she controls your phone — calls, WhatsApp, reminders, alarms, apps and more.">
+<meta name="theme-color" content="#04091a">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MILI AI — Your Smart AI Voice Assistant">
+<meta property="og:description" content="Talk to her and she controls your phone. Free APK for Android.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--c:#19d3ff;--bg:#04091a;--card:rgba(12,32,74,.55);--line:rgba(25,211,255,.35);--text:#e8f6ff;--muted:#8fb4d4}
+:root{--c:#19d3ff;--c2:#2f6bff;--bg:#04091a;--card:rgba(12,32,74,.55);--line:rgba(25,211,255,.35);--text:#e8f6ff;--muted:#8fb4d4}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:radial-gradient(120% 70% at 50% 0,#0b2a66 0%,#04091a 55%,#02040c 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
 a{color:var(--c);text-decoration:none}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(4,9,26,.72);border-bottom:1px solid rgba(25,211,255,.18)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+
+/* scroll progress */
+#sp{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--c),var(--c2));z-index:99;box-shadow:0 0 12px var(--c)}
+
+/* star field + grid floor */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.gridfloor{position:fixed;left:0;right:0;bottom:0;height:45vh;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(25,211,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(25,211,255,.16) 1px,transparent 1px);
+  background-size:46px 46px;
+  transform:perspective(420px) rotateX(62deg);transform-origin:bottom center;
+  mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent)}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(25,211,255,.16),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
+
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(4,9,26,.72);border-bottom:1px solid rgba(25,211,255,.18)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;letter-spacing:4px;font-size:18px;color:#fff;text-shadow:0 0 14px var(--c)}
+.logo{font-weight:800;letter-spacing:4px;font-size:18px;color:#fff;text-shadow:0 0 14px var(--c);display:flex;align-items:center;gap:8px}
+.logo img{width:28px;height:28px;border-radius:8px}
 nav{display:flex;gap:16px;flex-wrap:wrap}
 nav a{font-size:13px;color:#a9cbe6}
 nav a:hover{color:var(--c)}
-.hero{text-align:center;padding:56px 0 30px}
-.orb{width:190px;height:190px;margin:0 auto 22px;position:relative;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(25,211,255,.22),rgba(4,9,26,.1) 60%);box-shadow:0 0 60px rgba(25,211,255,.35),inset 0 0 40px rgba(25,211,255,.2);border:1px solid rgba(25,211,255,.45)}
+
+/* hero */
+.hero{text-align:center;padding:52px 0 26px}
+.orb{width:190px;height:190px;margin:0 auto 22px;position:relative;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 45%,rgba(25,211,255,.22),rgba(4,9,26,.1) 60%);
+  box-shadow:0 0 60px rgba(25,211,255,.35),inset 0 0 40px rgba(25,211,255,.2);
+  border:1px solid rgba(25,211,255,.45);animation:breathe 3.4s ease-in-out infinite}
 .orb::before,.orb::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(25,211,255,.5)}
 .orb::before{inset:-14px;border-style:dashed;animation:spin 16s linear infinite}
 .orb::after{inset:14px;border-color:rgba(47,107,255,.55);animation:spin 9s linear infinite reverse}
-.orb span{font-size:44px;font-weight:800;letter-spacing:3px;color:#fff;text-shadow:0 0 22px var(--c)}
+.orb span{font-size:44px;font-weight:800;letter-spacing:3px;color:#fff;text-shadow:0 0 22px var(--c);animation:letterin .9s ease both}
+.orb span:nth-child(2){animation-delay:.08s}.orb span:nth-child(3){animation-delay:.16s}.orb span:nth-child(4){animation-delay:.24s}
+@keyframes letterin{from{opacity:0;filter:blur(12px);transform:scale(1.3)}to{opacity:1;filter:blur(0);transform:scale(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{box-shadow:0 0 90px rgba(25,211,255,.5),inset 0 0 55px rgba(25,211,255,.3);transform:scale(1.03)}}
+.wave{display:flex;justify-content:center;align-items:center;gap:4px;height:36px;margin:0 auto 16px}
+.wave i{display:block;width:4px;border-radius:3px;background:linear-gradient(var(--c),var(--c2));animation:wv 1.1s ease-in-out infinite}
+@keyframes wv{0%,100%{height:6px;opacity:.5}50%{height:30px;opacity:1}}
 .hero h1{font-size:clamp(30px,6vw,48px);letter-spacing:2px;line-height:1.15}
 .hero h1 span{color:var(--c);text-shadow:0 0 22px rgba(25,211,255,.55)}
-.hero p.sub{color:var(--muted);margin:12px auto 24px;max-width:620px;font-size:16px}
+.tw{min-height:54px;color:var(--muted);margin:10px auto 20px;max-width:640px;font-size:16px}
+.tw .cur{display:inline-block;width:8px;height:18px;background:var(--c);margin-left:3px;animation:blink .8s steps(1) infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-block;padding:13px 26px;border-radius:14px;font-weight:700;font-size:15px;border:1px solid var(--line);color:#fff;background:rgba(25,211,255,.14);transition:.2s}
-.btn:hover{background:rgba(25,211,255,.28);box-shadow:0 0 22px rgba(25,211,255,.35)}
+.btn:hover{background:rgba(25,211,255,.28);box-shadow:0 0 22px rgba(25,211,255,.35);transform:translateY(-2px)}
 .btn.primary{background:linear-gradient(135deg,#19d3ff,#2f6bff);border-color:transparent;color:#03102a}
 .btn.primary:hover{box-shadow:0 0 28px rgba(25,211,255,.6)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 10px}
 .stat{padding:16px 10px;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .stat b{display:block;font-size:24px;color:var(--c)}
 .stat small{color:var(--muted);font-size:12px}
+
+/* marquee */
+.marq{overflow:hidden;border-top:1px solid rgba(25,211,255,.16);border-bottom:1px solid rgba(25,211,255,.16);padding:10px 0;margin:26px 0 0;white-space:nowrap}
+.marq div{display:inline-block;animation:marq 26s linear infinite}
+.marq span{margin:0 18px;font-size:13px;color:#9dc6e4;letter-spacing:1px}
+.marq span::before{content:"✦ ";color:var(--c)}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
 section{padding:44px 0}
 h2{font-size:26px;margin-bottom:8px}
 h2 .dot{color:var(--c)}
 .lead{color:var(--muted);margin-bottom:22px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.card{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:transform .25s,box-shadow .25s}
+.card:hover{box-shadow:0 12px 34px rgba(25,211,255,.16)}
 .card h3{font-size:16px;margin-bottom:6px;color:#fff}
 .card p{font-size:13.5px;color:var(--muted)}
 .card .ico{font-size:22px;display:block;margin-bottom:8px}
-.dlbox{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:24px;text-align:center}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* try a command */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.chips{display:flex;flex-direction:column;gap:10px}
+.chip{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#dff1ff;font-size:14px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--c);background:rgba(25,211,255,.16)}
+.bubblebox{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px;min-height:190px;display:flex;flex-direction:column;gap:10px}
+.bub{padding:10px 14px;border-radius:14px;font-size:14px;max-width:92%}
+.bub.u{align-self:flex-end;background:rgba(25,211,255,.22);border:1px solid rgba(25,211,255,.5)}
+.bub.a{align-self:flex-start;background:rgba(8,28,70,.7);border:1px solid rgba(25,211,255,.35)}
+.bub.typing::after{content:"▍";animation:blink .8s steps(1) infinite}
+
+/* phone mockup */
+.mockwrap{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+.phone{width:270px;border-radius:36px;padding:10px;border:2px solid rgba(25,211,255,.5);background:#050d20;box-shadow:0 0 60px rgba(25,211,255,.25)}
+.phone img{width:100%;display:block;border-radius:26px}
+.dlbox{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:24px;text-align:center;flex:1;min-width:280px}
 .dlbox h3{font-size:20px;margin-bottom:4px}
 .dlbox .meta{color:var(--muted);font-size:13px;margin-bottom:16px}
-.steps{counter-reset:s;list-style:none;margin-top:20px;text-align:left;max-width:640px;margin-left:auto;margin-right:auto}
+.steps{counter-reset:s;list-style:none;margin-top:20px;text-align:left}
 .steps li{position:relative;padding:10px 0 10px 42px;font-size:14px;color:#cfe6f7;border-bottom:1px dashed rgba(25,211,255,.15)}
 .steps li:last-child{border-bottom:0}
 .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(25,211,255,.2);border:1px solid var(--line);color:var(--c);font-weight:700;font-size:13px}
 .warn{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);color:#ffd98a;font-size:13px;text-align:left}
+
+/* offer + counter */
+.offerbar{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px;margin-bottom:18px}
+.offerbar .top{display:flex;justify-content:space-between;font-size:13px;color:#cfe6f7;margin-bottom:8px;gap:10px;flex-wrap:wrap}
+.offerbar .top b{color:var(--c)}
+.bar{height:10px;border-radius:8px;background:rgba(25,211,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--c2));box-shadow:0 0 14px var(--c);transition:width 1.2s ease}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.plan{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;flex-direction:column}
+.plan{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;flex-direction:column;position:relative}
 .plan h3{font-size:18px}
-.plan .price{font-size:26px;font-weight:800;color:var(--c);margin:8px 0 2px}
+.plan .old{color:#7c9ab5;text-decoration:line-through;font-size:15px;margin-top:8px}
+.plan .price{font-size:30px;font-weight:800;color:var(--c);margin:0 0 2px}
 .plan .per{color:var(--muted);font-size:12px;margin-bottom:12px}
 .plan ul{list-style:none;margin:0 0 16px;font-size:13.5px;color:#cfe6f7}
 .plan li{padding:4px 0}
 .plan li::before{content:"✓ ";color:var(--c)}
 .plan .btn{margin-top:auto;text-align:center}
 .plan.best{border-color:var(--c);box-shadow:0 0 30px rgba(25,211,255,.22)}
-.plan .tag{display:inline-block;font-size:11px;letter-spacing:1px;color:#03102a;background:var(--c);padding:2px 8px;border-radius:20px;margin-bottom:8px;font-weight:700}
+.plan.best::before{content:"";position:absolute;inset:-1px;border-radius:16px;padding:1px;background:linear-gradient(120deg,var(--c),transparent,var(--c2),transparent,var(--c));background-size:300% 300%;animation:border 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@keyframes border{to{background-position:300% 0}}
+.plan .tag{display:inline-block;font-size:11px;letter-spacing:1px;color:#03102a;background:var(--c);padding:2px 8px;border-radius:20px;margin-bottom:8px;font-weight:700;width:fit-content}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.review{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:13.5px;color:#cfe6f7}
+.review small{display:block;color:var(--c);margin-top:8px}
+
+/* community */
 .links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .link{display:block;padding:16px;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--card);color:#fff;font-size:14px}
-.link:hover{border-color:var(--c)}
+.link:hover{border-color:var(--c);box-shadow:0 0 20px rgba(25,211,255,.25)}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-size:14.5px;font-weight:600;color:#e8f6ff;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";float:right;color:var(--c);font-size:18px}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;font-size:13.5px;color:var(--muted)}
+
+/* tiktok strip */
+.ttstrip{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:14px}
+.ttstrip .play{font-size:26px}
+
+/* floating whatsapp */
+.fab{position:fixed;right:16px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:40px;
+  background:linear-gradient(135deg,#25d366,#128c4b);color:#fff;font-weight:700;font-size:14px;
+  box-shadow:0 8px 30px rgba(37,211,102,.45);animation:fabpulse 2.4s ease-in-out infinite}
+@keyframes fabpulse{50%{box-shadow:0 8px 44px rgba(37,211,102,.75)}}
+
 footer{border-top:1px solid rgba(25,211,255,.15);padding:26px 0 40px;color:var(--muted);font-size:12.5px;text-align:center}
 footer a{color:#a9cbe6}
 .policy{font-size:13.5px;color:#cfe6f7}
 .policy h3{margin:18px 0 6px;font-size:15px;color:#fff}
 .policy p{margin-bottom:8px}
+
 @media(max-width:760px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .grid{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr}
   .links{grid-template-columns:repeat(2,1fr)}
+  .demo{grid-template-columns:1fr}
+  .reviews{grid-template-columns:1fr}
   nav{gap:10px}
   nav a{font-size:12px}
   header .wrap{height:auto;padding:10px 0;flex-direction:column;gap:6px}
+  #glow{display:none}
+  .fab{right:12px;bottom:12px;padding:10px 14px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
 
+<div id="sp"></div>
+<canvas id="stars"></canvas>
+<div class="gridfloor"></div>
+<div id="glow"></div>
+
 <header>
   <div class="wrap">
-    <div class="logo">MILI AI</div>
+    <div class="logo"><img src="assets/favicon.png" alt=""> MILI AI</div>
     <nav>
       <a href="#features">Features</a>
+      <a href="#demo">Demo</a>
       <a href="#download">Download</a>
       <a href="#pro">MILI AI PRO</a>
       <a href="#community">Community</a>
+      <a href="#faq">FAQ</a>
       <a href="#privacy">Privacy</a>
     </nav>
   </div>
@@ -102,96 +216,139 @@ footer a{color:#a9cbe6}
 <main class="wrap">
 
   <div class="hero">
-    <div class="orb"><span>MILI</span></div>
+    <div class="orb"><span>M</span><span>I</span><span>L</span><span>I</span></div>
+    <div class="wave" id="wave"></div>
     <h1>Meet <span>MILI AI</span></h1>
-    <p class="sub">Your smart AI voice assistant for Android. Talk to her — she can open apps, call contacts, send WhatsApp messages and calls, set alarms and reminders, and much more.</p>
+    <p class="tw"><span id="tw"></span><span class="cur"></span></p>
     <div class="btns">
       <a class="btn primary" href="#download">Download Free APK</a>
       <a class="btn" href="#pro">MILI AI PRO</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>106</b><small>languages</small></div>
-      <div class="stat"><b>30</b><small>voices</small></div>
-      <div class="stat"><b>17</b><small>phone tools</small></div>
-      <div class="stat"><b>7 days</b><small>memory</small></div>
+      <div class="stat"><b data-count="106">0</b><small>languages</small></div>
+      <div class="stat"><b data-count="30">0</b><small>voices</small></div>
+      <div class="stat"><b data-count="17">0</b><small>phone tools</small></div>
+      <div class="stat"><b data-count="7">0</b><small>days memory</small></div>
     </div>
   </div>
+
+  <div class="marq"><div id="marq">
+    <span>Voice conversation</span><span>106 languages</span><span>30 voices</span><span>WhatsApp calls</span><span>Phone control</span><span>Reminders &amp; routines</span><span>Chat mode</span><span>7-day memory</span><span>Background working</span><span>Battery alerts</span>
+    <span>Voice conversation</span><span>106 languages</span><span>30 voices</span><span>WhatsApp calls</span><span>Phone control</span><span>Reminders &amp; routines</span><span>Chat mode</span><span>7-day memory</span><span>Background working</span><span>Battery alerts</span>
+  </div></div>
 
   <section id="features">
     <h2>What MILI can do<span class="dot">.</span></h2>
     <p class="lead">Real-time voice conversation, powered by Gemini Live.</p>
     <div class="grid">
-      <div class="card"><span class="ico">🎙️</span><h3>Voice conversation</h3><p>Talk naturally in Hindi, Urdu, English or 100+ other languages. She answers in voice.</p></div>
-      <div class="card"><span class="ico">📱</span><h3>Phone control</h3><p>Open apps, call contacts, flashlight, volume, alarms, timers, phone settings, websites.</p></div>
-      <div class="card"><span class="ico">💬</span><h3>WhatsApp</h3><p>Prepare WhatsApp or SMS messages, and start WhatsApp voice or video calls.</p></div>
-      <div class="card"><span class="ico">⏰</span><h3>Reminders &amp; routines</h3><p>Reminders, daily tasks, battery-low and charging alerts, start on phone boot.</p></div>
-      <div class="card"><span class="ico">🧠</span><h3>Memory</h3><p>She remembers the last 7 days of your conversations and can tell you what you talked about.</p></div>
-      <div class="card"><span class="ico">⌨️</span><h3>Chat mode</h3><p>No voice? Type your message in the Chat tab and she replies.</p></div>
-      <div class="card"><span class="ico">🗣️</span><h3>30 voices</h3><p>Female and male voices — pick the one you like from Settings.</p></div>
-      <div class="card"><span class="ico">🌙</span><h3>Background working</h3><p>She keeps working in the background for a limited time after you leave the app.</p></div>
-      <div class="card"><span class="ico">👤</span><h3>Your character</h3><p>Set her name, gender, your own name, and the language she should reply in.</p></div>
+      <div class="card reveal tilt"><span class="ico">🎙️</span><h3>Voice conversation</h3><p>Talk naturally in Hindi, Urdu, English or 100+ other languages. She answers in voice.</p></div>
+      <div class="card reveal tilt"><span class="ico">📱</span><h3>Phone control</h3><p>Open apps, call contacts, flashlight, volume, alarms, timers, phone settings, websites.</p></div>
+      <div class="card reveal tilt"><span class="ico">💬</span><h3>WhatsApp</h3><p>Prepare WhatsApp or SMS messages, and start WhatsApp voice or video calls.</p></div>
+      <div class="card reveal tilt"><span class="ico">⏰</span><h3>Reminders &amp; routines</h3><p>Reminders, daily tasks, battery-low and charging alerts, start on phone boot.</p></div>
+      <div class="card reveal tilt"><span class="ico">🧠</span><h3>Memory</h3><p>She remembers the last 7 days of your conversations and can tell you what you talked about.</p></div>
+      <div class="card reveal tilt"><span class="ico">⌨️</span><h3>Chat mode</h3><p>No voice? Type your message in the Chat tab and she replies.</p></div>
+      <div class="card reveal tilt"><span class="ico">🗣️</span><h3>30 voices</h3><p>Female and male voices — pick the one you like from Settings.</p></div>
+      <div class="card reveal tilt"><span class="ico">🌙</span><h3>Background working</h3><p>She keeps working in the background for a limited time after you leave the app.</p></div>
+      <div class="card reveal tilt"><span class="ico">👤</span><h3>Your character</h3><p>Set her name, gender, your own name, and the language she should reply in.</p></div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <h2>Try a command<span class="dot">.</span></h2>
+    <p class="lead">Tap any command to see how MILI replies.</p>
+    <div class="demo">
+      <div class="chips" id="chips"></div>
+      <div class="bubblebox" id="bubbles">
+        <div class="bub a">Hi! Tap a command on the left and see what I do.</div>
+      </div>
     </div>
   </section>
 
   <section id="download">
     <h2>Download MILI AI — Free<span class="dot">.</span></h2>
     <p class="lead">The free version. Install directly — no Play Store needed.</p>
-    <div class="dlbox">
-      <h3>MILI AI V5</h3>
-      <div class="meta">APK · 4.1 MB · Version 1.2 · Android 5.1+</div>
-      <a class="btn primary" href="downloads/MILI-AI-V5.apk" download>Download APK</a>
-      <ol class="steps">
-        <li>Tap <b>Download APK</b> and wait for the file to finish downloading.</li>
-        <li>Open the downloaded file. If Android asks, allow <b>Install unknown apps</b> for your browser.</li>
-        <li>If Play Protect shows a warning, tap <b>More details → Install anyway</b> (the app is safe, it is just not from the Play Store).</li>
-        <li>Open MILI AI, allow the permissions, then go to <b>Settings → Gemini API Keys</b> and add your free API key (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>).</li>
-      </ol>
-      <div class="warn">Note: MILI needs your own free Gemini API key to work. In Settings tap <b>Get Free Api Key</b> to get one.</div>
+    <div class="mockwrap">
+      <div class="phone"><img src="assets/screenshot-home.png" alt="MILI AI app home screen"></div>
+      <div class="dlbox">
+        <h3>MILI AI V5</h3>
+        <div class="meta">APK · 4.1 MB · Version 1.2 · Android 5.1+</div>
+        <a class="btn primary" href="downloads/MILI-AI-V5.apk" download>Download APK</a>
+        <ol class="steps">
+          <li>Tap <b>Download APK</b> and wait for the file to finish downloading.</li>
+          <li>Open the downloaded file. If Android asks, allow <b>Install unknown apps</b> for your browser.</li>
+          <li>If Play Protect shows a warning, tap <b>More details → Install anyway</b> (the app is safe, it is just not from the Play Store).</li>
+          <li>Open MILI AI, allow the permissions, then go to <b>Settings → Gemini API Keys</b> and add your free API key (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>).</li>
+        </ol>
+        <div class="warn">Note: MILI needs your own free Gemini API key to work. In Settings tap <b>Get Free Api Key</b> to get one.</div>
+      </div>
     </div>
   </section>
 
   <section id="pro">
     <h2>MILI AI PRO<span class="dot">.</span></h2>
     <p class="lead">The paid version — no limits, lifetime memory, and more features.</p>
+
+    <div class="offerbar">
+      <div class="top">
+        <span><b>LAUNCH OFFER</b> — first 500 customers only</span>
+        <span><b id="cntTxt">loading…</b></span>
+      </div>
+      <div class="bar"><i id="cntBar"></i></div>
+      <div class="top" style="margin:8px 0 0"><span id="cntLeft">50% off while seats last</span><span>after 500: normal price</span></div>
+    </div>
+
     <div class="plans">
       <div class="plan">
         <h3>Monthly</h3>
-        <div class="price">Ask on WhatsApp</div>
-        <div class="per">1 month access</div>
+        <div class="old">Rs 500</div>
+        <div class="price">Rs 250</div>
+        <div class="per">1 month · launch price</div>
         <ul>
           <li>Unlimited reminders &amp; daily tasks</li>
           <li>Unlimited background working</li>
           <li>Lifetime memory</li>
           <li>All PRO features</li>
         </ul>
-        <a class="btn" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20to%20buy%20MILI%20AI%20PRO%20(Monthly)" target="_blank" rel="noopener">Buy Monthly</a>
+        <a class="btn" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20MILI%20AI%20PRO%20(Monthly%20-%20FIRST500)" target="_blank" rel="noopener">Buy Monthly</a>
       </div>
       <div class="plan best">
         <span class="tag">BEST VALUE</span>
         <h3>Yearly</h3>
-        <div class="price">Ask on WhatsApp</div>
-        <div class="per">12 months access</div>
+        <div class="old">Rs 4,000</div>
+        <div class="price">Rs 2,000</div>
+        <div class="per">12 months · launch price</div>
         <ul>
           <li>Everything in Monthly</li>
           <li>Save more than monthly</li>
           <li>Priority support</li>
           <li>All future updates</li>
         </ul>
-        <a class="btn primary" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20to%20buy%20MILI%20AI%20PRO%20(Yearly)" target="_blank" rel="noopener">Buy Yearly</a>
+        <a class="btn primary" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20MILI%20AI%20PRO%20(Yearly%20-%20FIRST500)" target="_blank" rel="noopener">Buy Yearly</a>
       </div>
       <div class="plan">
         <h3>Lifetime</h3>
-        <div class="price">Ask on WhatsApp</div>
-        <div class="per">one time payment</div>
+        <div class="old">Rs 10,000</div>
+        <div class="price">Rs 5,000</div>
+        <div class="per">one time · launch price</div>
         <ul>
           <li>Everything in Yearly</li>
           <li>One payment, forever</li>
           <li>All future PRO features</li>
         </ul>
-        <a class="btn" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20to%20buy%20MILI%20AI%20PRO%20(Lifetime)" target="_blank" rel="noopener">Buy Lifetime</a>
+        <a class="btn" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20MILI%20AI%20PRO%20(Lifetime%20-%20FIRST500)" target="_blank" rel="noopener">Buy Lifetime</a>
       </div>
     </div>
-    <div class="warn" style="margin-top:18px">How it works: tap a plan → message us on WhatsApp → pay → you get an <b>activation code</b> for your phone. The app is locked until you enter the code.</div>
+    <div class="warn" style="margin-top:18px">How it works: tap a plan → message us on WhatsApp → pay → you get an <b>activation code</b> for your phone. The app is locked until you enter the code. Offer code: <b>FIRST500</b></div>
+  </section>
+
+  <section id="reviews">
+    <h2>Reviews<span class="dot">.</span></h2>
+    <p class="lead">Reviews from our first customers will appear here.</p>
+    <div class="reviews">
+      <div class="review">Bought MILI AI PRO? Send your review on WhatsApp and we will add it here.<small>— Rose Digital</small></div>
+      <div class="review">Your screenshot and feedback can be featured on this page.<small>— Rose Digital</small></div>
+      <div class="review">Founding members get a badge in the app.<small>— Rose Digital</small></div>
+    </div>
   </section>
 
   <section id="community">
@@ -202,6 +359,20 @@ footer a{color:#a9cbe6}
       <a class="link" href="https://t.me/ueqCwyKxZHxhNTdk" target="_blank" rel="noopener">Telegram Group</a>
       <a class="link" href="https://www.facebook.com/share/1CyzaE45NH/" target="_blank" rel="noopener">Facebook</a>
     </div>
+    <div style="margin-top:14px" class="ttstrip">
+      <span class="play">▶</span>
+      <span>See MILI in action on TikTok — <a href="https://www.tiktok.com/@mili.ai.pro.01" target="_blank" rel="noopener">@mili.ai.pro.01</a></span>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ<span class="dot">.</span></h2>
+    <details><summary>Is MILI AI free?</summary><p>Yes. The free version is on this page. MILI AI PRO (paid) has no limits and lifetime memory.</p></details>
+    <details><summary>How do I pay for MILI AI PRO?</summary><p>Tap a plan and message us on WhatsApp. Pay via JazzCash / Easypaisa / bank transfer, and you get an activation code for your phone.</p></details>
+    <details><summary>How does the activation code work?</summary><p>Open the app, it shows your Device ID. Send it to us, and you get a code made for that phone only. Enter it once — the app unlocks.</p></details>
+    <details><summary>Does MILI need an API key?</summary><p>Yes — MILI works with your own free Gemini API key. In Settings tap "Get Free Api Key" to get one in a minute.</p></details>
+    <details><summary>Why does Play Protect warn when installing?</summary><p>The APK is not from the Play Store, so Android shows a warning. Tap "More details → Install anyway". The app is safe.</p></details>
+    <details><summary>What is the "first 500" offer?</summary><p>The first 500 customers get 50% off — Monthly Rs 250, Yearly Rs 2,000, Lifetime Rs 5,000. After 500 seats, prices go back to normal.</p></details>
   </section>
 
   <section id="privacy">
@@ -221,6 +392,8 @@ footer a{color:#a9cbe6}
 
 </main>
 
+<a class="fab" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20MILI%20AI%20PRO" target="_blank" rel="noopener">💬 Buy on WhatsApp</a>
+
 <footer>
   <div class="wrap">
     <p>MILI AI — made with ♥ by Rose Digital</p>
@@ -228,5 +401,119 @@ footer a{color:#a9cbe6}
   </div>
 </footer>
 
+<script>
+// scroll progress
+const sp=document.getElementById('sp');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;sp.style.width=p+'%';},{passive:true});
+
+// stars
+(function(){
+  const cv=document.getElementById('stars'),g=cv.getContext('2d');
+  let W,H,pts=[];
+  function init(){
+    W=cv.width=innerWidth;H=cv.height=innerHeight;
+    pts=Array.from({length:Math.min(90,Math.round(W*H/16000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,p:Math.random()*Math.PI*2,s:.4+Math.random()*1.2}));
+  }
+  function draw(t){
+    g.clearRect(0,0,W,H);
+    for(const p of pts){
+      const a=.35+.35*Math.sin(t/900*p.s+p.p);
+      g.fillStyle='rgba(120,220,255,'+a.toFixed(3)+')';
+      g.beginPath();g.arc(p.x,p.y,p.r,0,6.3);g.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  init();addEventListener('resize',init);requestAnimationFrame(draw);
+})();
+
+// wave bars
+(function(){
+  const w=document.getElementById('wave');
+  for(let i=0;i<26;i++){const b=document.createElement('i');b.style.animationDelay=(i*0.07)+'s';b.style.animationDuration=(0.9+Math.random()*0.8)+'s';w.appendChild(b);}
+})();
+
+// typewriter
+(function(){
+  const el=document.getElementById('tw');
+  const lines=['Talk to her — she controls your phone.','Calls, WhatsApp, reminders, alarms — by voice.','106 languages. 30 voices. One assistant.'];
+  let li=0,ci=0,del=false;
+  function tick(){
+    const s=lines[li];
+    el.textContent=s.slice(0,ci);
+    if(!del){ci++;if(ci>s.length){del=true;setTimeout(tick,1600);return;}}
+    else{ci--;if(ci<0){del=false;li=(li+1)%lines.length;ci=0;}}
+    setTimeout(tick,del?22:52);
+  }
+  tick();
+})();
+
+// count-up stats
+const cntObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,n=+el.dataset.count,t0=performance.now(),dur=1100;
+    function step(t){const k=Math.min(1,(t-t0)/dur);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);cntObs.unobserve(el);
+  });
+},{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
+
+// scroll reveal
+const revObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*70)+'ms';revObs.observe(el);});
+
+// cursor glow
+const glow=document.getElementById('glow');
+if(matchMedia('(pointer:fine)').matches){
+  addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';glow.style.opacity=1;});
+  addEventListener('mouseleave',()=>{glow.style.opacity=0;});
+}
+
+// card tilt
+document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform='perspective(700px) rotateY('+(x*8).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg) translateY(-3px)';
+  });
+  c.addEventListener('mouseleave',()=>{c.style.transform='';});
+});
+
+// try a command
+const DEMOS=[
+  {q:'Call Mummy',a:'Calling Mummy…'},
+  {q:'WhatsApp Ali ko call karo',a:'Opening WhatsApp call with Ali…'},
+  {q:'Set alarm for 7 AM',a:'Alarm set for 7:00 AM.'},
+  {q:'Remind me at 9 PM to study',a:'Reminder saved for 9:00 PM.'},
+  {q:'Turn on the flashlight',a:'Flashlight on.'},
+  {q:'What did we talk about yesterday?',a:'Yesterday you asked me to remind you about your exam at 9 PM.'}
+];
+(function(){
+  const box=document.getElementById('chips'),bub=document.getElementById('bubbles');
+  DEMOS.forEach(d=>{
+    const b=document.createElement('button');b.className='chip';b.textContent='“'+d.q+'”';
+    b.onclick=()=>{
+      const u=document.createElement('div');u.className='bub u';u.textContent=d.q;bub.appendChild(u);
+      const a=document.createElement('div');a.className='bub a typing';a.textContent='';bub.appendChild(a);
+      let i=0;const t=setInterval(()=>{a.textContent=d.a.slice(0,++i);if(i>=d.a.length){clearInterval(t);a.classList.remove('typing');}},28);
+      bub.scrollTop=bub.scrollHeight;
+    };
+    box.appendChild(b);
+  });
+})();
+
+// launch offer counter
+fetch('count.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  const claimed=+d.claimed||0,limit=+d.limit||500;
+  const left=Math.max(0,limit-claimed);
+  document.getElementById('cntTxt').textContent=claimed+' / '+limit+' claimed';
+  document.getElementById('cntLeft').textContent=left>0?(left+' seats left at this price'):'SOLD OUT — normal price now';
+  setTimeout(()=>{document.getElementById('cntBar').style.width=Math.min(100,claimed/limit*100)+'%';},200);
+}).catch(()=>{
+  document.getElementById('cntTxt').textContent='0 / 500 claimed';
+  document.getElementById('cntLeft').textContent='500 seats left at this price';
+  document.getElementById('cntBar').style.width='0%';
+});
+</script>
 </body>
 </html>
