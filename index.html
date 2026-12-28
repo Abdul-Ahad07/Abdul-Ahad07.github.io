@@ -53,9 +53,17 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rg
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
 .logo{font-weight:800;letter-spacing:4px;font-size:18px;color:#fff;text-shadow:0 0 14px var(--c);display:flex;align-items:center;gap:8px;white-space:nowrap}
 .logo img{width:28px;height:28px;border-radius:8px}
-nav{display:flex;gap:16px;flex-wrap:wrap}
-nav a{font-size:13px;color:#a9cbe6}
-nav a:hover{color:var(--c)}
+.hdr-right{display:flex;align-items:center;gap:8px}
+#menuBtn{width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--c);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;font-family:var(--font)}
+#menuBtn:hover{background:rgba(25,211,255,.18)}
+#navMenu{display:none;position:absolute;right:20px;top:58px;z-index:60;width:min(92vw,420px);
+  grid-template-columns:repeat(2,1fr);gap:10px;padding:12px;border-radius:16px;
+  border:1px solid var(--line);background:rgba(4,9,26,.97);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#navMenu.open{display:grid}
+#navMenu a{display:block;text-align:center;padding:12px 8px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:#dff1ff;font-size:13.5px;letter-spacing:.3px;transition:.18s}
+#navMenu a:hover{color:#fff;border-color:var(--c);background:rgba(25,211,255,.2);box-shadow:0 0 18px rgba(25,211,255,.25);transform:translateY(-1px)}
+[dir="rtl"] #navMenu{right:auto;left:20px}
 #langSel{background:rgba(2,10,30,.85);color:#dff1ff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:12px;font-family:var(--font);flex:none}
 #langSel option{color:#0b1a2e}
 
@@ -209,11 +217,10 @@ footer a{color:#a9cbe6}
   .demo{grid-template-columns:1fr}
   .reviews{grid-template-columns:1fr}
   .ufeats{grid-template-columns:1fr}
-  nav{gap:12px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  nav a{font-size:12px;white-space:nowrap}
-  header .wrap{height:auto;padding:10px 0;flex-direction:column;gap:6px;align-items:center}
+  header .wrap{height:56px;flex-direction:row;align-items:center}
   body{padding-bottom:64px}
+  #navMenu{right:10px;left:10px;width:auto;top:54px}
+  [dir="rtl"] #navMenu{left:10px;right:10px}
   #glow{display:none}
   .fab{right:12px;bottom:12px;padding:10px 14px;font-size:13px}
 }
@@ -301,7 +308,16 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 <header>
   <div class="wrap">
     <div class="logo"><img src="assets/favicon.png" alt=""> MILI AI</div>
-    <nav>
+    <div class="hdr-right">
+      <select id="langSel" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ur">اردو</option>
+        <option value="hi">हिंदी</option>
+        <option value="ar">العربية</option>
+      </select>
+      <button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button>
+    </div>
+    <nav id="navMenu">
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#demo" data-i18n="nav.demo">Demo</a>
       <a href="#download" data-i18n="nav.download">Download</a>
@@ -311,12 +327,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
     </nav>
-    <select id="langSel" aria-label="Language">
-      <option value="en">English</option>
-      <option value="ur">اردو</option>
-      <option value="hi">हिंदी</option>
-      <option value="ar">العربية</option>
-    </select>
   </div>
 </header>
 
@@ -334,7 +344,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
     <div class="stats">
       <div class="stat"><b data-count="106">106</b><small data-i18n="stat.lang">languages</small></div>
       <div class="stat"><b data-count="30">30</b><small data-i18n="stat.voice">voices</small></div>
-      <div class="stat"><b data-count="7">7</b><small data-i18n="stat.mem">days memory</small></div>
+      <div class="stat"><b data-i18n="stat.memval">7 / Unlimited</b><small data-i18n="stat.mem">memory</small></div>
       <div class="stat"><b data-i18n="stat.pc">Phone+PC</b><small data-i18n="stat.soon">coming soon</small></div>
     </div>
   </div>
@@ -510,10 +520,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
       <a class="link" href="https://www.tiktok.com/@mili.ai.pro.01" target="_blank" rel="noopener" data-i18n="com.tt">TikTok</a>
       <a class="link" href="https://t.me/ueqCwyKxZHxhNTdk" target="_blank" rel="noopener" data-i18n="com.tg">Telegram Group</a>
       <a class="link" href="https://www.facebook.com/share/1CyzaE45NH/" target="_blank" rel="noopener" data-i18n="com.fb">Facebook</a>
-    </div>
-    <div style="margin-top:14px" class="ttstrip">
-      <span class="play">▶</span>
-      <span><span data-i18n="com.ttline">See MILI in action on TikTok —</span> <a href="https://www.tiktok.com/@mili.ai.pro.01" target="_blank" rel="noopener">@mili.ai.pro.01</a></span>
     </div>
   </section>
 
@@ -748,6 +754,16 @@ applyLang(curLang);
     pick.classList.remove('on');
     document.body.classList.remove('lock');
   };
+})();
+
+// 3-dots menu
+(function(){
+  const btn=$('menuBtn'), menu=$('navMenu');
+  function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  btn.onclick=e=>{e.stopPropagation();const on=menu.classList.toggle('open');btn.setAttribute('aria-expanded',on?'true':'false');};
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+  document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==btn)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();
 
 // back to top
