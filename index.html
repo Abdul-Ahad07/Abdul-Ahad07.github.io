@@ -216,9 +216,46 @@ footer a{color:#a9cbe6}
   .fab{right:12px;bottom:12px;padding:10px 14px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#intro{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(120% 80% at 50% 0,#0b2a66,#030816 70%);transition:opacity .6s ease,visibility .6s}
+#intro.hide{opacity:0;visibility:hidden}
+.iorb{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;direction:ltr;border:1px solid rgba(25,211,255,.5);box-shadow:0 0 50px rgba(25,211,255,.45),inset 0 0 30px rgba(25,211,255,.2);animation:breathe 2.4s ease-in-out infinite;position:relative}
+.iorb::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px dashed rgba(25,211,255,.5);animation:spin 10s linear infinite}
+.iorb span{font-size:30px;font-weight:800;letter-spacing:2px;color:#fff;text-shadow:0 0 18px var(--c);animation:letterin .7s ease both}
+.iorb span:nth-child(2){animation-delay:.06s}.iorb span:nth-child(3){animation-delay:.12s}.iorb span:nth-child(4){animation-delay:.18s}
+.iname{font-family:var(--fontH);letter-spacing:6px;font-size:22px;color:#fff;text-shadow:0 0 18px var(--c);animation:fadein .8s ease .4s both}
+.ibar{width:170px;height:3px;background:rgba(25,211,255,.2);border-radius:3px;overflow:hidden}
+.ibar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--c2));animation:loadbar 1.7s ease forwards}
+@keyframes loadbar{to{width:100%}}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#langPick{position:fixed;inset:0;z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(120% 80% at 50% 0,#0b2a66,#030816 70%);opacity:0;transition:opacity .45s ease}
+#langPick.on{display:flex;opacity:1}
+.lp-title{font-family:var(--fontH);font-size:26px;letter-spacing:2px;color:#fff;text-align:center}
+.lp-sub{font-size:14px;color:var(--muted);text-align:center}
+.lp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:min(90vw,420px)}
+.lp-grid button{padding:18px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:20px;font-family:var(--fontH);transition:.2s}
+.lp-grid button:hover{border-color:var(--c);background:rgba(25,211,255,.2);box-shadow:0 0 26px rgba(25,211,255,.35);transform:translateY(-2px)}
+body.lock{overflow:hidden}
 </style>
 </head>
 <body>
+
+<div id="intro">
+  <div class="iorb"><span>M</span><span>I</span><span>L</span><span>I</span></div>
+  <div class="iname">MILI AI</div>
+  <div class="ibar"><i></i></div>
+</div>
+
+<div id="langPick">
+  <div class="lp-title">Choose your language</div>
+  <div class="lp-sub">زبان منتخب کریں &middot; भाषा चुनें &middot; اختر لغتك</div>
+  <div class="lp-grid">
+    <button data-l="en">English</button>
+    <button data-l="ur">اردو</button>
+    <button data-l="hi">हिंदी</button>
+    <button data-l="ar">العربية</button>
+  </div>
+</div>
 
 <div id="sp"></div>
 <canvas id="stars"></canvas>
@@ -598,6 +635,21 @@ function applyLang(l){
 }
 $('langSel').addEventListener('change',e=>applyLang(e.target.value));
 applyLang(curLang);
+
+// entry animation -> language select -> website
+(function(){
+  const intro=$('intro'), pick=$('langPick');
+  document.body.classList.add('lock');
+  setTimeout(()=>{intro.classList.add('hide');pick.classList.add('on');},1900);
+  pick.querySelectorAll('button').forEach(b=>{
+    b.onclick=()=>{
+      applyLang(b.dataset.l);
+      pick.classList.remove('on');
+      document.body.classList.remove('lock');
+      window.scrollTo(0,0);
+    };
+  });
+})();
 </script>
 </body>
 </html>
