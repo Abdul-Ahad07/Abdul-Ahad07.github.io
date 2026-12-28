@@ -5,4 +5,4 @@ Static site for MILI AI (free APK download) and MILI AI PRO.
 - `index.html` — home, features, download, PRO plans, community, privacy
 - `downloads/MILI-AI.apk` — free app APK
 
-Live: https://abdul-ahad07.github.io/download.mili/
+Live: https://abdul-ahad07.github.io/
