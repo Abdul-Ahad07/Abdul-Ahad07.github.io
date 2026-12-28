@@ -98,6 +98,8 @@ nav a:hover{color:var(--c)}
 
 section{padding:44px 0}
 h2{font-size:26px;margin-bottom:8px}
+@keyframes headblink{0%,100%{opacity:1;text-shadow:0 0 18px rgba(25,211,255,.55)}50%{opacity:.55;text-shadow:0 0 4px rgba(25,211,255,.15)}}
+h2,.hero h1{animation:headblink 2.6s ease-in-out infinite}
 h2 .dot{color:var(--c)}
 .lead{color:var(--muted);margin-bottom:22px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -218,7 +220,7 @@ footer a{color:#a9cbe6}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #intro{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(120% 80% at 50% 0,#0b2a66,#030816 70%);transition:opacity .6s ease,visibility .6s}
-#intro.hide{opacity:0;visibility:hidden}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
 .iorb{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;direction:ltr;border:1px solid rgba(25,211,255,.5);box-shadow:0 0 50px rgba(25,211,255,.45),inset 0 0 30px rgba(25,211,255,.2);animation:breathe 2.4s ease-in-out infinite;position:relative}
 .iorb::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px dashed rgba(25,211,255,.5);animation:spin 10s linear infinite}
 .iorb span{font-size:30px;font-weight:800;letter-spacing:2px;color:#fff;text-shadow:0 0 18px var(--c);animation:letterin .7s ease both}
@@ -236,6 +238,34 @@ footer a{color:#a9cbe6}
 .lp-grid button{padding:18px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:20px;font-family:var(--fontH);transition:.2s}
 .lp-grid button:hover{border-color:var(--c);background:rgba(25,211,255,.2);box-shadow:0 0 26px rgba(25,211,255,.35);transform:translateY(-2px)}
 body.lock{overflow:hidden}
+
+/* comparison table */
+.tablewrap{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:440px}
+table.cmp th,table.cmp td{padding:10px 12px;border-bottom:1px solid rgba(25,211,255,.18);text-align:start}
+table.cmp thead th{color:var(--c);letter-spacing:1px;font-size:13px}
+table.cmp th:nth-child(2),table.cmp th:nth-child(3),table.cmp td:nth-child(2),table.cmp td:nth-child(3){text-align:center;width:86px}
+table.cmp td.y{color:var(--c);font-weight:700}
+table.cmp td.n{color:#5d7d99}
+table.cmp tbody tr:hover{background:rgba(25,211,255,.06)}
+
+/* screenshots row */
+.shots-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.shots-row .phone{width:220px}
+
+/* back to top */
+#toTop{position:fixed;left:16px;bottom:18px;z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(8,28,70,.85);color:var(--c);font-size:20px;display:none;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(25,211,255,.25)}
+#toTop.on{display:flex}
+.lp-skip{margin-top:4px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:8px 22px;font-size:13px;font-family:var(--font)}
+.lp-skip:hover{color:var(--c);border-color:var(--c)}
+
+/* screenshot deterrents */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+#wm{position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Ctext x='10' y='80' font-size='26' fill='%2319d3ff' font-family='sans-serif'%3EMILI AI%3C/text%3E%3C/svg%3E");
+  background-repeat:repeat}
+@media print{body{display:none!important}}
 </style>
 </head>
 <body>
@@ -255,6 +285,7 @@ body.lock{overflow:hidden}
     <button data-l="hi">हिंदी</button>
     <button data-l="ar">العربية</button>
   </div>
+  <button class="lp-skip" id="lpSkip">Skip</button>
 </div>
 
 <div id="sp"></div>
@@ -263,6 +294,7 @@ body.lock{overflow:hidden}
 <div id="glow"></div>
 <div id="cdot"></div>
 <div id="cring"></div>
+<div id="wm" aria-hidden="true"></div>
 
 <header>
   <div class="wrap">
@@ -354,6 +386,15 @@ body.lock{overflow:hidden}
     </div>
   </section>
 
+  <section id="screens">
+    <h2 data-i18n="scr.h2">Screenshots<span class="dot">.</span></h2>
+    <div class="shots-row">
+      <div class="phone"><img src="assets/shot-voice.png" alt="MILI AI voice screen"></div>
+      <div class="phone"><img src="assets/shot-chat.png" alt="MILI AI chat screen"></div>
+      <div class="phone"><img src="assets/shot-settings.png" alt="MILI AI settings screen"></div>
+    </div>
+  </section>
+
   <section id="pro">
     <h2 data-i18n="pro.h2">MILI AI PRO<span class="dot">.</span></h2>
     <p class="lead" data-i18n="pro.lead">The paid version — no limits, lifetime memory, and more features.</p>
@@ -409,6 +450,31 @@ body.lock{overflow:hidden}
       </div>
     </div>
     <div class="warn" style="margin-top:18px" data-i18n="pro.how">How it works: tap a plan → message us on WhatsApp → pay → you get an <b>activation code</b> for your phone. The app is locked until you enter the code. Offer code: <b>FIRST500</b></div>
+  </section>
+
+  <section id="compare">
+    <h2 data-i18n="tbl.h2">Free vs PRO<span class="dot">.</span></h2>
+    <p class="lead" data-i18n="tbl.lead">What you get in each version.</p>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th data-i18n="tbl.f">Feature</th><th data-i18n="tbl.free">Free</th><th data-i18n="tbl.pro">PRO</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="tbl.r1">Voice conversation</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td data-i18n="tbl.r2">Languages</td><td>106</td><td>106</td></tr>
+          <tr><td data-i18n="tbl.r3">Voices</td><td>30</td><td>30</td></tr>
+          <tr><td data-i18n="tbl.r4">WhatsApp calls</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td data-i18n="tbl.r5">Chat mode</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td data-i18n="tbl.r6">Reminders &amp; daily tasks</td><td data-i18n="tbl.v.up5">Up to 5</td><td class="y" data-i18n="tbl.v.unlim">Unlimited</td></tr>
+          <tr><td data-i18n="tbl.r7">Background working</td><td data-i18n="tbl.v.limited">Limited time</td><td class="y" data-i18n="tbl.v.unlim">Unlimited</td></tr>
+          <tr><td data-i18n="tbl.r8">Memory</td><td data-i18n="tbl.v.7d">7 days</td><td class="y" data-i18n="tbl.v.life">Lifetime</td></tr>
+          <tr><td data-i18n="tbl.r9">Camera vision</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td data-i18n="tbl.r10">Screen reading &amp; app automation</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td data-i18n="tbl.r11">Self-learning skills</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td data-i18n="tbl.r12">Documents &amp; PDF Q&amp;A</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td data-i18n="tbl.r13">Phone + PC</td><td class="n">—</td><td data-i18n="tbl.v.soon">Soon</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section id="ultimate">
@@ -472,17 +538,30 @@ body.lock{overflow:hidden}
     </div>
   </section>
 
+  <section id="terms">
+    <h2 data-i18n="terms.h2">Terms &amp; Refunds<span class="dot">.</span></h2>
+    <div class="card policy">
+      <p data-i18n="terms.p1">MILI AI PRO is a licence for one phone. The activation code is tied to your Device ID and cannot be moved to another phone without our help.</p>
+      <p data-i18n="terms.p2">Payment is made on WhatsApp via JazzCash, Easypaisa or bank transfer. After payment, your activation code is sent on WhatsApp.</p>
+      <p data-i18n="terms.p3">Refund: if the code does not work and we cannot fix it, you get a full refund within 7 days of purchase. Contact us on WhatsApp for any issue.</p>
+    </div>
+  </section>
+
 </main>
 
+<button id="toTop" aria-label="Back to top">↑</button>
 <a class="fab" href="https://wa.me/923056217647?text=Hello%2C%20I%20want%20MILI%20AI%20PRO" target="_blank" rel="noopener" data-i18n="fab">💬 Buy on WhatsApp</a>
 
 <footer>
   <div class="wrap">
     <p data-i18n="foot.1">MILI AI — made with ♥ by Rose Digital</p>
-    <p style="margin-top:6px"><a href="#download" data-i18n="foot.dl">Download</a> · <a href="#pro" data-i18n="foot.pro">MILI AI PRO</a> · <a href="#community" data-i18n="foot.com">Community</a> · <a href="#privacy" data-i18n="foot.priv">Privacy</a></p>
+    <p style="margin-top:6px"><a href="#download" data-i18n="foot.dl">Download</a> · <a href="#pro" data-i18n="foot.pro">MILI AI PRO</a> · <a href="#community" data-i18n="foot.com">Community</a> · <a href="#privacy" data-i18n="foot.priv">Privacy</a> · <a href="#terms" data-i18n="foot.terms">Terms</a></p>
   </div>
 </footer>
 
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MILI AI","operatingSystem":"Android 5.1+","applicationCategory":"Utilities","url":"https://abdul-ahad07.github.io/download.mili/","image":"https://abdul-ahad07.github.io/download.mili/assets/og.png","description":"MILI AI is a smart voice assistant for Android. Talk to her and she controls your phone — calls, WhatsApp, reminders, alarms, apps and more.","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"}}
+</script>
 <script src="lang.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -641,7 +720,7 @@ applyLang(curLang);
   const intro=$('intro'), pick=$('langPick');
   document.body.classList.add('lock');
   setTimeout(()=>{intro.classList.add('hide');pick.classList.add('on');},1900);
-  pick.querySelectorAll('button').forEach(b=>{
+  pick.querySelectorAll('.lp-grid button').forEach(b=>{
     b.onclick=()=>{
       applyLang(b.dataset.l);
       pick.classList.remove('on');
@@ -649,7 +728,28 @@ applyLang(curLang);
       window.scrollTo(0,0);
     };
   });
+  $('lpSkip').onclick=()=>{
+    pick.classList.remove('on');
+    document.body.classList.remove('lock');
+  };
 })();
+
+// back to top
+const toTop=$('toTop');
+addEventListener('scroll',()=>{toTop.classList.toggle('on',scrollY>500);},{passive:true});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+// screenshot deterrents (not real security, just friction)
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('copy',e=>e.preventDefault());
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  const k=(e.key||'').toLowerCase();
+  if(k==='f12'){e.preventDefault();return;}
+  if((e.ctrlKey||e.metaKey)&&['s','u','p'].includes(k)){e.preventDefault();return;}
+  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].includes(k)){e.preventDefault();return;}
+});
 </script>
 </body>
 </html>
