@@ -266,6 +266,8 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Ctext x='10' y='80' font-size='26' fill='%2319d3ff' font-family='sans-serif'%3EMILI AI%3C/text%3E%3C/svg%3E");
   background-repeat:repeat}
 @media print{body{display:none!important}}
+.sha{margin-top:14px;font-size:11.5px;color:var(--muted);word-break:break-all;text-align:start}
+.sha code{display:block;margin-top:4px;color:#bfe6ff;font-size:11px;font-family:ui-monospace,Consolas,monospace}
 </style>
 </head>
 <body>
@@ -330,9 +332,9 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
       <a class="btn mag" href="#pro" data-i18n="hero.btn2">MILI AI PRO</a>
     </div>
     <div class="stats">
-      <div class="stat"><b data-count="106">0</b><small data-i18n="stat.lang">languages</small></div>
-      <div class="stat"><b data-count="30">0</b><small data-i18n="stat.voice">voices</small></div>
-      <div class="stat"><b data-count="7">0</b><small data-i18n="stat.mem">days memory</small></div>
+      <div class="stat"><b data-count="106">106</b><small data-i18n="stat.lang">languages</small></div>
+      <div class="stat"><b data-count="30">30</b><small data-i18n="stat.voice">voices</small></div>
+      <div class="stat"><b data-count="7">7</b><small data-i18n="stat.mem">days memory</small></div>
       <div class="stat"><b data-i18n="stat.pc">Phone+PC</b><small data-i18n="stat.soon">coming soon</small></div>
     </div>
   </div>
@@ -375,6 +377,8 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
         <h3 data-i18n="dl.name">MILI AI</h3>
         <div class="meta" data-i18n="dl.meta" dir="ltr">APK · 4.1 MB · Android 5.1+</div>
         <a class="btn primary mag" href="downloads/MILI-AI.apk" download data-i18n="dl.btn">Download APK</a>
+        <div class="sha"><span data-i18n="dl.sha">Verify the APK before installing: size 4.1 MB · SHA-256:</span>
+          <code dir="ltr">8cc03f94f411c2cb455e136827151148efd676f04cd00dd8d724a621ac21bb4c</code></div>
         <ol class="steps">
           <li data-i18n="dl.s1">Tap <b>Download APK</b> and wait for the file to finish downloading.</li>
           <li data-i18n="dl.s2">Open the downloaded file. If Android asks, allow <b>Install unknown apps</b> for your browser.</li>
@@ -475,6 +479,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
         </tbody>
       </table>
     </div>
+    <p class="lead" style="margin-top:12px;font-size:12.5px" data-i18n="tbl.note">Android may pause background work to save battery — MILI works as long as Android allows.</p>
   </section>
 
   <section id="ultimate">
@@ -521,6 +526,8 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
     <details><summary data-i18n="faq.q5">Why does Play Protect warn when installing?</summary><p data-i18n="faq.a5">The APK is not from the Play Store, so Android shows a warning. Tap "More details → Install anyway". The app is safe.</p></details>
     <details><summary data-i18n="faq.q6">What is the "first 500" offer?</summary><p data-i18n="faq.a6">The first 500 customers get 50% off — Monthly Rs 250, Yearly Rs 2,000, Lifetime Rs 5,000. After 500 seats, prices go back to normal.</p></details>
     <details><summary data-i18n="faq.q7">What is Phone + PC?</summary><p data-i18n="faq.a7">MILI AI PRO's next version — phone and PC together, coming soon. Buy PRO now and you get it when it launches.</p></details>
+    <details><summary data-i18n="faq.q8">What does Lifetime mean?</summary><p data-i18n="faq.a8">Lifetime is a one-time payment for one phone. The licence does not expire, and since you use your own API key, changes in AI provider pricing do not affect it.</p></details>
+    <details><summary data-i18n="faq.q9">What does MILI cost to run?</summary><p data-i18n="faq.a9">MILI uses your own free API key — the free tier is usually enough for normal use. If you use it heavily, the AI provider's paid plan may apply.</p></details>
   </section>
 
   <section id="privacy">
@@ -547,6 +554,15 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
     </div>
   </section>
 
+  <section id="support">
+    <h2 data-i18n="sup.h2">Support<span class="dot">.</span></h2>
+    <div class="card policy">
+      <p data-i18n="sup.p">Questions or a problem? Message us on WhatsApp at +92 305 6217647 (we reply within 24 hours) or email businessprofile9343@gmail.com.</p>
+      <p style="margin-top:8px"><a href="https://wa.me/923056217647" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:businessprofile9343@gmail.com">businessprofile9343@gmail.com</a></p>
+      <p class="lead" style="margin:10px 0 0;font-size:12px" data-i18n="upd.text">Last updated: 28 December 2026</p>
+    </div>
+  </section>
+
 </main>
 
 <button id="toTop" aria-label="Back to top">↑</button>
@@ -555,7 +571,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 <footer>
   <div class="wrap">
     <p data-i18n="foot.1">MILI AI — made with ♥ by Rose Digital</p>
-    <p style="margin-top:6px"><a href="#download" data-i18n="foot.dl">Download</a> · <a href="#pro" data-i18n="foot.pro">MILI AI PRO</a> · <a href="#community" data-i18n="foot.com">Community</a> · <a href="#privacy" data-i18n="foot.priv">Privacy</a> · <a href="#terms" data-i18n="foot.terms">Terms</a></p>
+    <p style="margin-top:6px"><a href="#download" data-i18n="foot.dl">Download</a> · <a href="#pro" data-i18n="foot.pro">MILI AI PRO</a> · <a href="#community" data-i18n="foot.com">Community</a> · <a href="#privacy" data-i18n="foot.priv">Privacy</a> · <a href="#terms" data-i18n="foot.terms">Terms</a> · <a href="#support" data-i18n="sup.h2">Support</a></p>
   </div>
 </footer>
 
@@ -689,7 +705,7 @@ function buildChips(){
 let cnt={claimed:0,limit:500};
 function renderCounter(){
   const c=cnt.claimed,l=cnt.limit,n=Math.max(0,l-c);
-  $('cntTxt').textContent=t('offer.counter').replace('{c}',c).replace('{l}',l);
+  $('cntTxt').textContent=(c>0)?t('offer.counter').replace('{c}',c).replace('{l}',l):t('offer.open');
   $('cntLeft').textContent=n>0?t('offer.left').replace('{n}',n):t('offer.sold');
   $('cntBar').style.width=Math.min(100,c/l*100)+'%';
 }
