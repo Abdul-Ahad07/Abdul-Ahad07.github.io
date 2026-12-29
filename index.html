@@ -75,7 +75,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .orb::before,.orb::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(0,255,163,.5)}
 .orb::before{inset:-14px;border-style:dashed;animation:spin 16s linear infinite}
 .orb::after{inset:14px;border-color:rgba(25,211,255,.55);animation:spin 9s linear infinite reverse}
-.orb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;touch-action:pan-y;cursor:grab}
 html.has3d .orb{background:none;box-shadow:none;border-color:transparent;animation:none}
 html.has3d .orb::before,html.has3d .orb::after{display:none}
 .orb span{font-size:44px;font-weight:800;letter-spacing:3px;color:#fff;text-shadow:0 0 22px var(--c);animation:letterin .9s ease both}
@@ -759,25 +759,27 @@ if(fine){
     el.addEventListener('mouseleave',()=>cring.classList.remove('hover'));
   });
   document.querySelectorAll('.mag').forEach(b=>{
-    b.addEventListener('mousemove',e=>{
+    b.addEventListener('pointermove',e=>{
       const r=b.getBoundingClientRect();
       const x=(e.clientX-r.left-r.width/2)*.25,y=(e.clientY-r.top-r.height/2)*.35;
       b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
     });
-    b.addEventListener('mouseleave',()=>{b.style.transform='';});
+    b.addEventListener('pointerleave',()=>{b.style.transform='';});
+    b.addEventListener('pointercancel',()=>{b.style.transform='';});
   });
 }
 
-// card spotlight + tilt
+// card spotlight + tilt (pointer events: works with mouse and touch)
 document.querySelectorAll('.card').forEach(c=>{
-  c.addEventListener('mousemove',e=>{
+  c.addEventListener('pointermove',e=>{
     const r=c.getBoundingClientRect();
     const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     c.style.setProperty('--mx',(x*100).toFixed(1)+'%');
     c.style.setProperty('--my',(y*100).toFixed(1)+'%');
-    if(fine)c.style.transform='perspective(700px) rotateY('+((x-.5)*8).toFixed(2)+'deg) rotateX('+(-(y-.5)*8).toFixed(2)+'deg) translateY(-3px)';
+    c.style.transform='perspective(700px) rotateY('+((x-.5)*8).toFixed(2)+'deg) rotateX('+(-(y-.5)*8).toFixed(2)+'deg) translateY(-3px)';
   });
-  c.addEventListener('mouseleave',()=>{c.style.transform='';});
+  c.addEventListener('pointerleave',()=>{c.style.transform='';});
+  c.addEventListener('pointercancel',()=>{c.style.transform='';});
 });
 
 // try a command (language aware)
@@ -1060,6 +1062,18 @@ function makeCore() {
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.01 }).observe(canvas);
   }
 
+  /* touch / drag on the orb: drag to spin, tap to pulse */
+  var dragX = 0, dragging = false, lastX = 0, pulse = 0;
+  canvas.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; });
+  window.addEventListener('pointerup', function () { dragging = false; });
+  window.addEventListener('pointercancel', function () { dragging = false; });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    dragX += (e.clientX - lastX) * 0.012;
+    lastX = e.clientX;
+  });
+  canvas.addEventListener('click', function () { pulse = 1; });
+
   var clock = new THREE.Clock();
   var t0 = performance.now();
 
@@ -1076,9 +1090,15 @@ function makeCore() {
     var e = 1 - Math.pow(1 - k, 3);
     core.group.scale.setScalar(0.55 + 0.45 * e);
 
-    core.group.rotation.y = t * 0.25 + px * 0.55;
+    core.group.rotation.y = t * 0.25 + px * 0.55 + dragX;
     core.group.rotation.x = py * 0.35 + sy * 0.7;
     camera.position.z = 5.4 - sy * 1.3;
+
+    /* tap pulse */
+    if (pulse > 0.001) {
+      pulse *= 0.92;
+      core.group.scale.setScalar((0.55 + 0.45 * e) * (1 + pulse * 0.18));
+    }
 
     core.core.rotation.y = t * 0.6;
     core.core.scale.setScalar(1 + 0.06 * Math.sin(t * 2.4));
