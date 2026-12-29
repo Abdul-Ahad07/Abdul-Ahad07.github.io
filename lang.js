@@ -376,3 +376,79 @@ ar: {
   ufeats: ["مزامنة الهاتف + الكمبيوتر", "تبويب الكمبيوتر — تحكّم في حاسوبك", "غرفة الاجتماعات", "ابنِ — مواقع وأكواد", "رؤية الكاميرا", "قراءة الشاشة", "أتمتة التطبيقات", "مهارات تتعلم ذاتيًا", "ذاكرة بلا حدود", "كلمة التنبيه", "الفقاعة العائمة", "الودجات والاختصارات", "وضع دون اتصال", "المستندات وأسئلة PDF", "بحث عميق", "الموجز اليومي", "مساعد المكالمات", "أدوات الكمبيوتر — الملفات والتطبيقات والمتصفح والطرفية"]
 }
 };
+
+/* ---------- 4D / VR / AR additions ---------- */
+;(function () {
+  var X = window.I18N;
+  if (!X) return;
+  var add = {
+    en: {
+      "nav.home": "Home", "nav.experience": "Experience", "nav.pricing": "Pricing",
+      "hero.h1": 'MEET YOUR <span>NEXT-GENERATION AI</span>',
+      "hero.sub": "More than an assistant. An intelligent experience.",
+      "hero.btn1": "Explore MILI", "hero.btn2": "Experience the Future",
+      "hero.dl": "Download the free APK ↓",
+      "xp.h2": 'Enter the MILI Universe<span class="dot">.</span>',
+      "xp.lead": "Step into a virtual AI command centre — in VR, in AR, or right here in 3D.",
+      "xp.vr.h": "Enter the MILI Universe",
+      "xp.vr.p": "A virtual AI command centre — a floating holographic AI core, orbiting rings and the MILI interface around you.",
+      "xp.vr.btn": "Enter VR Experience", "xp.vr.no": "Checking VR support…",
+      "xp.ar.h": "Bring MILI into your world",
+      "xp.ar.p": "Place the MILI hologram in your own room — rotate it, walk around it, and see it in your real space.",
+      "xp.ar.btn": "Start AR Experience", "xp.ar.no": "Checking AR support…",
+      "sc.h3": "MILI, up close.", "sc.p": "A floating 3D view of the app — move your pointer and it turns with you."
+    },
+    ur: {
+      "nav.home": "ہوم", "nav.experience": "تجربہ", "nav.pricing": "قیمت",
+      "hero.h1": 'اپنی <span>نئی نسل کی AI</span> سے ملیں',
+      "hero.sub": "ایک اسسٹنٹ سے بڑھ کر — ایک ذہین تجربہ۔",
+      "hero.btn1": "MILI دیکھیں", "hero.btn2": "مستقبل کا تجربہ کریں",
+      "hero.dl": "مفت APK ڈاؤن لوڈ کریں ↓",
+      "xp.h2": 'MILI کائنات میں داخل ہوں<span class="dot">.</span>',
+      "xp.lead": "ورچوئل AI کمانڈ سینٹر میں قدم رکھیں — VR میں، AR میں، یا یہیں 3D میں۔",
+      "xp.vr.h": "MILI کائنات میں داخل ہوں",
+      "xp.vr.p": "ایک ورچوئل AI کمانڈ سینٹر — تیرتا ہولوگرافک AI کور، گردش کرتی رنگز اور آپ کے ارد گرد MILI انٹرفیس۔",
+      "xp.vr.btn": "VR تجربہ شروع کریں", "xp.vr.no": "VR سپورٹ چیک ہو رہی ہے…",
+      "xp.ar.h": "MILI کو اپنی دنیا میں لائیں",
+      "xp.ar.p": "MILI ہولوگرام کو اپنے کمرے میں رکھیں — اسے گھمائیں، اس کے گرد چلیں اور اپنی اصل جگہ میں دیکھیں۔",
+      "xp.ar.btn": "AR تجربہ شروع کریں", "xp.ar.no": "AR سپورٹ چیک ہو رہی ہے…",
+      "sc.h3": "MILI، قریب سے۔", "sc.p": "ایپ کا تیرتا 3D منظر — پوائنٹر ہلائیں اور یہ آپ کے ساتھ گھومے گا۔"
+    },
+    hi: {
+      "nav.home": "होम", "nav.experience": "अनुभव", "nav.pricing": "कीमतें",
+      "hero.h1": 'अपनी <span>नेक्स्ट-जेनरेशन AI</span> से मिलें',
+      "hero.sub": "एक असिस्टेंट से बढ़कर — एक इंटेलिजेंट अनुभव।",
+      "hero.btn1": "MILI देखें", "hero.btn2": "भविष्य का अनुभव करें",
+      "hero.dl": "फ्री APK डाउनलोड करें ↓",
+      "xp.h2": 'MILI ब्रह्मांड में प्रवेश करें<span class="dot">.</span>',
+      "xp.lead": "एक वर्चुअल AI कमांड सेंटर में कदम रखें — VR में, AR में, या यहीं 3D में।",
+      "xp.vr.h": "MILI ब्रह्मांड में प्रवेश करें",
+      "xp.vr.p": "एक वर्चुअल AI कमांड सेंटर — तैरता होलोग्राफिक AI कोर, घूमते रिंग्स और आपके चारों ओर MILI इंटरफ़ेस।",
+      "xp.vr.btn": "VR अनुभव शुरू करें", "xp.vr.no": "VR सपोर्ट जाँचा जा रहा है…",
+      "xp.ar.h": "MILI को अपनी दुनिया में लाएँ",
+      "xp.ar.p": "MILI होलोग्राम को अपने कमरे में रखें — घुमाएँ, चारों ओर चलें और अपनी असली जगह में देखें।",
+      "xp.ar.btn": "AR अनुभव शुरू करें", "xp.ar.no": "AR सपोर्ट जाँचा जा रहा है…",
+      "sc.h3": "MILI, करीब से।", "sc.p": "ऐप का तैरता 3D दृश्य — पॉइंटर हिलाइए और यह आपके साथ घूमेगा।"
+    },
+    ar: {
+      "nav.home": "الرئيسية", "nav.experience": "التجربة", "nav.pricing": "الأسعار",
+      "hero.h1": 'تعرّف على <span>الذكاء الاصطناعي من الجيل القادم</span>',
+      "hero.sub": "أكثر من مساعد — إنها تجربة ذكية.",
+      "hero.btn1": "استكشف MILI", "hero.btn2": "عِش المستقبل",
+      "hero.dl": "حمّل APK المجاني ↓",
+      "xp.h2": 'ادخل عالم MILI<span class="dot">.</span>',
+      "xp.lead": "خطوة إلى مركز قيادة ذكاء اصطناعي افتراضي — في VR، في AR، أو هنا في 3D.",
+      "xp.vr.h": "ادخل عالم MILI",
+      "xp.vr.p": "مركز قيادة افتراضي — نواة هولوجرامية طائرة، حلقات تدور وواجهة MILI حولك.",
+      "xp.vr.btn": "ابدأ تجربة VR", "xp.vr.no": "جارٍ التحقق من دعم VR…",
+      "xp.ar.h": "أحضر MILI إلى عالمك",
+      "xp.ar.p": "ضع هولوجرام MILI في غرفتك — أدره، تجوّل حوله وشاهده في مساحتك الحقيقية.",
+      "xp.ar.btn": "ابدأ تجربة AR", "xp.ar.no": "جارٍ التحقق من دعم AR…",
+      "sc.h3": "MILI عن قرب.", "sc.p": "عرض 3D طائر للتطبيق — حرّك المؤشر وسيدور معك."
+    }
+  };
+  for (var l in add) {
+    if (!X[l]) continue;
+    for (var k in add[l]) X[l][k] = add[l][k];
+  }
+})();
