@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MILI AI — Admin</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--c:#00E5FF;--c2:#00A6FF;--bg:#050B14;--card:rgba(10,22,52,.72);--line:rgba(0,229,255,.35);--text:#e8f6ff;--muted:#8fb4d4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(120% 70% at 50% 0,#0A1E45,#050B14 60%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh;padding:26px 16px 60px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:22px;letter-spacing:3px;color:#fff;text-shadow:0 0 16px var(--c)}
+.sub{color:var(--muted);font-size:13px;margin:6px 0 20px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;margin-bottom:14px;overflow:hidden}
+summary{cursor:pointer;padding:16px 18px;font-size:15px;font-weight:700;letter-spacing:.5px;color:#fff;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--c);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details .body{padding:0 18px 18px}
+label{display:block;font-size:12px;color:var(--c);margin:12px 0 4px;letter-spacing:.5px}
+input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(3,10,26,.8);color:#dff1ff;font-size:13.5px;font-family:ui-monospace,Consolas,monospace}
+input:focus{outline:none;border-color:var(--c);box-shadow:0 0 14px rgba(0,229,255,.25)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{padding:11px 18px;border-radius:11px;border:1px solid var(--line);background:rgba(0,229,255,.14);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}
+button:hover{background:rgba(0,229,255,.28)}
+button.primary{background:linear-gradient(135deg,#00E5FF,#00A6FF);border-color:transparent;color:#03102a}
+button.ghost{background:none;color:var(--muted)}
+#status{font-size:12.5px;color:var(--c);margin-top:12px;min-height:18px}
+pre{background:rgba(3,10,26,.8);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:11.5px;color:#bfe6ff;overflow-x:auto;white-space:pre-wrap;word-break:break-all;margin-top:12px}
+ol{padding-left:20px;font-size:13px;color:#cfe6f7}
+ol li{margin:6px 0}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);color:#ffd98a;font-size:12.5px}
+a{color:var(--c)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MILI AI — ADMIN</h1>
+  <p class="sub">Hidden page · not linked from the website · search engines blocked.</p>
+
+  <details id="fbBox">
+    <summary>🔥 Firebase settings <span style="font-weight:400;font-size:11.5px;color:var(--muted)">(open / close)</span></summary>
+    <div class="body">
+      <p class="hint">Apne Firebase project ki details yahan daalein — ye aapke browser me save hoti hain.</p>
+
+      <label>Project ID</label>
+      <input id="f_projectId" placeholder="mili-ai-xxxxx">
+
+      <label>API Key (web)</label>
+      <input id="f_apiKey" placeholder="AIza...">
+
+      <label>Auth domain</label>
+      <input id="f_authDomain" placeholder="mili-ai-xxxxx.firebaseapp.com">
+
+      <label>App ID</label>
+      <input id="f_appId" placeholder="1:1234567890:web:abcdef">
+
+      <label>Messaging sender ID</label>
+      <input id="f_messagingSenderId" placeholder="1234567890">
+
+      <label>Storage bucket</label>
+      <input id="f_storageBucket" placeholder="mili-ai-xxxxx.appspot.com">
+
+      <label>Measurement ID (optional)</label>
+      <input id="f_measurementId" placeholder="G-XXXXXXX">
+
+      <label>Admin email (whitelist)</label>
+      <input id="f_adminEmail" placeholder="businessprofile9343@gmail.com">
+
+      <div class="row">
+        <button class="primary" id="btnSave">Save</button>
+        <button id="btnCopy">Copy JSON</button>
+        <button class="ghost" id="btnClear">Clear</button>
+      </div>
+      <div id="status"></div>
+      <pre id="out" hidden></pre>
+    </div>
+  </details>
+
+  <details>
+    <summary>📖 How to get these</summary>
+    <div class="body">
+      <ol>
+        <li><a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> kholo → <b>Add project</b> → naam <b>mili-ai</b>.</li>
+        <li>Project ke andar <b>Build → Authentication → Sign-in method → Google → Enable</b>.</li>
+        <li><b>Build → Firestore Database → Create database</b> (production mode).</li>
+        <li><b>Project settings (gear) → General → Your apps → Web app (</> icon)</b> → app banao.</li>
+        <li>Jo config box milega usme se <b>apiKey, authDomain, projectId, appId, messagingSenderId, storageBucket</b> copy karke upar wale box me paste karo.</li>
+        <li><b>Save</b> dabao.</li>
+      </ol>
+      <div class="note">Ye page public URL par hai — isliye sirf Firebase ki public config daalein (ye khud secret nahi hoti). Koi password, private key ya service account JSON yahan kabhi na daalein.</div>
+    </div>
+  </details>
+</div>
+
+<script>
+const F=["projectId","apiKey","authDomain","appId","messagingSenderId","storageBucket","measurementId","adminEmail"];
+const K="mili_admin_fb";
+function load(){
+  let d={};
+  try{d=JSON.parse(localStorage.getItem(K)||"{}");}catch(e){}
+  F.forEach(k=>{const el=document.getElementById("f_"+k);if(el&&d[k])el.value=d[k];});
+}
+function save(){
+  const d={};
+  F.forEach(k=>{const el=document.getElementById("f_"+k);d[k]=(el?el.value.trim():"");});
+  try{localStorage.setItem(K,JSON.stringify(d));document.getElementById("status").textContent="Saved ✓";}
+  catch(e){document.getElementById("status").textContent="Could not save";}
+  return d;
+}
+document.getElementById("btnSave").onclick=save;
+document.getElementById("btnCopy").onclick=()=>{
+  const d=save();
+  const txt=JSON.stringify(d,null,2);
+  const out=document.getElementById("out");
+  out.hidden=false;out.textContent=txt;
+  try{navigator.clipboard.writeText(txt);document.getElementById("status").textContent="Copied ✓";}catch(e){}
+};
+document.getElementById("btnClear").onclick=()=>{
+  F.forEach(k=>{const el=document.getElementById("f_"+k);if(el)el.value="";});
+  localStorage.removeItem(K);
+  document.getElementById("out").hidden=true;
+  document.getElementById("status").textContent="Cleared";
+};
+load();
+</script>
+</body>
+</html>
