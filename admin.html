@@ -80,6 +80,29 @@ a{color:var(--c)}
     </div>
   </details>
 
+  <details id="payBox">
+    <summary>💳 Payments — pending approvals</summary>
+    <div class="body">
+      <p class="hint">Sign in with the admin Google account to see pending payments and approve them.</p>
+      <div class="row">
+        <button class="primary" id="btnAdminIn">Sign in with Google</button>
+        <button class="ghost" id="btnAdminOut" hidden>Sign out</button>
+      </div>
+      <div id="adminWho" class="hint" style="margin-top:8px"></div>
+      <div id="payList" style="margin-top:14px"></div>
+      <div id="payMsg" class="hint" style="margin-top:8px"></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>🔒 Firestore rules (copy to console)</summary>
+    <div class="body">
+      <p class="hint">Firebase console → Firestore Database → Rules → paste this → Publish. Isse users khud ko PRO nahi bana sakte.</p>
+      <pre id="rulesTxt"></pre>
+      <div class="row"><button id="btnRules">Copy rules</button></div>
+    </div>
+  </details>
+
   <details>
     <summary>📖 How to get these</summary>
     <div class="body">
@@ -96,6 +119,7 @@ a{color:var(--c)}
   </details>
 </div>
 
+<script src="firebase-config.js"></script>
 <script>
 const F=["projectId","apiKey","authDomain","appId","messagingSenderId","storageBucket","measurementId","adminEmail"];
 const K="mili_admin_fb";
@@ -126,6 +150,92 @@ document.getElementById("btnClear").onclick=()=>{
   document.getElementById("status").textContent="Cleared";
 };
 load();
+
+// ---------- admin payments (Firebase) ----------
+(function(){
+  const rules = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin(){ return request.auth != null && request.auth.token.email == 'ADMIN_EMAIL'; }
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if isAdmin();
+    }
+    match /payments/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+  }
+}`;
+  const rt = document.getElementById("rulesTxt");
+  rt.textContent = rules.replace("ADMIN_EMAIL", (document.getElementById("f_adminEmail").value || "your-admin-email@gmail.com"));
+  document.getElementById("btnRules").onclick = ()=>{
+    const t = rt.textContent;
+    try{ navigator.clipboard.writeText(t); document.getElementById("btnRules").textContent="Copied ✓"; setTimeout(()=>document.getElementById("btnRules").textContent="Copy rules",1500); }catch(e){}
+  };
+
+  let FB = window.MILI_FB || {};
+  try{ const ls = JSON.parse(localStorage.getItem("mili_admin_fb") || "{}"); if(!FB.apiKey && ls.apiKey) FB = ls; }catch(e){}
+  const payMsg = document.getElementById("payMsg");
+  if(!FB.apiKey || !FB.projectId){ payMsg.textContent = "Firebase config missing — add it in the Firebase settings section above."; return; }
+
+  (async ()=>{
+    const appMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+    const authMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+    const dbMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+    const app = appMod.initializeApp(FB);
+    const auth = authMod.getAuth(app);
+    const db = dbMod.getFirestore(app);
+    const provider = new authMod.GoogleAuthProvider();
+    const adminEmail = (document.getElementById("f_adminEmail").value || "").trim().toLowerCase();
+
+    document.getElementById("btnAdminIn").onclick = ()=>authMod.signInWithPopup(auth, provider).catch(e=>payMsg.textContent="Sign-in failed: "+(e.message||e));
+    document.getElementById("btnAdminOut").onclick = ()=>authMod.signOut(auth);
+
+    authMod.onAuthStateChanged(auth, async user=>{
+      const who = document.getElementById("adminWho");
+      const list = document.getElementById("payList");
+      if(!user){ who.textContent=""; list.innerHTML=""; document.getElementById("btnAdminOut").hidden=true; return; }
+      document.getElementById("btnAdminOut").hidden=false;
+      const email = (user.email||"").toLowerCase();
+      who.textContent = "Signed in: " + email;
+      if(adminEmail && email !== adminEmail){ payMsg.textContent="This account is not the admin email ("+adminEmail+")."; list.innerHTML=""; return; }
+      payMsg.textContent="Loading pending payments…";
+      try{
+        const q = dbMod.query(dbMod.collection(db,"payments"), dbMod.where("status","==","pending"));
+        const snap = await dbMod.getDocs(q);
+        payMsg.textContent = snap.size + " pending payment(s)";
+        list.innerHTML="";
+        snap.forEach(d=>{
+          const x = d.data();
+          const box = document.createElement("div");
+          box.style.cssText="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px";
+          box.innerHTML = "<b>"+ (x.email||"—") +"</b> · "+ (x.plan||"—") +" · "+ (x.price||"") +
+            "<br><span style='color:var(--muted)'>Txn: "+(x.txnId||"—")+(x.refCode?(" · ref: "+x.refCode):"")+"</span>";
+          if(x.shot){ const im=document.createElement("img"); im.src=x.shot; im.style.cssText="max-width:100%;border-radius:10px;margin-top:8px;display:block"; box.appendChild(im); }
+          const ok = document.createElement("button"); ok.textContent="Approve"; ok.className="primary"; ok.style.marginTop="8px";
+          ok.onclick = async ()=>{
+            ok.disabled = true;
+            try{
+              const days = x.plan==="monthly"?30:(x.plan==="yearly"?365:0);
+              const until = days ? new Date(Date.now()+days*86400000).toISOString() : null;
+              await dbMod.setDoc(dbMod.doc(db,"users",x.uid), {pro:true, plan:x.plan, expiresAt:until, approvedAt:dbMod.serverTimestamp(), email:x.email||""}, {merge:true});
+              await dbMod.updateDoc(dbMod.doc(db,"payments",d.id), {status:"approved", approvedAt:dbMod.serverTimestamp()});
+              box.style.opacity=".5"; ok.textContent="Approved ✓";
+            }catch(e){ payMsg.textContent="Approve failed: "+(e.message||e); ok.disabled=false; }
+          };
+          const no = document.createElement("button"); no.textContent="Reject"; no.className="ghost"; no.style.marginLeft="8px";
+          no.onclick = async ()=>{ no.disabled=true; try{ await dbMod.updateDoc(dbMod.doc(db,"payments",d.id), {status:"rejected"}); box.style.opacity=".5"; no.textContent="Rejected"; }catch(e){} };
+          box.appendChild(ok); box.appendChild(no);
+          list.appendChild(box);
+        });
+      }catch(e){ payMsg.textContent = "Could not load payments: " + (e.message||e); }
+    });
+  })();
+})();
 </script>
 </body>
 </html>

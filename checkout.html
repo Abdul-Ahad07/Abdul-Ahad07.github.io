@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MILI AI PRO — Checkout</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--c:#00E5FF;--c2:#00A6FF;--card:rgba(10,22,52,.72);--line:rgba(0,229,255,.35);--text:#e8f6ff;--muted:#8fb4d4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(120% 70% at 50% 0,#0A1E45,#050B14 60%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;min-height:100vh;padding:24px 16px 70px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;letter-spacing:3px;color:#fff;text-shadow:0 0 16px var(--c)}
+.sub{color:var(--muted);font-size:13px;margin:6px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h2{font-size:16px;margin-bottom:10px;letter-spacing:.5px}
+.plans{display:grid;gap:10px;margin-bottom:14px}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(3,10,26,.6);color:#dff1ff;font-size:14px;cursor:pointer;text-align:left;font-family:inherit}
+.plan.on{border-color:var(--c);background:rgba(0,229,255,.16);box-shadow:0 0 20px rgba(0,229,255,.25)}
+.plan b{font-size:17px;color:var(--c)}
+.plan small{display:block;color:var(--muted);font-size:11.5px}
+.plan s{color:#7c9ab5;font-size:12px}
+button.primary{padding:13px 20px;border-radius:12px;border:none;background:linear-gradient(135deg,#00E5FF,#00A6FF);color:#03102a;font-weight:700;font-size:14.5px;cursor:pointer;width:100%}
+button.primary:disabled{opacity:.5}
+button.ghost{padding:11px 16px;border-radius:11px;border:1px solid var(--line);background:none;color:var(--muted);font-size:13px;cursor:pointer}
+label{display:block;font-size:12px;color:var(--c);margin:12px 0 4px}
+input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(3,10,26,.8);color:#dff1ff;font-size:13.5px;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--c)}
+.paybox{font-size:13px;color:#cfe6f7}
+.paybox b{color:var(--c)}
+.step{display:none}
+.step.on{display:block}
+.msg{font-size:12.5px;color:var(--c);margin-top:10px;min-height:18px}
+.warn{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);color:#ffd98a;font-size:12.5px;margin-top:12px}
+a{color:var(--c)}
+.acc{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#cfe6f7;margin-bottom:12px}
+.ok{color:#5fffb0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MILI AI PRO — CHECKOUT</h1>
+  <p class="sub">Sign in with Google → choose plan → pay → upload screenshot → admin approves → PRO unlocks in the app automatically.</p>
+
+  <div id="cfgWarn" class="warn" hidden>Firebase is not configured yet. Add your Firebase details in the admin page first.</div>
+
+  <!-- STEP 1: plan + sign in -->
+  <div class="card step on" id="step1">
+    <h2>1 · Choose your plan</h2>
+    <div class="plans" id="plans">
+      <button class="plan" data-plan="monthly"><span>Monthly<small>1 month</small></span><b>Rs 499</b></button>
+      <button class="plan" data-plan="yearly"><span>Yearly<small>12 months · best value</small></span><b>Rs 3,999</b></button>
+      <button class="plan" data-plan="lifetime"><span>Lifetime<small>one time · launch offer (first 100)</small><s>Rs 9,999</s></span><b>Rs 4,999</b></button>
+    </div>
+    <button class="primary" id="btnSignIn">Continue with Google</button>
+    <div class="msg" id="msg1"></div>
+  </div>
+
+  <!-- STEP 2: payment -->
+  <div class="card step" id="step2">
+    <div class="acc">
+      <span id="who">—</span>
+      <button class="ghost" id="btnOut">Sign out</button>
+    </div>
+    <h2>2 · Pay</h2>
+    <div class="paybox">
+      <p>Plan: <b id="planTxt">—</b> · Price: <b id="priceTxt">—</b></p>
+      <p style="margin-top:8px">Send the amount to <b>JazzCash / Easypaisa</b> and message us on WhatsApp with your payment proof:</p>
+      <p style="margin-top:6px"><a href="https://wa.me/923144005234" target="_blank" rel="noopener">WhatsApp +92 314 4005234</a></p>
+    </div>
+
+    <label for="refCode">Referral code (optional)</label>
+    <input id="refCode" placeholder="e.g. BILAL10">
+
+    <label for="txnId">Transaction ID / Txn reference</label>
+    <input id="txnId" placeholder="e.g. 1234567890">
+
+    <label for="shot">Payment screenshot</label>
+    <input id="shot" type="file" accept="image/*">
+
+    <button class="primary" id="btnSubmit" style="margin-top:16px">Submit payment for approval</button>
+    <div class="msg" id="msg2"></div>
+  </div>
+
+  <!-- STEP 3: pending / done -->
+  <div class="card step" id="step3">
+    <h2>3 · Almost done</h2>
+    <p id="doneTxt" style="font-size:14px;color:#cfe6f7"></p>
+    <p style="margin-top:10px;font-size:13px;color:var(--muted)">Admin approval ke baad app me Google se sign in karo — PRO khud unlock ho jayega.</p>
+    <a href="https://wa.me/923144005234" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-size:14px">Message us on WhatsApp</a>
+    <div style="margin-top:14px"><button class="ghost" id="btnAgain">Submit another payment</button></div>
+  </div>
+</div>
+
+<script src="firebase-config.js"></script>
+<script type="module">
+let FB = window.MILI_FB || {};
+try{ const ls = JSON.parse(localStorage.getItem("mili_admin_fb") || "{}"); if(!FB.apiKey && ls.apiKey) FB = ls; }catch(e){}
+
+const cfgWarn = document.getElementById("cfgWarn");
+const step1 = document.getElementById("step1"), step2 = document.getElementById("step2"), step3 = document.getElementById("step3");
+let plan = "monthly";
+const PLANS = {monthly:{t:"Monthly", p:"Rs 499"}, yearly:{t:"Yearly", p:"Rs 3,999"}, lifetime:{t:"Lifetime", p:"Rs 4,999"}};
+
+document.querySelectorAll(".plan").forEach(b=>{
+  b.onclick=()=>{plan=b.dataset.plan;document.querySelectorAll(".plan").forEach(x=>x.classList.toggle("on",x===b));};
+});
+document.querySelector('.plan[data-plan="monthly"]').classList.add("on");
+
+if(!FB.apiKey || !FB.projectId){
+  cfgWarn.hidden = false;
+}else{
+  const appMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+  const authMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+  const dbMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+
+  const app = appMod.initializeApp(FB);
+  const auth = authMod.getAuth(app);
+  const db = dbMod.getFirestore(app);
+  const provider = new authMod.GoogleAuthProvider();
+
+  function show(step){ [step1,step2,step3].forEach(s=>s.classList.toggle("on",s===step)); }
+
+  authMod.onAuthStateChanged(auth, async user=>{
+    if(user){
+      document.getElementById("who").textContent = user.email || "signed in";
+      show(step2);
+      try{
+        const snap = await dbMod.getDoc(dbMod.doc(db, "users", user.uid));
+        if(snap.exists() && snap.data().pro){
+          document.getElementById("doneTxt").innerHTML = '<span class="ok">You are already PRO ✓</span> — plan: '+(snap.data().plan||"—");
+          show(step3);
+        }
+      }catch(e){}
+    }else{ show(step1); }
+  });
+
+  document.getElementById("btnSignIn").onclick = async ()=>{
+    document.getElementById("msg1").textContent = "Opening Google sign-in…";
+    try{ await authMod.signInWithPopup(auth, provider); document.getElementById("msg1").textContent=""; }
+    catch(e){ document.getElementById("msg1").textContent = "Sign-in failed: " + (e.message||e); }
+  };
+  document.getElementById("btnOut").onclick = ()=>authMod.signOut(auth);
+
+  function readShot(file){
+    return new Promise(res=>{
+      if(!file) return res("");
+      const img = new Image(), fr = new FileReader();
+      fr.onload = ()=>{ img.onload=()=>{
+        const max=820, k=Math.min(1, max/Math.max(img.width,img.height));
+        const cv=document.createElement("canvas");
+        cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k);
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        res(cv.toDataURL("image/jpeg", .6));
+      }; img.src=fr.result; };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById("btnSubmit").onclick = async ()=>{
+    const u = auth.currentUser;
+    const msg = document.getElementById("msg2");
+    if(!u){ msg.textContent="Please sign in first."; return; }
+    const txn = document.getElementById("txnId").value.trim();
+    if(!txn){ msg.textContent="Enter the transaction ID."; return; }
+    msg.textContent = "Uploading…";
+    document.getElementById("btnSubmit").disabled = true;
+    try{
+      const shot = await readShot(document.getElementById("shot").files[0]);
+      await dbMod.addDoc(dbMod.collection(db, "payments"), {
+        uid: u.uid, email: u.email || "", plan: plan,
+        price: PLANS[plan].p, refCode: document.getElementById("refCode").value.trim(),
+        txnId: txn, shot: shot, status: "pending",
+        createdAt: dbMod.serverTimestamp()
+      });
+      document.getElementById("planTxt").textContent = PLANS[plan].t;
+      document.getElementById("priceTxt").textContent = PLANS[plan].p;
+      document.getElementById("doneTxt").textContent = "Payment submitted — admin will verify it (usually within 24 hours).";
+      show(step3);
+    }catch(e){
+      msg.textContent = "Could not submit: " + (e.message || e);
+    }
+    document.getElementById("btnSubmit").disabled = false;
+  };
+  document.getElementById("btnAgain").onclick = ()=>{ show(step2); document.getElementById("msg2").textContent=""; };
+}
+</script>
+</body>
+</html>
