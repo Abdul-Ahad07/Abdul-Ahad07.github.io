@@ -25,7 +25,7 @@ html[lang="hi"]{--font:'Inter','Noto Sans Devanagari',sans-serif;--fontH:'Sora',
 html[lang="ar"]{--font:'Inter','Noto Naskh Arabic',sans-serif;--fontH:'Sora','Noto Naskh Arabic',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(120% 70% at 50% 0,#0b2a66 0%,#04091a 55%,#000000 100%);color:var(--text);font-family:var(--font);line-height:1.55;overflow-x:hidden}
+body{background:radial-gradient(120% 70% at 50% 0,#0b2a66 0%,#04091a 55%,#02040c 100%);color:var(--text);font-family:var(--font);line-height:1.55;overflow-x:hidden}
 h1,h2,h3,.logo,.btn,.stat b,.plan .price{font-family:var(--fontH)}
 html[lang="ur"] body{line-height:2}
 a{color:var(--c);text-decoration:none}
@@ -74,8 +74,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
   border:1px solid rgba(25,211,255,.45);animation:breathe 3.4s ease-in-out infinite}
 .orb::before,.orb::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(25,211,255,.5)}
 .orb::before{inset:-14px;border-style:dashed;animation:spin 16s linear infinite}
-.orb::after{inset:14px;border-color:rgba(25,211,255,.55);animation:spin 9s linear infinite reverse}
-.orb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;touch-action:pan-y;cursor:grab}
+.orb::after{inset:14px;border-color:rgba(47,107,255,.55);animation:spin 9s linear infinite reverse}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%}
 html.has3d .orb{background:none;box-shadow:none;border-color:transparent;animation:none}
 html.has3d .orb::before,html.has3d .orb::after{display:none}
 .orb span{font-size:44px;font-weight:800;letter-spacing:3px;color:#fff;text-shadow:0 0 22px var(--c);animation:letterin .9s ease both}
@@ -288,49 +288,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
  animation:vb-in .5s ease both}
 @keyframes vb-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (max-width:760px){.visit-badge{top:56px;font-size:9px;padding:5px 10px}}
-
-/* ===== 4D / spatial layer (cyan theme, same as the app) ===== */
-.hero .sub{color:var(--muted);font-size:15px;margin:8px auto 0;max-width:620px}
-.hero-dl{display:inline-block;margin-top:12px;font-size:12.5px;letter-spacing:.06em;color:var(--c);border-bottom:1px dashed rgba(25,211,255,.5)}
-#navMenu{perspective:800px}
-#navMenu a{transform-style:preserve-3d;background:linear-gradient(135deg,rgba(25,211,255,.14),rgba(6,26,20,.65));box-shadow:inset 0 0 0 1px rgba(25,211,255,.18)}
-#navMenu a:hover{transform:translateY(-3px) rotateX(8deg) scale(1.02);box-shadow:0 12px 30px rgba(25,211,255,.22),0 0 22px rgba(25,211,255,.35)}
-#sndBtn{width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--c);font-size:15px;display:flex;align-items:center;justify-content:center;font-family:var(--font);flex:none}
-#sndBtn.on{box-shadow:0 0 16px rgba(25,211,255,.5)}
-#experience{padding:54px 0 10px}
-.xp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0 22px}
-.xp-card{position:relative;padding:20px;border-radius:20px;border:1px solid rgba(25,211,255,.28);overflow:hidden;
-  background:linear-gradient(160deg,rgba(25,211,255,.10),rgba(4,16,14,.75) 55%,rgba(0,0,0,.7));
-  box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 40px rgba(25,211,255,.05)}
-.xp-card::after{content:"";position:absolute;inset:-40% -60%;pointer-events:none;
-  background:conic-gradient(from 0deg,transparent,rgba(25,211,255,.35),transparent 30%);animation:holospin 7s linear infinite;opacity:.35}
-@keyframes holospin{to{transform:rotate(360deg)}}
-.xp-card>*{position:relative;z-index:1}
-.xp-ico{font-size:34px;margin-bottom:8px}
-.xp-card h3{font-size:19px;margin-bottom:8px}
-.xp-card p{color:var(--muted);font-size:13.5px;margin-bottom:14px}
-.xp-note{display:block;margin-top:10px;font-size:11.5px;color:var(--muted)}
-.xp-note.ok{color:var(--c)}
-.xp-card .btn{width:100%;text-align:center}
-.xp-card .btn[disabled]{opacity:.45;cursor:not-allowed}
-.showcase{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center;padding:22px;border-radius:22px;
-  border:1px solid rgba(25,211,255,.22);perspective:1000px;margin-bottom:10px;
-  background:radial-gradient(120% 120% at 20% 0,rgba(25,211,255,.10),rgba(2,8,8,.7) 60%)}
-.showcase-txt{max-width:330px}
-.showcase-txt h3{font-size:20px;margin-bottom:8px}
-.showcase-txt p{color:var(--muted);font-size:13.5px}
-.phone3d{width:190px;height:380px;position:relative;transform-style:preserve-3d;
-  transition:transform .25s ease-out;transform:rotateY(-14deg) rotateX(6deg)}
-.phone3d-inner{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#04091a;transform:translateZ(18px);
-  border:2px solid rgba(25,211,255,.45);
-  box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 40px rgba(25,211,255,.28),inset 0 0 0 1px rgba(255,255,255,.08)}
-.phone3d-inner img{width:100%;height:100%;object-fit:cover;display:block}
-.phone3d::after{content:"";position:absolute;inset:0;border-radius:28px;pointer-events:none;mix-blend-mode:screen;
-  background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 32%,transparent 70%,rgba(25,211,255,.18))}
-.plan{transition:transform .25s,box-shadow .25s}
-.plan:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 34px rgba(25,211,255,.28)}
-@media (prefers-reduced-motion:reduce){.xp-card::after{animation:none}}
-@media (max-width:700px){.showcase{gap:14px;padding:16px}.phone3d{width:150px;height:300px}.xp-card{padding:16px}}
 </style>
 </head>
 <body>
@@ -371,33 +328,32 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
         <option value="hi">हिंदी</option>
         <option value="ar">العربية</option>
       </select>
-      <button id="sndBtn" aria-label="Sound" aria-pressed="false" title="Sound">🔇</button>
       <button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button>
     </div>
     <nav id="navMenu">
-      <a href="#top" data-i18n="nav.home">Home</a>
       <a href="#features" data-i18n="nav.features">Features</a>
-      <a href="#experience" data-i18n="nav.experience">Experience</a>
-      <a href="#pro" data-i18n="nav.pricing">Pricing</a>
+      <a href="#demo" data-i18n="nav.demo">Demo</a>
       <a href="#download" data-i18n="nav.download">Download</a>
+      <a href="#pro" data-i18n="nav.pro">MILI AI PRO</a>
+      <a href="#ultimate" data-i18n="nav.ultimate">Phone + PC</a>
+      <a href="#community" data-i18n="nav.community">Community</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap" id="top">
+<main class="wrap">
 
   <div class="hero">
     <div class="orb" id="orb"><canvas id="orb3d" aria-hidden="true"></canvas><span>M</span><span>I</span><span>L</span><span>I</span></div>
     <div class="wave" id="wave"></div>
     <h1 data-i18n="hero.h1">Meet <span>MILI AI</span></h1>
-    <p class="sub" data-i18n="hero.sub">More than an assistant. An intelligent experience.</p>
     <p class="tw"><span id="tw"></span><span class="cur"></span></p>
     <div class="btns">
-      <a class="btn primary mag" href="#features" data-i18n="hero.btn1">Explore MILI</a>
-      <a class="btn mag" href="#experience" data-i18n="hero.btn2">Experience the Future</a>
+      <a class="btn primary mag" href="#download" data-i18n="hero.btn1">Download Free APK</a>
+      <a class="btn mag" href="#pro" data-i18n="hero.btn2">MILI AI PRO</a>
     </div>
-    <a class="hero-dl" href="#download" data-i18n="hero.dl">Download the free APK ↓</a>
     <div class="stats">
       <div class="stat"><b data-count="106">106</b><small data-i18n="stat.lang">languages</small></div>
       <div class="stat"><b data-count="30">30</b><small data-i18n="stat.voice">voices</small></div>
@@ -463,38 +419,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
       <div class="phone"><img src="assets/shot-voice.png" alt="MILI AI voice screen"></div>
       <div class="phone"><img src="assets/shot-chat.png" alt="MILI AI chat screen"></div>
       <div class="phone"><img src="assets/shot-settings.png" alt="MILI AI settings screen"></div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <h2 data-i18n="xp.h2">Enter the MILI Universe<span class="dot">.</span></h2>
-    <p class="lead" data-i18n="xp.lead">Step into a virtual AI command centre — in VR, in AR, or right here in 3D.</p>
-
-    <div class="xp-grid">
-      <div class="xp-card">
-        <div class="xp-ico">🥽</div>
-        <h3 data-i18n="xp.vr.h">Enter the MILI Universe</h3>
-        <p data-i18n="xp.vr.p">A virtual AI command centre — a floating holographic AI core, orbiting rings and the MILI interface around you.</p>
-        <button class="btn primary" id="vrBtn" type="button" disabled data-i18n="xp.vr.btn">Enter VR Experience</button>
-        <small class="xp-note" id="vrNote" data-i18n="xp.vr.no">Checking VR support…</small>
-      </div>
-      <div class="xp-card">
-        <div class="xp-ico">📱</div>
-        <h3 data-i18n="xp.ar.h">Bring MILI into your world</h3>
-        <p data-i18n="xp.ar.p">Place the MILI hologram in your own room — rotate it, walk around it, and see it in your real space.</p>
-        <button class="btn primary" id="arBtn" type="button" disabled data-i18n="xp.ar.btn">Start AR Experience</button>
-        <small class="xp-note" id="arNote" data-i18n="xp.ar.no">Checking AR support…</small>
-      </div>
-    </div>
-
-    <div class="showcase" id="showcase">
-      <div class="showcase-txt">
-        <h3 data-i18n="sc.h3">MILI, up close.</h3>
-        <p data-i18n="sc.p">A floating 3D view of the app — move your pointer and it turns with you.</p>
-      </div>
-      <div class="phone3d" id="phone3d">
-        <div class="phone3d-inner"><img src="assets/screenshot-home.png" alt="MILI AI app home screen" loading="lazy"></div>
-      </div>
     </div>
   </section>
 
@@ -759,27 +683,25 @@ if(fine){
     el.addEventListener('mouseleave',()=>cring.classList.remove('hover'));
   });
   document.querySelectorAll('.mag').forEach(b=>{
-    b.addEventListener('pointermove',e=>{
+    b.addEventListener('mousemove',e=>{
       const r=b.getBoundingClientRect();
       const x=(e.clientX-r.left-r.width/2)*.25,y=(e.clientY-r.top-r.height/2)*.35;
       b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
     });
-    b.addEventListener('pointerleave',()=>{b.style.transform='';});
-    b.addEventListener('pointercancel',()=>{b.style.transform='';});
+    b.addEventListener('mouseleave',()=>{b.style.transform='';});
   });
 }
 
-// card spotlight + tilt (pointer events: works with mouse and touch)
+// card spotlight + tilt
 document.querySelectorAll('.card').forEach(c=>{
-  c.addEventListener('pointermove',e=>{
+  c.addEventListener('mousemove',e=>{
     const r=c.getBoundingClientRect();
     const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     c.style.setProperty('--mx',(x*100).toFixed(1)+'%');
     c.style.setProperty('--my',(y*100).toFixed(1)+'%');
-    c.style.transform='perspective(700px) rotateY('+((x-.5)*8).toFixed(2)+'deg) rotateX('+(-(y-.5)*8).toFixed(2)+'deg) translateY(-3px)';
+    if(fine)c.style.transform='perspective(700px) rotateY('+((x-.5)*8).toFixed(2)+'deg) rotateX('+(-(y-.5)*8).toFixed(2)+'deg) translateY(-3px)';
   });
-  c.addEventListener('pointerleave',()=>{c.style.transform='';});
-  c.addEventListener('pointercancel',()=>{c.style.transform='';});
+  c.addEventListener('mouseleave',()=>{c.style.transform='';});
 });
 
 // try a command (language aware)
@@ -893,105 +815,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-/* ---------- shared: the MILI holographic core (hero, VR and AR all use it) ---------- */
-function makeCore() {
-  var g = new THREE.Group();
-
-  var shell = new THREE.Mesh(
-    new THREE.SphereGeometry(1.28, 64, 64),
-    new THREE.MeshPhysicalMaterial({
-      color: 0x0a1830, metalness: 0.0, roughness: 0.06,
-      transmission: 1.0, thickness: 1.1, ior: 1.45,
-      clearcoat: 1.0, clearcoatRoughness: 0.05,
-      envMapIntensity: 1.6, transparent: true, opacity: 0.95
-    })
-  );
-  g.add(shell);
-
-  var core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(0.62, 3),
-    new THREE.MeshStandardMaterial({
-      color: 0x0b2a4a, emissive: 0x19d3ff, emissiveIntensity: 2.2,
-      roughness: 0.3, metalness: 0.25
-    })
-  );
-  g.add(core);
-
-  /* neural network: points + lines */
-  var NN = 90;
-  var nnPos = new Float32Array(NN * 3);
-  for (var i = 0; i < NN; i++) {
-    var r = 1.55 + Math.random() * 0.75;
-    var th = Math.random() * Math.PI * 2;
-    var ph = Math.acos(2 * Math.random() - 1);
-    nnPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-    nnPos[i * 3 + 1] = r * Math.cos(ph);
-    nnPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
-  }
-  var nnGeo = new THREE.BufferGeometry();
-  nnGeo.setAttribute('position', new THREE.BufferAttribute(nnPos, 3));
-  var nn = new THREE.Points(nnGeo, new THREE.PointsMaterial({
-    color: 0x8fe9ff, size: 0.035, transparent: true, opacity: 0.85, depthWrite: false
-  }));
-  g.add(nn);
-
-  var linePos = [];
-  for (var a = 0; a < NN; a++) {
-    for (var b = a + 1; b < NN; b++) {
-      var dx = nnPos[a * 3] - nnPos[b * 3];
-      var dy = nnPos[a * 3 + 1] - nnPos[b * 3 + 1];
-      var dz = nnPos[a * 3 + 2] - nnPos[b * 3 + 2];
-      if (dx * dx + dy * dy + dz * dz < 0.16) {
-        linePos.push(nnPos[a * 3], nnPos[a * 3 + 1], nnPos[a * 3 + 2],
-                     nnPos[b * 3], nnPos[b * 3 + 1], nnPos[b * 3 + 2]);
-      }
-    }
-  }
-  var lineGeo = new THREE.BufferGeometry();
-  lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePos, 3));
-  var net = new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({
-    color: 0x19d3ff, transparent: true, opacity: 0.22
-  }));
-  g.add(net);
-
-  /* rings */
-  var ringMat = new THREE.MeshStandardMaterial({
-    color: 0x8fe9ff, emissive: 0x19d3ff, emissiveIntensity: 1.1, metalness: 0.9, roughness: 0.2
-  });
-  var ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.012, 16, 200), ringMat);
-  ring1.rotation.x = Math.PI / 2.2;
-  g.add(ring1);
-  var ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.06, 0.010, 16, 200), ringMat);
-  ring2.rotation.x = Math.PI / 2.9;
-  ring2.rotation.y = 0.5;
-  g.add(ring2);
-
-  /* dust */
-  var N = 420;
-  var pos = new Float32Array(N * 3);
-  for (var d = 0; d < N; d++) {
-    var rr = 1.6 + Math.random() * 1.7;
-    var t2 = Math.random() * Math.PI * 2;
-    var p2 = Math.acos(2 * Math.random() - 1);
-    pos[d * 3] = rr * Math.sin(p2) * Math.cos(t2);
-    pos[d * 3 + 1] = rr * Math.cos(p2);
-    pos[d * 3 + 2] = rr * Math.sin(p2) * Math.sin(t2);
-  }
-  var pgeo = new THREE.BufferGeometry();
-  pgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  var dust = new THREE.Points(pgeo, new THREE.PointsMaterial({
-    color: 0x9fe8ff, size: 0.022, transparent: true, opacity: 0.7, depthWrite: false
-  }));
-  g.add(dust);
-
-  return { group: g, core: core, ring1: ring1, ring2: ring2, dust: dust, net: net, nn: nn };
-}
-
-/* ---------- 4D hero scene ---------- */
-(function heroScene() {
+(function () {
   var canvas = document.getElementById('orb3d');
   if (!canvas) return;
 
@@ -999,12 +823,14 @@ function makeCore() {
   try { gl = canvas.getContext('webgl2') || canvas.getContext('webgl'); } catch (e) {}
   if (!gl) return; // no WebGL -> the 2D CSS orb stays
 
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   var renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { return; }
 
-  renderer.setPixelRatio(DPR);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
 
@@ -1012,23 +838,90 @@ function makeCore() {
   var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
   camera.position.set(0, 0, 5.4);
 
-  /* real lighting: room environment for reflections */
+  // real lighting: room environment for reflections
   var pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   var key = new THREE.DirectionalLight(0xffffff, 2.4);
   key.position.set(3, 4, 5);
   scene.add(key);
-  var green = new THREE.PointLight(0x19d3ff, 45, 25);
-  green.position.set(-3, 2, 2);
-  scene.add(green);
-  var cyan = new THREE.PointLight(0x19d3ff, 30, 25);
-  cyan.position.set(3, -2, 2);
+  var cyan = new THREE.PointLight(0x19d3ff, 45, 25);
+  cyan.position.set(-3, 2, 2);
   scene.add(cyan);
+  var violet = new THREE.PointLight(0x6a4dff, 30, 25);
+  violet.position.set(3, -2, 2);
+  scene.add(violet);
 
-  var core = makeCore();
-  scene.add(core.group);
+  var group = new THREE.Group();
+  scene.add(group);
 
+  // glass shell
+  var shell = new THREE.Mesh(
+    new THREE.SphereGeometry(1.28, 64, 64),
+    new THREE.MeshPhysicalMaterial({
+      color: 0x0a1830,
+      metalness: 0.0,
+      roughness: 0.06,
+      transmission: 1.0,
+      thickness: 1.1,
+      ior: 1.45,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      envMapIntensity: 1.6,
+      transparent: true,
+      opacity: 0.95
+    })
+  );
+  group.add(shell);
+
+  // glowing core
+  var core = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.62, 3),
+    new THREE.MeshStandardMaterial({
+      color: 0x0b2a4a,
+      emissive: 0x19d3ff,
+      emissiveIntensity: 2.2,
+      roughness: 0.3,
+      metalness: 0.25
+    })
+  );
+  group.add(core);
+
+  // rings
+  var ringMat = new THREE.MeshStandardMaterial({
+    color: 0x8fe9ff,
+    emissive: 0x19d3ff,
+    emissiveIntensity: 1.1,
+    metalness: 0.9,
+    roughness: 0.2
+  });
+  var ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.012, 16, 200), ringMat);
+  ring1.rotation.x = Math.PI / 2.2;
+  group.add(ring1);
+  var ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.06, 0.010, 16, 200), ringMat);
+  ring2.rotation.x = Math.PI / 2.9;
+  ring2.rotation.y = 0.5;
+  group.add(ring2);
+
+  // dust particles
+  var N = 420;
+  var pos = new Float32Array(N * 3);
+  for (var i = 0; i < N; i++) {
+    var r = 1.6 + Math.random() * 1.7;
+    var th = Math.random() * Math.PI * 2;
+    var ph = Math.acos(2 * Math.random() - 1);
+    pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+    pos[i * 3 + 1] = r * Math.cos(ph);
+    pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+  }
+  var pgeo = new THREE.BufferGeometry();
+  pgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  var dust = new THREE.Points(pgeo, new THREE.PointsMaterial({
+    color: 0x9fe8ff, size: 0.022, transparent: true, opacity: 0.7, depthWrite: false
+  }));
+  group.add(dust);
+
+  // bloom
   var composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   var bloom = new UnrealBloomPass(new THREE.Vector2(300, 300), 0.5, 0.7, 0.22);
@@ -1045,7 +938,7 @@ function makeCore() {
   resize();
   window.addEventListener('resize', resize);
 
-  /* 4D: mouse + scroll drive the scene */
+  // 4D: mouse + scroll drive the scene
   var tx = 0, ty = 0, px = 0, py = 0;
   window.addEventListener('pointermove', function (e) {
     tx = (e.clientX / window.innerWidth) * 2 - 1;
@@ -1062,20 +955,7 @@ function makeCore() {
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.01 }).observe(canvas);
   }
 
-  /* touch / drag on the orb: drag to spin, tap to pulse */
-  var dragX = 0, dragging = false, lastX = 0, pulse = 0;
-  canvas.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; });
-  window.addEventListener('pointerup', function () { dragging = false; });
-  window.addEventListener('pointercancel', function () { dragging = false; });
-  canvas.addEventListener('pointermove', function (e) {
-    if (!dragging) return;
-    dragX += (e.clientX - lastX) * 0.012;
-    lastX = e.clientX;
-  });
-  canvas.addEventListener('click', function () { pulse = 1; });
-
   var clock = new THREE.Clock();
-  var t0 = performance.now();
 
   function frame() {
     requestAnimationFrame(frame);
@@ -1085,283 +965,24 @@ function makeCore() {
     px += (tx - px) * 0.06;
     py += (ty - py) * 0.06;
 
-    /* cinematic entrance */
-    var k = REDUCE ? 1 : Math.min(1, (performance.now() - t0) / 1400);
-    var e = 1 - Math.pow(1 - k, 3);
-    core.group.scale.setScalar(0.55 + 0.45 * e);
+    group.rotation.y = t * 0.25 + px * 0.55;
+    group.rotation.x = py * 0.35 + sy * 0.7;
 
-    core.group.rotation.y = t * 0.25 + px * 0.55 + dragX;
-    core.group.rotation.x = py * 0.35 + sy * 0.7;
-    camera.position.z = 5.4 - sy * 1.3;
-
-    /* tap pulse */
-    if (pulse > 0.001) {
-      pulse *= 0.92;
-      core.group.scale.setScalar((0.55 + 0.45 * e) * (1 + pulse * 0.18));
-    }
-
-    core.core.rotation.y = t * 0.6;
-    core.core.scale.setScalar(1 + 0.06 * Math.sin(t * 2.4));
-    core.ring1.rotation.z = t * 0.5;
-    core.ring2.rotation.z = -t * 0.35;
-    core.dust.rotation.y = t * 0.08;
-    core.net.rotation.y = -t * 0.05;
+    core.rotation.y = t * 0.6;
+    core.scale.setScalar(1 + 0.06 * Math.sin(t * 2.4));
+    ring1.rotation.z = t * 0.5;
+    ring2.rotation.z = -t * 0.35;
+    dust.rotation.y = t * 0.08;
 
     composer.render();
   }
 
-  if (REDUCE) {
+  if (reduce) {
     composer.render();
   } else {
     frame();
   }
   document.documentElement.classList.add('has3d');
-})();
-
-/* ---------- 3D product showcase (pointer tilt) ---------- */
-(function showcase() {
-  var box = document.getElementById('showcase');
-  var ph = document.getElementById('phone3d');
-  if (!box || !ph) return;
-  box.addEventListener('pointermove', function (e) {
-    var r = box.getBoundingClientRect();
-    var x = (e.clientX - r.left) / r.width - 0.5;
-    var y = (e.clientY - r.top) / r.height - 0.5;
-    ph.style.transform = 'rotateY(' + (x * 26).toFixed(1) + 'deg) rotateX(' + (-y * 14).toFixed(1) + 'deg)';
-  });
-  box.addEventListener('pointerleave', function () { ph.style.transform = ''; });
-})();
-
-/* ---------- VR + AR (real WebXR) ---------- */
-(function xr() {
-  var vrBtn = document.getElementById('vrBtn');
-  var arBtn = document.getElementById('arBtn');
-  var vrNote = document.getElementById('vrNote');
-  var arNote = document.getElementById('arNote');
-  if (!vrBtn || !arBtn) return;
-
-  if (!navigator.xr) {
-    vrNote.textContent = 'VR is not available in this browser — open this page in a VR headset browser.';
-    arNote.textContent = 'AR needs Chrome on Android with ARCore.';
-    return;
-  }
-
-  navigator.xr.isSessionSupported('immersive-vr').then(function (ok) {
-    if (ok) {
-      vrBtn.disabled = false;
-      vrNote.textContent = 'VR is supported here — press the button to enter the MILI universe.';
-      vrNote.classList.add('ok');
-      vrBtn.addEventListener('click', function () { startVR(); });
-    } else {
-      vrNote.textContent = 'VR is not supported on this device — open this page in a VR headset browser.';
-    }
-  }).catch(function () {});
-
-  navigator.xr.isSessionSupported('immersive-ar').then(function (ok) {
-    if (ok) {
-      arBtn.disabled = false;
-      arNote.textContent = 'AR is supported here — press the button and point your phone at the floor.';
-      arNote.classList.add('ok');
-      arBtn.addEventListener('click', function () { startAR(); });
-    } else {
-      arNote.textContent = 'AR needs Chrome on Android with ARCore.';
-    }
-  }).catch(function () {});
-
-  function xrRenderer(alpha) {
-    var r = new THREE.WebGLRenderer({ antialias: true, alpha: alpha });
-    r.setPixelRatio(DPR);
-    r.setSize(window.innerWidth, window.innerHeight);
-    r.xr.enabled = true;
-    if (alpha) r.setClearColor(0x000000, 0);
-    r.domElement.style.cssText = 'position:fixed;inset:0;z-index:99999;width:100%;height:100%';
-    document.body.appendChild(r.domElement);
-    return r;
-  }
-
-  function animateCore(core, t) {
-    core.group.rotation.y = t * 0.25;
-    core.core.rotation.y = t * 0.6;
-    core.core.scale.setScalar(1 + 0.06 * Math.sin(t * 2.4));
-    core.ring1.rotation.z = t * 0.5;
-    core.ring2.rotation.z = -t * 0.35;
-    core.dust.rotation.y = t * 0.08;
-  }
-
-  function startVR() {
-    navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] }).then(function (session) {
-      var r = xrRenderer(false);
-      var scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x030816);
-
-      var pmrem = new THREE.PMREMGenerator(r);
-      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      scene.add(new THREE.HemisphereLight(0x9fe8ff, 0x001030, 1.2));
-      var pl = new THREE.PointLight(0x19d3ff, 30, 20);
-      pl.position.set(0, 1.6, 0);
-      scene.add(pl);
-
-      var core = makeCore();
-      core.group.position.set(0, 1.55, -1.8);
-      scene.add(core.group);
-
-      var grid = new THREE.GridHelper(20, 40, 0x19d3ff, 0x0a3a5a);
-      scene.add(grid);
-
-      var cam = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.01, 100);
-      cam.position.set(0, 1.6, 0.4);
-
-      return r.xr.setSession(session).then(function () {
-        var clock = new THREE.Clock();
-        r.setAnimationLoop(function () {
-          animateCore(core, clock.getElapsedTime());
-          r.render(scene, cam);
-        });
-        session.addEventListener('end', function () {
-          r.setAnimationLoop(null);
-          r.dispose();
-          r.domElement.remove();
-        });
-      });
-    }).catch(function () {
-      vrNote.textContent = 'Could not start VR on this device.';
-    });
-  }
-
-  function startAR() {
-    navigator.xr.requestSession('immersive-ar', {
-      requiredFeatures: ['hit-test'],
-      optionalFeatures: ['dom-overlay'],
-      domOverlay: { root: document.body }
-    }).then(function (session) {
-      var r = xrRenderer(true);
-      var scene = new THREE.Scene();
-
-      var pmrem = new THREE.PMREMGenerator(r);
-      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x001030, 1.4));
-      var pl = new THREE.PointLight(0x19d3ff, 20, 10);
-      pl.position.set(0, 0.6, 0.5);
-      scene.add(pl);
-
-      var core = makeCore();
-      core.group.scale.setScalar(0.22);
-      core.group.visible = false;
-      scene.add(core.group);
-
-      var reticle = new THREE.Mesh(
-        new THREE.RingGeometry(0.06, 0.08, 32).rotateX(-Math.PI / 2),
-        new THREE.MeshBasicMaterial({ color: 0x19d3ff })
-      );
-      reticle.visible = false;
-      scene.add(reticle);
-
-      var cam = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.01, 100);
-
-      return r.xr.setSession(session).then(function () {
-        return session.requestReferenceSpace('viewer').then(function (viewerSpace) {
-          return session.requestHitTestSource({ space: viewerSpace });
-        }).then(function (hitTestSource) {
-          session.addEventListener('select', function () {
-            if (reticle.visible) {
-              core.group.position.copy(reticle.position);
-              core.group.visible = true;
-            }
-          });
-
-          var clock = new THREE.Clock();
-          r.setAnimationLoop(function (time, frame) {
-            if (frame) {
-              var refSpace = r.xr.getReferenceSpace();
-              var results = frame.getHitTestResults(hitTestSource);
-              if (results.length) {
-                var pose = results[0].getPose(refSpace);
-                if (pose) {
-                  reticle.visible = true;
-                  reticle.position.set(pose.transform.position.x, pose.transform.position.y, pose.transform.position.z);
-                  reticle.updateMatrixWorld(true);
-                }
-              } else {
-                reticle.visible = false;
-              }
-            }
-            animateCore(core, clock.getElapsedTime());
-            r.render(scene, cam);
-          });
-
-          session.addEventListener('end', function () {
-            try { hitTestSource.cancel(); } catch (e) {}
-            r.setAnimationLoop(null);
-            r.dispose();
-            r.domElement.remove();
-          });
-        });
-      });
-    }).catch(function () {
-      arNote.textContent = 'Could not start AR on this device.';
-    });
-  }
-})();
-</script>
-<script>
-/* ---------- sound design: muted by default, toggle in the header ---------- */
-(function () {
-  var btn = document.getElementById('sndBtn');
-  if (!btn) return;
-  var on = false, ctx = null, amb = null;
-
-  function ac() {
-    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } }
-    if (ctx && ctx.state === 'suspended') ctx.resume();
-    return ctx;
-  }
-  function tone(f, dur, gain, type) {
-    if (!on) return;
-    var c = ac(); if (!c) return;
-    var o = c.createOscillator(), g = c.createGain();
-    o.type = type || 'sine';
-    o.frequency.value = f;
-    g.gain.setValueAtTime(0.0001, c.currentTime);
-    g.gain.exponentialRampToValueAtTime(gain || 0.04, c.currentTime + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (dur || 0.12));
-    o.connect(g); g.connect(c.destination);
-    o.start(); o.stop(c.currentTime + (dur || 0.12) + 0.03);
-  }
-  function startAmb() {
-    var c = ac(); if (!c || amb) return;
-    var o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
-    o1.type = 'sine'; o1.frequency.value = 110;
-    o2.type = 'sine'; o2.frequency.value = 165;
-    g.gain.value = 0.015;
-    o1.connect(g); o2.connect(g); g.connect(c.destination);
-    o1.start(); o2.start();
-    amb = { o1: o1, o2: o2, g: g };
-  }
-  function stopAmb() {
-    if (!amb) return;
-    try { amb.o1.stop(); amb.o2.stop(); amb.g.disconnect(); } catch (e) {}
-    amb = null;
-  }
-
-  btn.addEventListener('click', function () {
-    on = !on;
-    btn.classList.toggle('on', on);
-    btn.textContent = on ? '🔊' : '🔇';
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (on) { ac(); tone(660, 0.16, 0.05); startAmb(); } else { stopAmb(); }
-  });
-
-  document.addEventListener('pointerdown', function (e) {
-    if (!on) return;
-    var t = e.target;
-    if (t && t.closest && t.closest('a,button,summary,.chip,.card,.plan')) tone(520, 0.08, 0.03, 'triangle');
-  }, true);
-
-  document.addEventListener('pointerover', function (e) {
-    if (!on) return;
-    var t = e.target;
-    if (t && t.closest && t.closest('a,button,.chip')) tone(880, 0.05, 0.012, 'sine');
-  }, true);
 })();
 </script>
 </body>
