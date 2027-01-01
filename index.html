@@ -822,6 +822,23 @@ document.addEventListener('keydown',e=>{
 <div class="visit-badge" id="visitBadge" hidden></div>
 
 <script>
+// ---------- download counter (site/stats.downloads) ----------
+(function(){
+  var FB = window.MILI_FB || {};
+  if(!FB.projectId || !FB.apiKey) return;
+  var docUrl = "https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents/site/stats?key=" + FB.apiKey;
+  function show(n){ var el = document.getElementById("mFree"); if(el && n != null) el.textContent = n; }
+  fetch(docUrl).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if(j && j.fields && j.fields.downloads) show(j.fields.downloads.integerValue);
+  }).catch(function(){});
+  document.querySelectorAll('a[href*=".apk"]').forEach(function(a){
+    a.addEventListener("click", function(){
+      var body = JSON.stringify({writes:[{transform:{document:"projects/"+FB.projectId+"/databases/(default)/documents/site/stats", fieldTransforms:[{fieldPath:"downloads", increment:{integerValue:"1"}}]}}]});
+      fetch("https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents:commit?key=" + FB.apiKey, {method:"POST", headers:{"Content-Type":"application/json"}, body:body}).catch(function(){});
+    });
+  });
+})();
+
 // ---------- members list (public read of the keys collection) ----------
 (function(){
   var FB = window.MILI_FB || {};
