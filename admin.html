@@ -4,161 +4,229 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>MILI AI — Admin</title>
+<title>MILI AI — Admin Dashboard</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
-:root{--c:#00E5FF;--c2:#00A6FF;--bg:#050B14;--card:rgba(10,22,52,.72);--line:rgba(0,229,255,.35);--text:#e8f6ff;--muted:#8fb4d4}
+:root{--c:#00E5FF;--c2:#00A6FF;--bg:#050B14;--card:rgba(10,22,52,.72);--line:rgba(0,229,255,.35);--text:#e8f6ff;--muted:#8fb4d4;--ok:#5fffb0;--warn:#ffd98a}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(120% 70% at 50% 0,#0A1E45,#050B14 60%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh;padding:26px 16px 60px}
-.wrap{max-width:720px;margin:0 auto}
-h1{font-size:22px;letter-spacing:3px;color:#fff;text-shadow:0 0 16px var(--c)}
-.sub{color:var(--muted);font-size:13px;margin:6px 0 20px}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;margin-bottom:14px;overflow:hidden}
-summary{cursor:pointer;padding:16px 18px;font-size:15px;font-weight:700;letter-spacing:.5px;color:#fff;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--c);font-size:20px;line-height:1}
-details[open] summary::after{content:"–"}
-details .body{padding:0 18px 18px}
-label{display:block;font-size:12px;color:var(--c);margin:12px 0 4px;letter-spacing:.5px}
-input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(3,10,26,.8);color:#dff1ff;font-size:13.5px;font-family:ui-monospace,Consolas,monospace}
-input:focus{outline:none;border-color:var(--c);box-shadow:0 0 14px rgba(0,229,255,.25)}
-.hint{font-size:11.5px;color:var(--muted);margin-top:3px}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-button{padding:11px 18px;border-radius:11px;border:1px solid var(--line);background:rgba(0,229,255,.14);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}
-button:hover{background:rgba(0,229,255,.28)}
+body{background:radial-gradient(120% 70% at 50% 0,#0A1E45,#050B14 60%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh;padding-bottom:60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(4,10,26,.85);position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.brand{font-size:17px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px var(--c);font-weight:800}
+.brand span{font-size:10px;letter-spacing:2px;color:var(--c);margin-left:6px}
+.who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.tabs{display:flex;gap:8px;padding:12px 18px 0;flex-wrap:wrap}
+.tabs button{padding:9px 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:#bfe6ff;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:rgba(0,229,255,.2);color:#fff;border-color:var(--c);box-shadow:0 0 16px rgba(0,229,255,.25)}
+main{max-width:900px;margin:0 auto;padding:18px}
+.tab{display:none}
+.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+h2{font-size:15px;letter-spacing:.6px;margin-bottom:10px}
+h3{font-size:13px;color:var(--c);letter-spacing:1px;margin:14px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(3,10,26,.6)}
+.stat b{display:block;font-size:24px;color:var(--c)}
+.stat small{color:var(--muted);font-size:11.5px;letter-spacing:.5px}
+label{display:block;font-size:11.5px;color:var(--c);margin:12px 0 4px;letter-spacing:.4px}
+input,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(3,10,26,.8);color:#dff1ff;font-size:13px;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--c)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+button{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(0,229,255,.14);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+button:hover{background:rgba(0,229,255,.26)}
 button.primary{background:linear-gradient(135deg,#00E5FF,#00A6FF);border-color:transparent;color:#03102a}
 button.ghost{background:none;color:var(--muted)}
-#status{font-size:12.5px;color:var(--c);margin-top:12px;min-height:18px}
-pre{background:rgba(3,10,26,.8);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:11.5px;color:#bfe6ff;overflow-x:auto;white-space:pre-wrap;word-break:break-all;margin-top:12px}
+button:disabled{opacity:.45;cursor:default}
+.hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+.msg{font-size:12.5px;color:var(--c);margin-top:10px;min-height:18px}
+pre{background:rgba(3,10,26,.8);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:11.5px;color:#bfe6ff;overflow-x:auto;white-space:pre-wrap;word-break:break-all;margin-top:10px}
+.pay{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:rgba(3,10,26,.55)}
+.pay .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.pay img{max-width:100%;border-radius:10px;margin-top:10px;display:block;max-height:320px}
+.pay .act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.faqrow{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(3,10,26,.5)}
 ol{padding-left:20px;font-size:13px;color:#cfe6f7}
 ol li{margin:6px 0}
-.note{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);color:#ffd98a;font-size:12.5px}
 a{color:var(--c)}
+.badge{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--c)}
+.note{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);color:var(--warn);font-size:12.5px;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>MILI AI — ADMIN</h1>
-  <p class="sub">Hidden page · not linked from the website · search engines blocked.</p>
 
-  <details id="fbBox">
-    <summary>🔥 Firebase settings <span style="font-weight:400;font-size:11.5px;color:var(--muted)">(open / close)</span></summary>
-    <div class="body">
-      <p class="hint">Apne Firebase project ki details yahan daalein — ye aapke browser me save hoti hain.</p>
+<div class="top">
+  <div class="brand">MILI AI <span>ADMIN</span></div>
+  <div class="who">
+    <span id="whoTxt">Not signed in</span>
+    <button class="primary" id="btnSignIn">Sign in with Google</button>
+    <button class="ghost" id="btnSignOut" hidden>Sign out</button>
+  </div>
+</div>
 
-      <label>Project ID</label>
-      <input id="f_projectId" placeholder="mili-ai-xxxxx">
+<div class="tabs">
+  <button data-tab="overview" class="on">Overview</button>
+  <button data-tab="payments">Payments</button>
+  <button data-tab="site">Site settings</button>
+  <button data-tab="firebase">Firebase</button>
+  <button data-tab="rules">Rules</button>
+  <button data-tab="help">Help</button>
+</div>
 
-      <label>API Key (web)</label>
-      <input id="f_apiKey" placeholder="AIza...">
+<main>
+  <!-- OVERVIEW -->
+  <section class="tab on" id="tab-overview">
+    <div class="card">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><b id="sPending">—</b><small>PENDING PAYMENTS</small></div>
+        <div class="stat"><b id="sApproved">—</b><small>APPROVED</small></div>
+        <div class="stat"><b id="sPro">—</b><small>PRO USERS</small></div>
+        <div class="stat"><b id="sUsers">—</b><small>ACCOUNTS</small></div>
+      </div>
+      <div class="msg" id="ovMsg"></div>
+    </div>
+  </section>
 
-      <label>Auth domain</label>
-      <input id="f_authDomain" placeholder="mili-ai-xxxxx.firebaseapp.com">
+  <!-- PAYMENTS -->
+  <section class="tab" id="tab-payments">
+    <div class="card">
+      <h2>Payments — pending approvals</h2>
+      <div class="row"><button id="btnReload">Reload</button></div>
+      <div class="msg" id="payMsg"></div>
+      <div id="payList" style="margin-top:12px"></div>
+    </div>
+  </section>
 
-      <label>App ID</label>
-      <input id="f_appId" placeholder="1:1234567890:web:abcdef">
+  <!-- SITE SETTINGS -->
+  <section class="tab" id="tab-site">
+    <div class="card">
+      <h2>Website settings</h2>
+      <p class="hint">Save karte hi website (index.html) in values ko Firestore se utha kar dikhata hai.</p>
 
-      <label>Messaging sender ID</label>
-      <input id="f_messagingSenderId" placeholder="1234567890">
+      <h3>PRICES (Rs)</h3>
+      <div class="grid">
+        <div><label>Monthly</label><input id="s_monthly" placeholder="499"></div>
+        <div><label>Yearly</label><input id="s_yearly" placeholder="3999"></div>
+        <div><label>Lifetime (old)</label><input id="s_lifeOld" placeholder="9,999"></div>
+        <div><label>Lifetime (offer)</label><input id="s_lifeOffer" placeholder="4,999"></div>
+      </div>
 
-      <label>Storage bucket</label>
-      <input id="f_storageBucket" placeholder="mili-ai-xxxxx.appspot.com">
+      <h3>LAUNCH OFFER</h3>
+      <div class="grid">
+        <div><label>Seats limit</label><input id="s_limit" placeholder="100"></div>
+        <div><label>Claimed</label><input id="s_claimed" placeholder="0"></div>
+      </div>
 
-      <label>Measurement ID (optional)</label>
-      <input id="f_measurementId" placeholder="G-XXXXXXX">
+      <h3>CONTACT</h3>
+      <div class="grid">
+        <div><label>WhatsApp number (with country code, no +)</label><input id="s_whatsapp" placeholder="923144005234"></div>
+        <div><label>Support email</label><input id="s_email" placeholder="businessprofile9343@gmail.com"></div>
+      </div>
 
-      <label>Admin email (whitelist)</label>
-      <input id="f_adminEmail" placeholder="businessprofile9343@gmail.com">
+      <h3>FAQ (English)</h3>
+      <div id="faqList"></div>
+      <div class="row"><button id="btnAddFaq">+ Add FAQ</button></div>
 
+      <div class="row">
+        <button class="primary" id="btnSaveSite">Save website settings</button>
+        <button class="ghost" id="btnLoadSite">Reload from server</button>
+      </div>
+      <div class="msg" id="siteMsg"></div>
+    </div>
+  </section>
+
+  <!-- FIREBASE -->
+  <section class="tab" id="tab-firebase">
+    <div class="card">
+      <h2>Firebase settings</h2>
+      <p class="hint">Firebase console → Project settings → General → Your apps → Web app.</p>
+      <label>Project ID</label><input id="f_projectId" placeholder="mili-ai-xxxxx">
+      <label>API Key (web)</label><input id="f_apiKey" placeholder="AIza...">
+      <label>Auth domain</label><input id="f_authDomain" placeholder="mili-ai-xxxxx.firebaseapp.com">
+      <label>App ID</label><input id="f_appId" placeholder="1:1234567890:web:abcdef">
+      <label>Messaging sender ID</label><input id="f_messagingSenderId" placeholder="1234567890">
+      <label>Storage bucket</label><input id="f_storageBucket" placeholder="mili-ai-xxxxx.appspot.com">
+      <label>Measurement ID (optional)</label><input id="f_measurementId" placeholder="G-XXXXXXX">
+      <label>Admin email (whitelist)</label><input id="f_adminEmail" placeholder="businessprofile9343@gmail.com">
       <div class="row">
         <button class="primary" id="btnSave">Save</button>
         <button id="btnCopy">Copy JSON</button>
         <button class="ghost" id="btnClear">Clear</button>
       </div>
-      <div id="status"></div>
+      <div class="msg" id="status"></div>
       <pre id="out" hidden></pre>
+      <div class="note">Ye page public URL par hai — sirf Firebase ki public config daalein. Password, private key ya service account JSON kabhi na daalein.</div>
     </div>
-  </details>
+  </section>
 
-  <details id="payBox">
-    <summary>💳 Payments — pending approvals</summary>
-    <div class="body">
-      <p class="hint">Sign in with the admin Google account to see pending payments and approve them.</p>
-      <div class="row">
-        <button class="primary" id="btnAdminIn">Sign in with Google</button>
-        <button class="ghost" id="btnAdminOut" hidden>Sign out</button>
-      </div>
-      <div id="adminWho" class="hint" style="margin-top:8px"></div>
-      <div id="payList" style="margin-top:14px"></div>
-      <div id="payMsg" class="hint" style="margin-top:8px"></div>
-    </div>
-  </details>
-
-  <details>
-    <summary>🔒 Firestore rules (copy to console)</summary>
-    <div class="body">
-      <p class="hint">Firebase console → Firestore Database → Rules → paste this → Publish. Isse users khud ko PRO nahi bana sakte.</p>
+  <!-- RULES -->
+  <section class="tab" id="tab-rules">
+    <div class="card">
+      <h2>Firestore rules</h2>
+      <p class="hint">Firebase console → Firestore Database → Rules → paste → Publish. Isse users khud ko PRO nahi bana sakte.</p>
       <pre id="rulesTxt"></pre>
       <div class="row"><button id="btnRules">Copy rules</button></div>
     </div>
-  </details>
+  </section>
 
-  <details>
-    <summary>📖 How to get these</summary>
-    <div class="body">
+  <!-- HELP -->
+  <section class="tab" id="tab-help">
+    <div class="card">
+      <h2>Setup — step by step</h2>
       <ol>
-        <li><a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> kholo → <b>Add project</b> → naam <b>mili-ai</b>.</li>
-        <li>Project ke andar <b>Build → Authentication → Sign-in method → Google → Enable</b>.</li>
+        <li><a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> → <b>Add project</b> → naam <b>mili-ai</b>.</li>
+        <li><b>Build → Authentication → Sign-in method → Google → Enable</b>.</li>
         <li><b>Build → Firestore Database → Create database</b> (production mode).</li>
-        <li><b>Project settings (gear) → General → Your apps → Web app (</> icon)</b> → app banao.</li>
-        <li>Jo config box milega usme se <b>apiKey, authDomain, projectId, appId, messagingSenderId, storageBucket</b> copy karke upar wale box me paste karo.</li>
-        <li><b>Save</b> dabao.</li>
+        <li><b>Project settings → General → Your apps → Web app</b> → app banao → config copy karo.</li>
+        <li>Is page ke <b>Firebase</b> tab me paste karke <b>Save</b> karo.</li>
+        <li><b>Rules</b> tab se rules copy karke Firestore console me paste + Publish.</li>
+        <li>Website par <b>firebase-config.js</b> me wahi config daal do (ya mujhe JSON bhej do).</li>
       </ol>
-      <div class="note">Ye page public URL par hai — isliye sirf Firebase ki public config daalein (ye khud secret nahi hoti). Koi password, private key ya service account JSON yahan kabhi na daalein.</div>
     </div>
-  </details>
-</div>
+  </section>
+</main>
 
 <script src="firebase-config.js"></script>
 <script>
+const $=id=>document.getElementById(id);
 const F=["projectId","apiKey","authDomain","appId","messagingSenderId","storageBucket","measurementId","adminEmail"];
 const K="mili_admin_fb";
-function load(){
-  let d={};
-  try{d=JSON.parse(localStorage.getItem(K)||"{}");}catch(e){}
-  F.forEach(k=>{const el=document.getElementById("f_"+k);if(el&&d[k])el.value=d[k];});
-}
-function save(){
-  const d={};
-  F.forEach(k=>{const el=document.getElementById("f_"+k);d[k]=(el?el.value.trim():"");});
-  try{localStorage.setItem(K,JSON.stringify(d));document.getElementById("status").textContent="Saved ✓";}
-  catch(e){document.getElementById("status").textContent="Could not save";}
+
+// tabs
+document.querySelectorAll(".tabs button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+    document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+b.dataset.tab));
+  };
+});
+
+// ---- firebase config (localStorage) ----
+function cfgLoad(){
+  let d={}; try{d=JSON.parse(localStorage.getItem(K)||"{}");}catch(e){}
+  F.forEach(k=>{const el=$("f_"+k); if(el&&d[k]) el.value=d[k];});
   return d;
 }
-document.getElementById("btnSave").onclick=save;
-document.getElementById("btnCopy").onclick=()=>{
-  const d=save();
-  const txt=JSON.stringify(d,null,2);
-  const out=document.getElementById("out");
-  out.hidden=false;out.textContent=txt;
-  try{navigator.clipboard.writeText(txt);document.getElementById("status").textContent="Copied ✓";}catch(e){}
+function cfgSave(){
+  const d={}; F.forEach(k=>{const el=$("f_"+k); d[k]=el?el.value.trim():"";});
+  try{localStorage.setItem(K,JSON.stringify(d)); $("status").textContent="Saved ✓";}catch(e){$("status").textContent="Could not save";}
+  return d;
+}
+$("btnSave").onclick=()=>{cfgSave(); location.reload();};
+$("btnCopy").onclick=()=>{
+  const d=cfgSave(), out=$("out");
+  out.hidden=false; out.textContent=JSON.stringify(d,null,2);
+  try{navigator.clipboard.writeText(out.textContent); $("status").textContent="Copied ✓";}catch(e){}
 };
-document.getElementById("btnClear").onclick=()=>{
-  F.forEach(k=>{const el=document.getElementById("f_"+k);if(el)el.value="";});
-  localStorage.removeItem(K);
-  document.getElementById("out").hidden=true;
-  document.getElementById("status").textContent="Cleared";
-};
-load();
+$("btnClear").onclick=()=>{F.forEach(k=>{const el=$("f_"+k); if(el)el.value="";}); localStorage.removeItem(K); $("out").hidden=true; $("status").textContent="Cleared";};
 
-// ---------- admin payments (Firebase) ----------
-(function(){
-  const rules = `rules_version = '2';
+// ---- rules text ----
+function rulesText(){
+  const em=($("f_adminEmail").value||"your-admin-email@gmail.com").trim();
+  return `rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAdmin(){ return request.auth != null && request.auth.token.email == 'ADMIN_EMAIL'; }
+    function isAdmin(){ return request.auth != null && request.auth.token.email == '${em}'; }
     match /users/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
       allow write: if isAdmin();
     }
     match /payments/{id} {
@@ -168,74 +236,129 @@ service cloud.firestore {
       allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
       allow update, delete: if isAdmin();
     }
+    match /site/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
   }
 }`;
-  const rt = document.getElementById("rulesTxt");
-  rt.textContent = rules.replace("ADMIN_EMAIL", (document.getElementById("f_adminEmail").value || "your-admin-email@gmail.com"));
-  document.getElementById("btnRules").onclick = ()=>{
-    const t = rt.textContent;
-    try{ navigator.clipboard.writeText(t); document.getElementById("btnRules").textContent="Copied ✓"; setTimeout(()=>document.getElementById("btnRules").textContent="Copy rules",1500); }catch(e){}
-  };
+}
+$("rulesTxt").textContent=rulesText();
+$("btnRules").onclick=()=>{try{navigator.clipboard.writeText(rulesText());$("btnRules").textContent="Copied ✓";setTimeout(()=>$("btnRules").textContent="Copy rules",1500);}catch(e){}};
 
-  let FB = window.MILI_FB || {};
-  try{ const ls = JSON.parse(localStorage.getItem("mili_admin_fb") || "{}"); if(!FB.apiKey && ls.apiKey) FB = ls; }catch(e){}
-  const payMsg = document.getElementById("payMsg");
-  if(!FB.apiKey || !FB.projectId){ payMsg.textContent = "Firebase config missing — add it in the Firebase settings section above."; return; }
+cfgLoad();
 
-  (async ()=>{
-    const appMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
-    const authMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
-    const dbMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
-    const app = appMod.initializeApp(FB);
-    const auth = authMod.getAuth(app);
-    const db = dbMod.getFirestore(app);
-    const provider = new authMod.GoogleAuthProvider();
-    const adminEmail = (document.getElementById("f_adminEmail").value || "").trim().toLowerCase();
+// ---- FAQ editor (works offline, saved with site settings) ----
+let faqs=[];
+function renderFaq(){
+  const box=$("faqList"); box.innerHTML="";
+  faqs.forEach((f,i)=>{
+    const d=document.createElement("div"); d.className="faqrow";
+    d.innerHTML='<label>Question '+(i+1)+'</label><input data-fq="'+i+'" value=""><label>Answer '+(i+1)+'</label><textarea data-fa="'+i+'" rows="2"></textarea><div class="row"><button class="ghost" data-del="'+i+'">Remove</button></div>';
+    d.querySelector('[data-fq]').value=f.q||"";
+    d.querySelector('[data-fa]').value=f.a||"";
+    d.querySelector("[data-del]").onclick=()=>{faqs.splice(i,1);renderFaq();};
+    box.appendChild(d);
+  });
+  box.querySelectorAll("[data-fq]").forEach(el=>el.oninput=()=>{faqs[+el.dataset.fq].q=el.value;});
+  box.querySelectorAll("[data-fa]").forEach(el=>el.oninput=()=>{faqs[+el.dataset.fa].a=el.value;});
+}
+$("btnAddFaq").onclick=()=>{faqs.push({q:"",a:""});renderFaq();};
+renderFaq();
 
-    document.getElementById("btnAdminIn").onclick = ()=>authMod.signInWithPopup(auth, provider).catch(e=>payMsg.textContent="Sign-in failed: "+(e.message||e));
-    document.getElementById("btnAdminOut").onclick = ()=>authMod.signOut(auth);
+// ---- Firebase ----
+let FB={}; try{FB=JSON.parse(localStorage.getItem(K)||"{}");}catch(e){}
+if(!FB.apiKey && window.MILI_FB) FB=window.MILI_FB;
+const fbReady = !!(FB && FB.apiKey && FB.projectId);
 
-    authMod.onAuthStateChanged(auth, async user=>{
-      const who = document.getElementById("adminWho");
-      const list = document.getElementById("payList");
-      if(!user){ who.textContent=""; list.innerHTML=""; document.getElementById("btnAdminOut").hidden=true; return; }
-      document.getElementById("btnAdminOut").hidden=false;
-      const email = (user.email||"").toLowerCase();
-      who.textContent = "Signed in: " + email;
-      if(adminEmail && email !== adminEmail){ payMsg.textContent="This account is not the admin email ("+adminEmail+")."; list.innerHTML=""; return; }
-      payMsg.textContent="Loading pending payments…";
-      try{
-        const q = dbMod.query(dbMod.collection(db,"payments"), dbMod.where("status","==","pending"));
-        const snap = await dbMod.getDocs(q);
-        payMsg.textContent = snap.size + " pending payment(s)";
-        list.innerHTML="";
-        snap.forEach(d=>{
-          const x = d.data();
-          const box = document.createElement("div");
-          box.style.cssText="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px";
-          box.innerHTML = "<b>"+ (x.email||"—") +"</b> · "+ (x.plan||"—") +" · "+ (x.price||"") +
-            "<br><span style='color:var(--muted)'>Txn: "+(x.txnId||"—")+(x.refCode?(" · ref: "+x.refCode):"")+"</span>";
-          if(x.shot){ const im=document.createElement("img"); im.src=x.shot; im.style.cssText="max-width:100%;border-radius:10px;margin-top:8px;display:block"; box.appendChild(im); }
-          const ok = document.createElement("button"); ok.textContent="Approve"; ok.className="primary"; ok.style.marginTop="8px";
-          ok.onclick = async ()=>{
-            ok.disabled = true;
-            try{
-              const days = x.plan==="monthly"?30:(x.plan==="yearly"?365:0);
-              const until = days ? new Date(Date.now()+days*86400000).toISOString() : null;
-              await dbMod.setDoc(dbMod.doc(db,"users",x.uid), {pro:true, plan:x.plan, expiresAt:until, approvedAt:dbMod.serverTimestamp(), email:x.email||""}, {merge:true});
-              await dbMod.updateDoc(dbMod.doc(db,"payments",d.id), {status:"approved", approvedAt:dbMod.serverTimestamp()});
-              box.style.opacity=".5"; ok.textContent="Approved ✓";
-            }catch(e){ payMsg.textContent="Approve failed: "+(e.message||e); ok.disabled=false; }
-          };
-          const no = document.createElement("button"); no.textContent="Reject"; no.className="ghost"; no.style.marginLeft="8px";
-          no.onclick = async ()=>{ no.disabled=true; try{ await dbMod.updateDoc(dbMod.doc(db,"payments",d.id), {status:"rejected"}); box.style.opacity=".5"; no.textContent="Rejected"; }catch(e){} };
-          box.appendChild(ok); box.appendChild(no);
-          list.appendChild(box);
-        });
-      }catch(e){ payMsg.textContent = "Could not load payments: " + (e.message||e); }
+let app,auth,db,dbMod,authed=false;
+async function initFb(){
+  const appMod=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+  const authMod=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+  dbMod=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+  app=appMod.initializeApp(FB);
+  auth=authMod.getAuth(app);
+  db=dbMod.getFirestore(app);
+  const provider=new authMod.GoogleAuthProvider();
+  $("btnSignIn").onclick=()=>authMod.signInWithPopup(auth,provider).catch(e=>$("ovMsg").textContent="Sign-in failed: "+(e.message||e));
+  $("btnSignOut").onclick=()=>authMod.signOut(auth);
+  authMod.onAuthStateChanged(auth, user=>{
+    authed=!!user;
+    $("whoTxt").textContent = user ? (user.email||"signed in") : "Not signed in";
+    $("btnSignIn").hidden=!!user; $("btnSignOut").hidden=!user;
+    if(user){ loadAll(); } else { $("payList").innerHTML=""; $("ovMsg").textContent="Sign in to load data."; }
+  });
+}
+if(fbReady){ initFb().catch(e=>{$("ovMsg").textContent="Firebase init failed: "+e;}); }
+else { $("ovMsg").textContent="Firebase config missing — go to the Firebase tab and save it."; $("payMsg").textContent="Firebase config missing."; }
+
+// ---- load payments + stats ----
+async function loadAll(){
+  if(!authed||!db) return;
+  try{
+    const ps=await dbMod.getDocs(dbMod.collection(db,"payments"));
+    let pend=[],appr=0;
+    ps.forEach(d=>{const x=d.data(); if(x.status==="pending") pend.push({id:d.id,x}); else if(x.status==="approved") appr++;});
+    $("sPending").textContent=pend.length; $("sApproved").textContent=appr;
+    $("payMsg").textContent=pend.length+" pending payment(s)";
+    const list=$("payList"); list.innerHTML="";
+    pend.sort((a,b)=>((b.x.createdAt&&b.x.createdAt.seconds)||0)-((a.x.createdAt&&a.x.createdAt.seconds)||0));
+    pend.forEach(p=>{
+      const x=p.x, box=document.createElement("div"); box.className="pay";
+      box.innerHTML='<div class="head"><b>'+(x.email||"—")+'</b><span>'+ (x.plan||"—")+' · '+ (x.price||"") +'</span></div>'+
+        '<div class="hint">Txn: '+(x.txnId||"—")+(x.refCode?(" · ref: "+x.refCode):"")+'</div>';
+      if(x.shot){ const im=document.createElement("img"); im.src=x.shot; box.appendChild(im); }
+      const act=document.createElement("div"); act.className="act";
+      const ok=document.createElement("button"); ok.className="primary"; ok.textContent="Approve";
+      ok.onclick=async()=>{
+        ok.disabled=true;
+        try{
+          const days = x.plan==="monthly"?30:(x.plan==="yearly"?365:0);
+          const until = days ? new Date(Date.now()+days*86400000).toISOString() : null;
+          await dbMod.setDoc(dbMod.doc(db,"users",x.uid), {pro:true, plan:x.plan, expiresAt:until, approvedAt:dbMod.serverTimestamp(), email:x.email||""}, {merge:true});
+          await dbMod.updateDoc(dbMod.doc(db,"payments",p.id), {status:"approved", approvedAt:dbMod.serverTimestamp()});
+          box.style.opacity=".45"; ok.textContent="Approved ✓";
+        }catch(e){ $("payMsg").textContent="Approve failed: "+(e.message||e); ok.disabled=false; }
+      };
+      const no=document.createElement("button"); no.className="ghost"; no.textContent="Reject";
+      no.onclick=async()=>{ no.disabled=true; try{ await dbMod.updateDoc(dbMod.doc(db,"payments",p.id), {status:"rejected"}); box.style.opacity=".45"; no.textContent="Rejected"; }catch(e){ no.disabled=false; } };
+      act.appendChild(ok); act.appendChild(no); box.appendChild(act); list.appendChild(box);
     });
-  })();
-})();
+    // users stats
+    const us=await dbMod.getDocs(dbMod.collection(db,"users"));
+    let pro=0; us.forEach(d=>{ if(d.data().pro) pro++; });
+    $("sUsers").textContent=us.size; $("sPro").textContent=pro;
+  }catch(e){ $("payMsg").textContent="Load failed: "+(e.message||e); }
+}
+$("btnReload").onclick=loadAll;
+
+// ---- site settings ----
+async function loadSite(){
+  if(!db) return;
+  try{
+    const snap=await dbMod.getDoc(dbMod.doc(db,"site","config"));
+    if(!snap.exists()){ $("siteMsg").textContent="No site settings saved yet — defaults are on the website."; return; }
+    const d=snap.data();
+    if(d.prices){ $("s_monthly").value=d.prices.monthly||""; $("s_yearly").value=d.prices.yearly||""; $("s_lifeOld").value=d.prices.lifeOld||""; $("s_lifeOffer").value=d.prices.lifeOffer||""; }
+    if(d.offer){ $("s_limit").value=d.offer.limit||""; $("s_claimed").value=d.offer.claimed||""; }
+    $("s_whatsapp").value=d.whatsapp||""; $("s_email").value=d.email||"";
+    faqs=(d.faq||[]).map(f=>({q:f.q||"",a:f.a||""})); renderFaq();
+    $("siteMsg").textContent="Loaded ✓";
+  }catch(e){ $("siteMsg").textContent="Load failed: "+(e.message||e); }
+}
+$("btnLoadSite").onclick=loadSite;
+$("btnSaveSite").onclick=async()=>{
+  if(!db){ $("siteMsg").textContent="Sign in first."; return; }
+  const data={
+    prices:{monthly:$("s_monthly").value.trim(), yearly:$("s_yearly").value.trim(), lifeOld:$("s_lifeOld").value.trim(), lifeOffer:$("s_lifeOffer").value.trim()},
+    offer:{limit:parseInt($("s_limit").value||"100",10)||100, claimed:parseInt($("s_claimed").value||"0",10)||0},
+    whatsapp:$("s_whatsapp").value.trim(), email:$("s_email").value.trim(),
+    faq:faqs.filter(f=>f.q.trim()||f.a.trim()),
+    updatedAt:dbMod.serverTimestamp()
+  };
+  try{ await dbMod.setDoc(dbMod.doc(db,"site","config"), data, {merge:true}); $("siteMsg").textContent="Saved ✓ — website will pick it up on next load."; }
+  catch(e){ $("siteMsg").textContent="Save failed: "+(e.message||e); }
+};
 </script>
 </body>
 </html>

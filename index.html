@@ -435,7 +435,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
     <div class="plans">
       <div class="plan">
         <h3 data-i18n="plan.m">Monthly</h3>
-        <div class="price">Rs 499</div>
+        <div class="price" id="pMonthly">Rs 499</div>
         <div class="per" data-i18n="plan.m.per">1 month · launch price</div>
         <ul>
           <li data-i18n="plan.m.b1">Unlimited reminders &amp; daily tasks</li>
@@ -448,7 +448,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
       <div class="plan best">
         <span class="tag" data-i18n="plan.best">BEST VALUE</span>
         <h3 data-i18n="plan.y">Yearly</h3>
-        <div class="price">Rs 3,999</div>
+        <div class="price" id="pYearly">Rs 3,999</div>
         <div class="per" data-i18n="plan.y.per">12 months · launch price</div>
         <ul>
           <li data-i18n="plan.y.b1">Everything in Monthly</li>
@@ -460,8 +460,8 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
       </div>
       <div class="plan">
         <h3 data-i18n="plan.l">Lifetime</h3>
-        <div class="old">Rs 9,999</div>
-        <div class="price">Rs 4,999</div>
+        <div class="old" id="pLifeOld">Rs 9,999</div>
+        <div class="price" id="pLifeOffer">Rs 4,999</div>
         <div class="per" data-i18n="plan.l.per">one time · launch price</div>
         <ul>
           <li data-i18n="plan.l.b1">Everything in Yearly</li>
@@ -592,6 +592,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"MILI AI","operatingSystem":"Android 5.1+","applicationCategory":"Utilities","url":"https://abdul-ahad07.github.io/","image":"https://abdul-ahad07.github.io/assets/og.png","description":"MILI AI is a smart voice assistant for Android. Talk to her and she controls your phone — calls, WhatsApp, reminders, alarms, apps and more.","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"}}
 </script>
+<script src="firebase-config.js"></script>
 <script src="lang.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -795,5 +796,49 @@ document.addEventListener('keydown',e=>{
 (function(){var b=document.getElementById('visitBadge');if(!b)return;try{var k='office_visits';var n=parseInt(localStorage.getItem(k)||'0',10)+1;localStorage.setItem(k,String(n));b.textContent=n>=2?'WELCOME BACK · VISIT '+String(n).padStart(2,'0'):'VISIT '+String(n).padStart(2,'0');b.classList.toggle('back',n>=2);b.hidden=false;}catch(e){}})();
 </script>
 <div class="visit-badge" id="visitBadge" hidden></div>
+
+<script>
+// ---------- optional: site settings from Firestore (managed in admin.html) ----------
+(function(){
+  var FB = window.MILI_FB || {};
+  if(!FB.apiKey || !FB.projectId) return;
+  import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js").then(async function(appMod){
+    var dbMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+    var app = appMod.initializeApp(FB);
+    var db = dbMod.getFirestore(app);
+    var snap = await dbMod.getDoc(dbMod.doc(db, "site", "config"));
+    if(!snap.exists()) return;
+    var d = snap.data() || {};
+    var setTxt = function(id, v){ var el = document.getElementById(id); if(el && v) el.textContent = "Rs " + v; };
+    if(d.prices){
+      setTxt("pMonthly", d.prices.monthly); setTxt("pYearly", d.prices.yearly);
+      setTxt("pLifeOld", d.prices.lifeOld); setTxt("pLifeOffer", d.prices.lifeOffer);
+    }
+    if(d.offer){
+      if(d.offer.limit) cnt.limit = +d.offer.limit || cnt.limit;
+      if(typeof d.offer.claimed === "number") cnt.claimed = d.offer.claimed;
+      renderCounter();
+    }
+    if(d.whatsapp){
+      var num = String(d.whatsapp).replace(/[^0-9]/g, "");
+      document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+        a.href = a.href.replace(/wa\.me\/\d+/, "wa.me/" + num);
+      });
+    }
+    if(d.faq && d.faq.length){
+      var box = document.getElementById("faq");
+      if(box){
+        box.querySelectorAll("details").forEach(function(x){ x.remove(); });
+        d.faq.forEach(function(f){
+          var det = document.createElement("details");
+          var sm = document.createElement("summary"); sm.textContent = f.q || "";
+          var p2 = document.createElement("p"); p2.textContent = f.a || "";
+          det.appendChild(sm); det.appendChild(p2); box.appendChild(det);
+        });
+      }
+    }
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
