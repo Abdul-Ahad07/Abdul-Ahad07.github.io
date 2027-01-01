@@ -57,7 +57,11 @@ a{color:var(--c)}
   <div class="brand">MILI AI <span>ADMIN</span></div>
   <div class="who">
     <span id="whoTxt">Not signed in</span>
-    <button class="primary" id="btnSignIn">Sign in with Google</button>
+    <div id="loginForm" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <input id="lgEmail" type="email" placeholder="admin email" style="width:180px;padding:8px 10px;font-size:12px">
+      <input id="lgPass" type="password" placeholder="password" style="width:130px;padding:8px 10px;font-size:12px">
+      <button class="primary" id="btnSignIn">Sign in</button>
+    </div>
     <button class="ghost" id="btnSignOut" hidden>Sign out</button>
   </div>
 </div>
@@ -225,6 +229,7 @@ a{color:var(--c)}
       <ol>
         <li><a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> → <b>Add project</b> → naam <b>mili-ai</b>.</li>
         <li><b>Build → Authentication → Sign-in method → Google → Enable</b>.</li>
+        <li>Admin login ke liye: <b>Sign-in method → Email/Password → Enable</b> → phir <b>Users → Add user</b> → apna admin email + password daalo.</li>
         <li><b>Build → Firestore Database → Create database</b> (production mode).</li>
         <li><b>Project settings → General → Your apps → Web app</b> → app banao → config copy karo.</li>
         <li>Is page ke <b>Firebase</b> tab me paste karke <b>Save</b> karo.</li>
@@ -339,13 +344,18 @@ async function initFb(){
   app=appMod.initializeApp(FB);
   auth=authMod.getAuth(app);
   db=dbMod.getFirestore(app);
-  const provider=new authMod.GoogleAuthProvider();
-  $("btnSignIn").onclick=()=>authMod.signInWithPopup(auth,provider).catch(e=>$("ovMsg").textContent="Sign-in failed: "+(e.message||e));
+  $("btnSignIn").onclick=()=>{
+    const em=($("lgEmail").value||"").trim(), pw=$("lgPass").value||"";
+    if(!em||!pw){ $("ovMsg").textContent="Enter admin email and password."; return; }
+    authMod.signInWithEmailAndPassword(auth, em, pw).catch(e=>{
+      $("ovMsg").textContent="Sign-in failed: "+(e.message||e);
+    });
+  };
   $("btnSignOut").onclick=()=>authMod.signOut(auth);
   authMod.onAuthStateChanged(auth, user=>{
     authed=!!user;
     $("whoTxt").textContent = user ? (user.email||"signed in") : "Not signed in";
-    $("btnSignIn").hidden=!!user; $("btnSignOut").hidden=!user;
+    $("loginForm").style.display = user ? "none" : "flex"; $("btnSignOut").hidden=!user;
     if(user){ loadAll(); } else { $("payList").innerHTML=""; $("ovMsg").textContent="Sign in to load data."; }
   });
 }
