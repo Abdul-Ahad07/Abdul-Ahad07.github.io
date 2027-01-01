@@ -65,6 +65,7 @@ a{color:var(--c)}
 <div class="tabs">
   <button data-tab="overview" class="on">Overview</button>
   <button data-tab="payments">Payments</button>
+  <button data-tab="users">Users</button>
   <button data-tab="site">Site settings</button>
   <button data-tab="grant">Give PRO</button>
   <button data-tab="firebase">Firebase</button>
@@ -94,6 +95,17 @@ a{color:var(--c)}
       <div class="row"><button id="btnReload">Reload</button></div>
       <div class="msg" id="payMsg"></div>
       <div id="payList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- USERS -->
+  <section class="tab" id="tab-users">
+    <div class="card">
+      <h2>Users</h2>
+      <p class="hint">PRO users list — days extend karo, lifetime do, ya revoke karo.</p>
+      <div class="row"><button id="btnUsersReload">Reload</button></div>
+      <div class="msg" id="usersMsg"></div>
+      <div id="usersList" style="margin-top:12px"></div>
     </div>
   </section>
 
@@ -358,6 +370,50 @@ async function loadAll(){
   }catch(e){ $("payMsg").textContent="Load failed: "+(e.message||e); }
 }
 $("btnReload").onclick=loadAll;
+
+// ---- users list ----
+async function loadUsers(){
+  const msg=$("usersMsg"), list=$("usersList");
+  if(!db){ msg.textContent="Sign in first."; return; }
+  msg.textContent="Loading…"; list.innerHTML="";
+  try{
+    const us=await dbMod.getDocs(dbMod.collection(db,"users"));
+    msg.textContent=us.size+" user(s)";
+    us.forEach(d=>{
+      const x=d.data();
+      const row=document.createElement("div"); row.className="pay";
+      const exp = x.expiresAt ? String(x.expiresAt).slice(0,10) : (x.pro ? "Lifetime" : "—");
+      row.innerHTML='<div class="head"><b>'+(x.email||d.id)+'</b><span>'+(x.pro?("PRO · "+(x.plan||"")):"Free")+'</span></div>'+
+        '<div class="hint">Expires: '+exp+'</div>';
+      const act=document.createElement("div"); act.className="act";
+      const b30=document.createElement("button"); b30.textContent="+30 days";
+      b30.onclick=async()=>{
+        b30.disabled=true;
+        try{
+          const base = x.expiresAt ? new Date(x.expiresAt).getTime() : Date.now();
+          const until = new Date(Math.max(base,Date.now())+30*86400000).toISOString();
+          await dbMod.setDoc(dbMod.doc(db,"users",d.id), {pro:true, plan:x.plan||"monthly", expiresAt:until}, {merge:true});
+          b30.textContent="Done ✓"; loadUsers();
+        }catch(e){ msg.textContent="Failed: "+(e.message||e); b30.disabled=false; }
+      };
+      const blife=document.createElement("button"); blife.className="primary"; blife.textContent="Lifetime";
+      blife.onclick=async()=>{
+        blife.disabled=true;
+        try{ await dbMod.setDoc(dbMod.doc(db,"users",d.id), {pro:true, plan:"lifetime", expiresAt:null}, {merge:true}); blife.textContent="Done ✓"; loadUsers(); }
+        catch(e){ msg.textContent="Failed: "+(e.message||e); blife.disabled=false; }
+      };
+      const brev=document.createElement("button"); brev.className="ghost"; brev.textContent="Revoke";
+      brev.onclick=async()=>{
+        brev.disabled=true;
+        try{ await dbMod.setDoc(dbMod.doc(db,"users",d.id), {pro:false, expiresAt:null}, {merge:true}); brev.textContent="Revoked"; loadUsers(); }
+        catch(e){ msg.textContent="Failed: "+(e.message||e); brev.disabled=false; }
+      };
+      act.appendChild(b30); act.appendChild(blife); act.appendChild(brev);
+      row.appendChild(act); list.appendChild(row);
+    });
+  }catch(e){ msg.textContent="Could not load users: "+(e.message||e); }
+}
+$("btnUsersReload").onclick=loadUsers;
 
 // ---- give free PRO key ----
 $("btnGrant").onclick=async()=>{
