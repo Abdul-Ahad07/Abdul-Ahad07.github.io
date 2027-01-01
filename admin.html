@@ -66,6 +66,7 @@ a{color:var(--c)}
   <button data-tab="overview" class="on">Overview</button>
   <button data-tab="payments">Payments</button>
   <button data-tab="users">Users</button>
+  <button data-tab="promos">Promos</button>
   <button data-tab="site">Site settings</button>
   <button data-tab="grant">Give PRO</button>
   <button data-tab="firebase">Firebase</button>
@@ -106,6 +107,23 @@ a{color:var(--c)}
       <div class="row"><button id="btnUsersReload">Reload</button></div>
       <div class="msg" id="usersMsg"></div>
       <div id="usersList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- PROMO CODES -->
+  <section class="tab" id="tab-promos">
+    <div class="card">
+      <h2>Promo codes</h2>
+      <p class="hint">Discount code banao — checkout par user code daalega to discount dikhega.</p>
+      <div class="grid">
+        <div><label>Code</label><input id="p_code" placeholder="EID20"></div>
+        <div><label>Discount %</label><input id="p_pct" placeholder="20"></div>
+        <div><label>Max uses (0 = unlimited)</label><input id="p_max" placeholder="0"></div>
+        <div><label>Expiry date</label><input id="p_exp" type="date"></div>
+      </div>
+      <div class="row"><button class="primary" id="btnPromoAdd">Create promo</button><button id="btnPromoReload">Reload</button></div>
+      <div class="msg" id="promoMsg"></div>
+      <div id="promoList" style="margin-top:12px"></div>
     </div>
   </section>
 
@@ -277,6 +295,10 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+    match /promos/{code} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
   }
 }`;
 }
@@ -372,6 +394,38 @@ async function loadAll(){
   }catch(e){ $("payMsg").textContent="Load failed: "+(e.message||e); }
 }
 $("btnReload").onclick=loadAll;
+
+// ---- promo codes ----
+async function loadPromos(){
+  const msg=$("promoMsg"), list=$("promoList");
+  if(!db){ msg.textContent="Sign in first."; return; }
+  list.innerHTML=""; msg.textContent="Loading…";
+  try{
+    const ps=await dbMod.getDocs(dbMod.collection(db,"promos"));
+    msg.textContent=ps.size+" promo(s)";
+    ps.forEach(d=>{
+      const x=d.data();
+      const row=document.createElement("div"); row.className="pay";
+      row.innerHTML='<div class="head"><b>'+d.id+'</b><span>'+ (x.pct||0)+'% off</span></div>'+
+        '<div class="hint">Used: '+(x.used||0)+(x.max?(" / "+x.max):" / ∞")+(x.expiry?(" · until "+x.expiry):"")+'</div>';
+      const del=document.createElement("button"); del.className="ghost"; del.textContent="Delete";
+      del.onclick=async()=>{ try{ await dbMod.deleteDoc(dbMod.doc(db,"promos",d.id)); loadPromos(); }catch(e){ msg.textContent="Delete failed: "+(e.message||e); } };
+      row.appendChild(del); list.appendChild(row);
+    });
+  }catch(e){ msg.textContent="Could not load promos: "+(e.message||e); }
+}
+$("btnPromoReload").onclick=loadPromos;
+$("btnPromoAdd").onclick=async()=>{
+  const msg=$("promoMsg");
+  if(!db){ msg.textContent="Sign in first."; return; }
+  const code=($("p_code").value||"").trim().toUpperCase();
+  const pct=parseInt($("p_pct").value||"0",10)||0;
+  if(!code||pct<=0){ msg.textContent="Enter a code and a discount %."; return; }
+  try{
+    await dbMod.setDoc(dbMod.doc(db,"promos",code), {pct:pct, max:parseInt($("p_max").value||"0",10)||0, expiry:$("p_exp").value||"", used:0, createdAt:dbMod.serverTimestamp()});
+    msg.textContent="Promo created ✓"; $("p_code").value=""; loadPromos();
+  }catch(e){ msg.textContent="Could not create: "+(e.message||e); }
+};
 
 // ---- users list ----
 async function loadUsers(){

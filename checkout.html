@@ -70,8 +70,9 @@ a{color:var(--c)}
       <p style="margin-top:6px"><a href="https://wa.me/923144005234" target="_blank" rel="noopener">WhatsApp +92 314 4005234</a></p>
     </div>
 
-    <label for="refCode">Referral code (optional)</label>
-    <input id="refCode" placeholder="e.g. BILAL10">
+    <label for="refCode">Promo / referral code (optional)</label>
+    <input id="refCode" placeholder="e.g. EID20">
+    <div class="msg" id="promoInfo"></div>
 
     <label for="txnId">Transaction ID / Txn reference</label>
     <input id="txnId" placeholder="e.g. 1234567890">
@@ -192,6 +193,24 @@ if(!FB.apiKey || !FB.projectId){
     document.getElementById("btnSubmit").disabled = false;
   };
   document.getElementById("btnAgain").onclick = ()=>{ show(step2); document.getElementById("msg2").textContent=""; };
+
+  // promo code check
+  const promoInfo = document.getElementById("promoInfo");
+  let promoPct = 0;
+  document.getElementById("refCode").addEventListener("change", async ()=>{
+    const code = document.getElementById("refCode").value.trim().toUpperCase();
+    promoPct = 0; promoInfo.textContent = "";
+    if(!code) return;
+    try{
+      const snap = await dbMod.getDoc(dbMod.doc(db,"promos",code));
+      if(!snap.exists()){ promoInfo.textContent = "Code not found."; return; }
+      const d = snap.data();
+      if(d.expiry && new Date(d.expiry).getTime() < Date.now()){ promoInfo.textContent = "This code has expired."; return; }
+      if(d.max && (d.used||0) >= d.max){ promoInfo.textContent = "This code has reached its limit."; return; }
+      promoPct = d.pct||0;
+      promoInfo.textContent = "Code applied: " + promoPct + "% off";
+    }catch(e){ promoInfo.textContent = ""; }
+  });
 }
 </script>
 </body>
