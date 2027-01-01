@@ -66,6 +66,7 @@ a{color:var(--c)}
   <button data-tab="overview" class="on">Overview</button>
   <button data-tab="payments">Payments</button>
   <button data-tab="site">Site settings</button>
+  <button data-tab="grant">Give PRO</button>
   <button data-tab="firebase">Firebase</button>
   <button data-tab="rules">Rules</button>
   <button data-tab="help">Help</button>
@@ -131,6 +132,25 @@ a{color:var(--c)}
         <button class="ghost" id="btnLoadSite">Reload from server</button>
       </div>
       <div class="msg" id="siteMsg"></div>
+    </div>
+  </section>
+
+  <!-- GIVE PRO (free lifetime for family / manual grant) -->
+  <section class="tab" id="tab-grant">
+    <div class="card">
+      <h2>Give free PRO — family / manual grant</h2>
+      <p class="hint">Bina payment ke PRO key banao — family ya dost ko WhatsApp par bhej do. Wo app me key daalega → PRO lifetime (ya jitna plan chuno).</p>
+      <label>Plan</label>
+      <select id="g_plan" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(3,10,26,.8);color:#dff1ff;font-size:13px">
+        <option value="lifetime">Lifetime (no expiry)</option>
+        <option value="yearly">Yearly (365 days)</option>
+        <option value="monthly">Monthly (30 days)</option>
+      </select>
+      <label>Name / note (optional)</label>
+      <input id="g_name" placeholder="e.g. Bhai — Ali">
+      <div class="row"><button class="primary" id="btnGrant">Create free PRO key</button></div>
+      <div class="msg" id="grantMsg"></div>
+      <div id="grantOut" hidden style="margin-top:12px"></div>
     </div>
   </section>
 
@@ -338,6 +358,32 @@ async function loadAll(){
   }catch(e){ $("payMsg").textContent="Load failed: "+(e.message||e); }
 }
 $("btnReload").onclick=loadAll;
+
+// ---- give free PRO key ----
+$("btnGrant").onclick=async()=>{
+  const msg=$("grantMsg"), out=$("grantOut");
+  if(!db){ msg.textContent="Sign in with Google first."; return; }
+  const plan=$("g_plan").value;
+  const note=$("g_name").value.trim();
+  const days = plan==="monthly"?30:(plan==="yearly"?365:0);
+  const until = days ? new Date(Date.now()+days*86400000).toISOString() : null;
+  const code = "MILI-"+Math.random().toString(36).slice(2,6).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  msg.textContent="Creating…";
+  try{
+    await dbMod.setDoc(dbMod.doc(db,"keys",code), {code:code, plan:plan, expiresAt:until, note:note, createdAt:dbMod.serverTimestamp(), free:true});
+    msg.textContent="Key created ✓";
+    out.hidden=false;
+    out.innerHTML='<div class="pay"><div class="head"><b>'+code+'</b><span>'+plan+'</span></div>'+
+      '<div class="hint">'+(note?("Note: "+note+" · "):"")+(until?("Expires: "+until.slice(0,10)):"No expiry (Lifetime)")+'</div>'+
+      '<div class="act"><button class="primary" id="btnCopyKey">Copy key</button>'+
+      '<button id="btnWaKey">Send on WhatsApp</button></div></div>';
+    $("btnCopyKey").onclick=()=>{try{navigator.clipboard.writeText(code);$("btnCopyKey").textContent="Copied ✓";}catch(e){}};
+    $("btnWaKey").onclick=()=>{
+      const t=encodeURIComponent("MILI AI PRO key: "+code+" — app me Settings → PRO key me daalo. Download: https://abdul-ahad07.github.io/");
+      window.open("https://wa.me/?text="+t,"_blank");
+    };
+  }catch(e){ msg.textContent="Could not create key: "+(e.message||e); }
+};
 
 // ---- site settings ----
 async function loadSite(){
