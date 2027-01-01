@@ -822,23 +822,6 @@ document.addEventListener('keydown',e=>{
 <div class="visit-badge" id="visitBadge" hidden></div>
 
 <script>
-// ---------- download counter (site/stats.downloads) ----------
-(function(){
-  var FB = window.MILI_FB || {};
-  if(!FB.projectId || !FB.apiKey) return;
-  var docUrl = "https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents/site/stats?key=" + FB.apiKey;
-  function show(n){ var el = document.getElementById("mFree"); if(el && n != null) el.textContent = n; }
-  fetch(docUrl).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
-    if(j && j.fields && j.fields.downloads) show(j.fields.downloads.integerValue);
-  }).catch(function(){});
-  document.querySelectorAll('a[href*=".apk"]').forEach(function(a){
-    a.addEventListener("click", function(){
-      var body = JSON.stringify({writes:[{transform:{document:"projects/"+FB.projectId+"/databases/(default)/documents/site/stats", fieldTransforms:[{fieldPath:"downloads", increment:{integerValue:"1"}}]}}]});
-      fetch("https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents:commit?key=" + FB.apiKey, {method:"POST", headers:{"Content-Type":"application/json"}, body:body}).catch(function(){});
-    });
-  });
-})();
-
 // ---------- members list (public read of the keys collection) ----------
 (function(){
   var FB = window.MILI_FB || {};
@@ -870,6 +853,21 @@ document.addEventListener('keydown',e=>{
     var dbMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
     var app = appMod.initializeApp(FB);
     var db = dbMod.getFirestore(app);
+    // download counter — setDoc merge + increment works even if the doc does not exist yet
+    try{
+      var stSnap = await dbMod.getDoc(dbMod.doc(db, "site", "stats"));
+      if(stSnap.exists() && stSnap.data().downloads != null){
+        var fe = document.getElementById("mFree");
+        if(fe) fe.textContent = stSnap.data().downloads;
+      }
+      document.querySelectorAll('a[href*=".apk"]').forEach(function(a){
+        a.addEventListener("click", function(){
+          try{
+            dbMod.setDoc(dbMod.doc(db, "site", "stats"), {downloads: dbMod.increment(1)}, {merge:true});
+          }catch(e){}
+        });
+      });
+    }catch(e){}
     var snap = await dbMod.getDoc(dbMod.doc(db, "site", "config"));
     if(!snap.exists()) return;
     var d = snap.data() || {};
