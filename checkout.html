@@ -106,7 +106,9 @@ const PLANS = {monthly:{t:"Monthly", p:"Rs 499"}, yearly:{t:"Yearly", p:"Rs 3,99
 document.querySelectorAll(".plan").forEach(b=>{
   b.onclick=()=>{plan=b.dataset.plan;document.querySelectorAll(".plan").forEach(x=>x.classList.toggle("on",x===b));};
 });
-document.querySelector('.plan[data-plan="monthly"]').classList.add("on");
+const urlPlan = new URLSearchParams(location.search).get("plan");
+if(urlPlan && PLANS[urlPlan]) plan = urlPlan;
+document.querySelectorAll(".plan").forEach(x=>x.classList.toggle("on", x.dataset.plan===plan));
 
 if(!FB.apiKey || !FB.projectId){
   cfgWarn.hidden = false;
