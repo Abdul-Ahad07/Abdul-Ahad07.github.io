@@ -180,6 +180,11 @@ h2 .dot{color:var(--c)}
 .ufeats span::before{content:"✦ ";color:var(--c)}
 
 .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mstats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.mcard{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px}
+.mcard b{display:block;color:#fff;font-size:13.5px}
+.mcard span{color:var(--c);font-size:11.5px}
 .review{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:13.5px;color:#cfe6f7}
 .review small{display:block;color:var(--c);margin-top:8px}
 
@@ -523,6 +528,16 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   </section>
 
 
+  <section id="members">
+    <h2 data-i18n="mem.h2">Members<span class="dot">.</span></h2>
+    <p class="lead" data-i18n="mem.lead">People who already have MILI AI PRO.</p>
+    <div class="mstats">
+      <div class="stat"><b id="mPro">—</b><small data-i18n="mem.pro">PRO members</small></div>
+      <div class="stat"><b id="mFree">—</b><small data-i18n="mem.dl">Free downloads</small></div>
+    </div>
+    <div id="mList" class="mlist"></div>
+  </section>
+
   <section id="reviews">
     <h2 data-i18n="rev.h2">Reviews<span class="dot">.</span></h2>
     <p class="lead" data-i18n="rev.lead">Be the first — bought MILI AI PRO? Send your review on WhatsApp and we will add it here.</p>
@@ -807,6 +822,29 @@ document.addEventListener('keydown',e=>{
 <div class="visit-badge" id="visitBadge" hidden></div>
 
 <script>
+// ---------- members list (public read of the keys collection) ----------
+(function(){
+  var FB = window.MILI_FB || {};
+  if(!FB.projectId || !FB.apiKey) return;
+  var base = "https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents/keys?pageSize=100&key=" + FB.apiKey;
+  fetch(base).then(function(r){ return r.json(); }).then(function(j){
+    var docs = (j && j.documents) || [];
+    var list = document.getElementById("mList"), pro = document.getElementById("mPro");
+    if(pro) pro.textContent = docs.length;
+    if(!list) return;
+    docs.forEach(function(d){
+      var f = d.fields || {};
+      var name = (f.note && f.note.stringValue) || "MILI member";
+      var plan = (f.plan && f.plan.stringValue) || "pro";
+      var el = document.createElement("div");
+      el.className = "mcard";
+      var b = document.createElement("b"); b.textContent = name;
+      var sp = document.createElement("span"); sp.textContent = plan;
+      el.appendChild(b); el.appendChild(sp); list.appendChild(el);
+    });
+  }).catch(function(){});
+})();
+
 // ---------- optional: site settings from Firestore (managed in admin.html) ----------
 (function(){
   var FB = window.MILI_FB || {};
