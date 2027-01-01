@@ -111,6 +111,11 @@ a{color:var(--c)}
       <div class="row"><button id="btnUsersReload">Reload</button></div>
       <div class="msg" id="usersMsg"></div>
       <div id="usersList" style="margin-top:12px"></div>
+
+      <h2 style="margin-top:22px">PRO members (keys)</h2>
+      <p class="hint">Naam / plan / key / date — ye sirf admin me dikhta hai.</p>
+      <div class="msg" id="keysMsg"></div>
+      <div id="keysList" style="margin-top:12px"></div>
     </div>
   </section>
 
@@ -360,7 +365,7 @@ async function initFb(){
     authed=!!user;
     $("whoTxt").textContent = user ? (user.email||"signed in") : "Not signed in";
     $("loginForm").style.display = user ? "none" : "flex"; $("btnSignOut").hidden=!user;
-    if(user){ loadAll(); } else { $("payList").innerHTML=""; $("ovMsg").textContent="Sign in to load data."; }
+    if(user){ loadAll(); loadKeys(); } else { $("payList").innerHTML=""; $("ovMsg").textContent="Sign in to load data."; }
   });
 }
 if(fbReady){ initFb().catch(e=>{$("ovMsg").textContent="Firebase init failed: "+e;}); }
@@ -483,7 +488,25 @@ async function loadUsers(){
     });
   }catch(e){ msg.textContent="Could not load users: "+(e.message||e); }
 }
-$("btnUsersReload").onclick=loadUsers;
+$("btnUsersReload").onclick=()=>{ loadUsers(); loadKeys(); };
+
+async function loadKeys(){
+  const msg=$("keysMsg"), list=$("keysList");
+  if(!db){ msg.textContent="Sign in first."; return; }
+  list.innerHTML=""; msg.textContent="Loading…";
+  try{
+    const ks=await dbMod.getDocs(dbMod.collection(db,"keys"));
+    msg.textContent=ks.size+" member(s)";
+    ks.forEach(d=>{
+      const x=d.data();
+      const row=document.createElement("div"); row.className="pay";
+      const exp = x.expiresAt ? String(x.expiresAt).slice(0,10) : "Lifetime";
+      row.innerHTML='<div class="head"><b>'+(x.note||x.email||"—")+'</b><span>'+(x.plan||"—")+'</span></div>'+
+        '<div class="hint">Key: '+d.id+' · Expires: '+exp+'</div>';
+      list.appendChild(row);
+    });
+  }catch(e){ msg.textContent="Could not load keys: "+(e.message||e); }
+}
 
 // ---- give free PRO key ----
 $("btnGrant").onclick=async()=>{

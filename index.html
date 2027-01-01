@@ -375,6 +375,13 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 
   <div class="marq"><div id="marq"></div></div>
 
+  <section id="members">
+    <div class="mstats">
+      <div class="stat"><b id="mPro">—</b><small data-i18n="mem.pro">PRO members</small></div>
+      <div class="stat"><b id="mFree">—</b><small data-i18n="mem.dl">Free downloads</small></div>
+    </div>
+  </section>
+
   <section id="features">
     <h2 data-i18n="feat.h2">What MILI can do<span class="dot">.</span></h2>
     <p class="lead" data-i18n="feat.lead">A voice assistant that actually controls your phone.</p>
@@ -527,16 +534,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
     <p class="lead" style="margin-top:12px;font-size:12.5px" data-i18n="tbl.note">Android may pause background work to save battery — MILI works as long as Android allows.</p>
   </section>
 
-
-  <section id="members">
-    <h2 data-i18n="mem.h2">Members<span class="dot">.</span></h2>
-    <p class="lead" data-i18n="mem.lead">People who already have MILI AI PRO.</p>
-    <div class="mstats">
-      <div class="stat"><b id="mPro">—</b><small data-i18n="mem.pro">PRO members</small></div>
-      <div class="stat"><b id="mFree">—</b><small data-i18n="mem.dl">Free downloads</small></div>
-    </div>
-    <div id="mList" class="mlist"></div>
-  </section>
 
   <section id="reviews">
     <h2 data-i18n="rev.h2">Reviews<span class="dot">.</span></h2>
@@ -829,19 +826,8 @@ document.addEventListener('keydown',e=>{
   var base = "https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents/keys?pageSize=100&key=" + FB.apiKey;
   fetch(base).then(function(r){ return r.json(); }).then(function(j){
     var docs = (j && j.documents) || [];
-    var list = document.getElementById("mList"), pro = document.getElementById("mPro");
+    var pro = document.getElementById("mPro");
     if(pro) pro.textContent = docs.length;
-    if(!list) return;
-    docs.forEach(function(d){
-      var f = d.fields || {};
-      var name = (f.note && f.note.stringValue) || "MILI member";
-      var plan = (f.plan && f.plan.stringValue) || "pro";
-      var el = document.createElement("div");
-      el.className = "mcard";
-      var b = document.createElement("b"); b.textContent = name;
-      var sp = document.createElement("span"); sp.textContent = plan;
-      el.appendChild(b); el.appendChild(sp); list.appendChild(el);
-    });
   }).catch(function(){});
 })();
 
