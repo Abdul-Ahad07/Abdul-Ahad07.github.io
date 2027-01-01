@@ -234,7 +234,8 @@ document.querySelectorAll(".tabs button").forEach(b=>{
 // ---- firebase config (localStorage) ----
 function cfgLoad(){
   let d={}; try{d=JSON.parse(localStorage.getItem(K)||"{}");}catch(e){}
-  F.forEach(k=>{const el=$("f_"+k); if(el&&d[k]) el.value=d[k];});
+  const fb=window.MILI_FB||{};
+  F.forEach(k=>{const el=$("f_"+k); if(!el)return; const v=d[k]||fb[k]||""; if(v)el.value=v;});
   return d;
 }
 function cfgSave(){
@@ -252,7 +253,7 @@ $("btnClear").onclick=()=>{F.forEach(k=>{const el=$("f_"+k); if(el)el.value="";}
 
 // ---- rules text ----
 function rulesText(){
-  const em=($("f_adminEmail").value||"your-admin-email@gmail.com").trim();
+  const em=($("f_adminEmail").value||(window.MILI_FB&&window.MILI_FB.adminEmail)||"your-admin-email@gmail.com").trim();
   return `rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -283,6 +284,7 @@ $("rulesTxt").textContent=rulesText();
 $("btnRules").onclick=()=>{try{navigator.clipboard.writeText(rulesText());$("btnRules").textContent="Copied ✓";setTimeout(()=>$("btnRules").textContent="Copy rules",1500);}catch(e){}};
 
 cfgLoad();
+if($("rulesTxt")) $("rulesTxt").textContent=rulesText();
 
 // ---- FAQ editor (works offline, saved with site settings) ----
 let faqs=[];
