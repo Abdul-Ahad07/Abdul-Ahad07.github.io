@@ -112,7 +112,7 @@ try{ const ls = JSON.parse(localStorage.getItem("mili_admin_fb") || "{}"); if(!F
 const cfgWarn = document.getElementById("cfgWarn");
 const step1 = document.getElementById("step1"), step2 = document.getElementById("step2"), step3 = document.getElementById("step3");
 let plan = "monthly";
-const PLANS = {monthly:{t:"Monthly", p:"Rs 499"}, yearly:{t:"Yearly", p:"Rs 3,999"}, lifetime:{t:"Lifetime", p:"Rs 4,999"}};
+const PLANS = {monthly:{t:"Monthly", p:"Rs 499", n:499}, yearly:{t:"Yearly", p:"Rs 3,999", n:3999}, lifetime:{t:"Lifetime", p:"Rs 4,999", n:4999}};
 
 document.querySelectorAll(".plan").forEach(b=>{
   b.onclick=()=>{plan=b.dataset.plan;document.querySelectorAll(".plan").forEach(x=>x.classList.toggle("on",x===b));};
@@ -230,7 +230,10 @@ if(!FB.apiKey || !FB.projectId){
       if(d.expiry && new Date(d.expiry).getTime() < Date.now()){ promoInfo.textContent = "This code has expired."; return; }
       if(d.max && (d.used||0) >= d.max){ promoInfo.textContent = "This code has reached its limit."; return; }
       promoPct = d.pct||0;
-      promoInfo.textContent = "Code applied: " + promoPct + "% off";
+      var base = PLANS[plan].n, pay = Math.round(base*(1 - promoPct/100));
+      promoInfo.textContent = "Code applied: " + promoPct + "% off → send Rs " + pay.toLocaleString("en-PK") + " (instead of " + PLANS[plan].p + ")";
+      var pt = document.getElementById("priceTxt");
+      if(pt) pt.textContent = "Rs " + pay.toLocaleString("en-PK") + " (" + promoPct + "% off)";
     }catch(e){ promoInfo.textContent = ""; }
   });
 }
