@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>MILI AI — Admin Dashboard</title>
+<title>MILI AI — Website Admin</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
-:root{--c:#00E5FF;--c2:#00A6FF;--bg:#050B14;--card:rgba(10,22,52,.72);--line:rgba(0,229,255,.35);--text:#e8f6ff;--muted:#8fb4d4;--ok:#5fffb0;--warn:#ffd98a}
+:root{--c:#00E5FF;--c2:#00A6FF;--bg:#050B14;--card:rgba(10,22,52,.72);--line:rgba(0,229,255,.35);--text:#e8f6ff;--muted:#8fb4d4}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:radial-gradient(120% 70% at 50% 0,#0A1E45,#050B14 60%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh;padding-bottom:60px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(4,10,26,.85);position:sticky;top:0;z-index:10;flex-wrap:wrap}
@@ -24,9 +24,6 @@ main{max-width:900px;margin:0 auto;padding:18px}
 h2{font-size:15px;letter-spacing:.6px;margin-bottom:10px}
 h3{font-size:13px;color:var(--c);letter-spacing:1px;margin:14px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(3,10,26,.6)}
-.stat b{display:block;font-size:24px;color:var(--c)}
-.stat small{color:var(--muted);font-size:11.5px;letter-spacing:.5px}
 label{display:block;font-size:11.5px;color:var(--c);margin:12px 0 4px;letter-spacing:.4px}
 input,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(3,10,26,.8);color:#dff1ff;font-size:13px;font-family:inherit}
 input:focus,textarea:focus{outline:none;border-color:var(--c)}
@@ -35,26 +32,20 @@ button{padding:10px 16px;border-radius:10px;border:1px solid var(--line);backgro
 button:hover{background:rgba(0,229,255,.26)}
 button.primary{background:linear-gradient(135deg,#00E5FF,#00A6FF);border-color:transparent;color:#03102a}
 button.ghost{background:none;color:var(--muted)}
-button:disabled{opacity:.45;cursor:default}
 .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
 .msg{font-size:12.5px;color:var(--c);margin-top:10px;min-height:18px}
 pre{background:rgba(3,10,26,.8);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:11.5px;color:#bfe6ff;overflow-x:auto;white-space:pre-wrap;word-break:break-all;margin-top:10px}
-.pay{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:rgba(3,10,26,.55)}
-.pay .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
-.pay img{max-width:100%;border-radius:10px;margin-top:10px;display:block;max-height:320px}
-.pay .act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .faqrow{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(3,10,26,.5)}
 ol{padding-left:20px;font-size:13px;color:#cfe6f7}
 ol li{margin:6px 0}
 a{color:var(--c)}
-.badge{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--c)}
-.note{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);color:var(--warn);font-size:12.5px;margin-top:10px}
+.note{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);color:#ffd98a;font-size:12.5px;margin-top:10px}
 </style>
 </head>
 <body>
 
 <div class="top">
-  <div class="brand">MILI AI <span>ADMIN</span></div>
+  <div class="brand">MILI AI <span>WEBSITE ADMIN</span></div>
   <div class="who">
     <span id="whoTxt">Not signed in</span>
     <div id="loginForm" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -67,77 +58,15 @@ a{color:var(--c)}
 </div>
 
 <div class="tabs">
-  <button data-tab="overview" class="on">Overview</button>
-  <button data-tab="payments">Payments</button>
-  <button data-tab="users">Users</button>
-  <button data-tab="promos">Promos</button>
-  <button data-tab="site">Site settings</button>
-  <button data-tab="grant">Give PRO</button>
+  <button data-tab="site" class="on">Site settings</button>
   <button data-tab="firebase">Firebase</button>
   <button data-tab="rules">Rules</button>
   <button data-tab="help">Help</button>
 </div>
 
 <main>
-  <!-- OVERVIEW -->
-  <section class="tab on" id="tab-overview">
-    <div class="card">
-      <h2>Overview</h2>
-      <div class="grid">
-        <div class="stat"><b id="sPending">—</b><small>PENDING PAYMENTS</small></div>
-        <div class="stat"><b id="sApproved">—</b><small>APPROVED</small></div>
-        <div class="stat"><b id="sPro">—</b><small>PRO USERS</small></div>
-        <div class="stat"><b id="sUsers">—</b><small>ACCOUNTS</small></div>
-      </div>
-      <div class="msg" id="ovMsg"></div>
-    </div>
-  </section>
-
-  <!-- PAYMENTS -->
-  <section class="tab" id="tab-payments">
-    <div class="card">
-      <h2>Payments — pending approvals</h2>
-      <div class="row"><button id="btnReload">Reload</button></div>
-      <div class="msg" id="payMsg"></div>
-      <div id="payList" style="margin-top:12px"></div>
-    </div>
-  </section>
-
-  <!-- USERS -->
-  <section class="tab" id="tab-users">
-    <div class="card">
-      <h2>Users</h2>
-      <p class="hint">PRO users list — days extend karo, lifetime do, ya revoke karo.</p>
-      <div class="row"><button id="btnUsersReload">Reload</button></div>
-      <div class="msg" id="usersMsg"></div>
-      <div id="usersList" style="margin-top:12px"></div>
-
-      <h2 style="margin-top:22px">PRO members (keys)</h2>
-      <p class="hint">Naam / plan / key / date — ye sirf admin me dikhta hai.</p>
-      <div class="msg" id="keysMsg"></div>
-      <div id="keysList" style="margin-top:12px"></div>
-    </div>
-  </section>
-
-  <!-- PROMO CODES -->
-  <section class="tab" id="tab-promos">
-    <div class="card">
-      <h2>Promo codes</h2>
-      <p class="hint">Discount code banao — checkout par user code daalega to discount dikhega.</p>
-      <div class="grid">
-        <div><label>Code</label><input id="p_code" placeholder="EID20"></div>
-        <div><label>Discount %</label><input id="p_pct" placeholder="20"></div>
-        <div><label>Max uses (0 = unlimited)</label><input id="p_max" placeholder="0"></div>
-        <div><label>Expiry date</label><input id="p_exp" type="date"></div>
-      </div>
-      <div class="row"><button class="primary" id="btnPromoAdd">Create promo</button><button id="btnPromoReload">Reload</button></div>
-      <div class="msg" id="promoMsg"></div>
-      <div id="promoList" style="margin-top:12px"></div>
-    </div>
-  </section>
-
   <!-- SITE SETTINGS -->
-  <section class="tab" id="tab-site">
+  <section class="tab on" id="tab-site">
     <div class="card">
       <h2>Website settings</h2>
       <p class="hint">Save karte hi website (index.html) in values ko Firestore se utha kar dikhata hai.</p>
@@ -171,25 +100,6 @@ a{color:var(--c)}
         <button class="ghost" id="btnLoadSite">Reload from server</button>
       </div>
       <div class="msg" id="siteMsg"></div>
-    </div>
-  </section>
-
-  <!-- GIVE PRO (free lifetime for family / manual grant) -->
-  <section class="tab" id="tab-grant">
-    <div class="card">
-      <h2>Give free PRO — family / manual grant</h2>
-      <p class="hint">Bina payment ke PRO key banao — family ya dost ko WhatsApp par bhej do. Wo app me key daalega → PRO lifetime (ya jitna plan chuno).</p>
-      <label>Plan</label>
-      <select id="g_plan" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(3,10,26,.8);color:#dff1ff;font-size:13px">
-        <option value="lifetime">Lifetime (no expiry)</option>
-        <option value="yearly">Yearly (365 days)</option>
-        <option value="monthly">Monthly (30 days)</option>
-      </select>
-      <label>Name / note (optional)</label>
-      <input id="g_name" placeholder="e.g. Bhai — Ali">
-      <div class="row"><button class="primary" id="btnGrant">Create free PRO key</button></div>
-      <div class="msg" id="grantMsg"></div>
-      <div id="grantOut" hidden style="margin-top:12px"></div>
     </div>
   </section>
 
@@ -239,8 +149,8 @@ a{color:var(--c)}
         <li><b>Project settings → General → Your apps → Web app</b> → app banao → config copy karo.</li>
         <li>Is page ke <b>Firebase</b> tab me paste karke <b>Save</b> karo.</li>
         <li><b>Rules</b> tab se rules copy karke Firestore console me paste + Publish.</li>
-        <li>Website par <b>firebase-config.js</b> me wahi config daal do (ya mujhe JSON bhej do).</li>
       </ol>
+      <div class="note">Payments, users, PRO keys, promos — ye sab <b>MILI Admin app</b> se manage hote hain. Ye page sirf website ke liye hai.</div>
     </div>
   </section>
 </main>
@@ -251,7 +161,6 @@ const $=id=>document.getElementById(id);
 const F=["projectId","apiKey","authDomain","appId","messagingSenderId","storageBucket","measurementId","adminEmail"];
 const K="mili_admin_fb";
 
-// tabs
 document.querySelectorAll(".tabs button").forEach(b=>{
   b.onclick=()=>{
     document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
@@ -259,7 +168,6 @@ document.querySelectorAll(".tabs button").forEach(b=>{
   };
 });
 
-// ---- firebase config (localStorage) ----
 function cfgLoad(){
   let d={}; try{d=JSON.parse(localStorage.getItem(K)||"{}");}catch(e){}
   const fb=window.MILI_FB||{};
@@ -279,7 +187,6 @@ $("btnCopy").onclick=()=>{
 };
 $("btnClear").onclick=()=>{F.forEach(k=>{const el=$("f_"+k); if(el)el.value="";}); localStorage.removeItem(K); $("out").hidden=true; $("status").textContent="Cleared";};
 
-// ---- rules text ----
 function rulesText(){
   const em=($("f_adminEmail").value||(window.MILI_FB&&window.MILI_FB.adminEmail)||"your-admin-email@gmail.com").trim();
   return `rules_version = '2';
@@ -322,13 +229,13 @@ $("btnRules").onclick=()=>{try{navigator.clipboard.writeText(rulesText());$("btn
 cfgLoad();
 if($("rulesTxt")) $("rulesTxt").textContent=rulesText();
 
-// ---- FAQ editor (works offline, saved with site settings) ----
+// ---- FAQ editor ----
 let faqs=[];
 function renderFaq(){
   const box=$("faqList"); box.innerHTML="";
   faqs.forEach((f,i)=>{
     const d=document.createElement("div"); d.className="faqrow";
-    d.innerHTML='<label>Question '+(i+1)+'</label><input data-fq="'+i+'" value=""><label>Answer '+(i+1)+'</label><textarea data-fa="'+i+'" rows="2"></textarea><div class="row"><button class="ghost" data-del="'+i+'">Remove</button></div>';
+    d.innerHTML='<label>Question '+(i+1)+'</label><input data-fq="'+i+'"><label>Answer '+(i+1)+'</label><textarea data-fa="'+i+'" rows="2"></textarea><div class="row"><button class="ghost" data-del="'+i+'">Remove</button></div>';
     d.querySelector('[data-fq]').value=f.q||"";
     d.querySelector('[data-fa]').value=f.a||"";
     d.querySelector("[data-del]").onclick=()=>{faqs.splice(i,1);renderFaq();};
@@ -340,201 +247,35 @@ function renderFaq(){
 $("btnAddFaq").onclick=()=>{faqs.push({q:"",a:""});renderFaq();};
 renderFaq();
 
-// ---- Firebase ----
+// ---- Firebase (auth + site settings) ----
 let FB={}; try{FB=JSON.parse(localStorage.getItem(K)||"{}");}catch(e){}
 if(!FB.apiKey && window.MILI_FB) FB=window.MILI_FB;
 const fbReady = !!(FB && FB.apiKey && FB.projectId);
+let db=null, dbMod=null, authed=false;
 
-let app,auth,db,dbMod,authed=false;
 async function initFb(){
   const appMod=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
   const authMod=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
   dbMod=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
-  app=appMod.initializeApp(FB);
-  auth=authMod.getAuth(app);
+  const app=appMod.initializeApp(FB);
+  const auth=authMod.getAuth(app);
   db=dbMod.getFirestore(app);
   $("btnSignIn").onclick=()=>{
     const em=($("lgEmail").value||"").trim(), pw=$("lgPass").value||"";
-    if(!em||!pw){ $("ovMsg").textContent="Enter admin email and password."; return; }
-    authMod.signInWithEmailAndPassword(auth, em, pw).catch(e=>{
-      $("ovMsg").textContent="Sign-in failed: "+(e.message||e);
-    });
+    if(!em||!pw){ $("siteMsg").textContent="Enter admin email and password."; return; }
+    authMod.signInWithEmailAndPassword(auth, em, pw).catch(e=>{ $("siteMsg").textContent="Sign-in failed: "+(e.message||e); });
   };
   $("btnSignOut").onclick=()=>authMod.signOut(auth);
   authMod.onAuthStateChanged(auth, user=>{
     authed=!!user;
     $("whoTxt").textContent = user ? (user.email||"signed in") : "Not signed in";
     $("loginForm").style.display = user ? "none" : "flex"; $("btnSignOut").hidden=!user;
-    if(user){ loadAll(); loadKeys(); } else { $("payList").innerHTML=""; $("ovMsg").textContent="Sign in to load data."; }
+    if(user) loadSite();
   });
 }
-if(fbReady){ initFb().catch(e=>{$("ovMsg").textContent="Firebase init failed: "+e;}); }
-else { $("ovMsg").textContent="Firebase config missing — go to the Firebase tab and save it."; $("payMsg").textContent="Firebase config missing."; }
+if(fbReady){ initFb().catch(e=>{$("siteMsg").textContent="Firebase init failed: "+e;}); }
+else { $("siteMsg").textContent="Firebase config missing — go to the Firebase tab and save it."; }
 
-// ---- load payments + stats ----
-async function loadAll(){
-  if(!authed||!db) return;
-  try{
-    const ps=await dbMod.getDocs(dbMod.collection(db,"payments"));
-    let pend=[],appr=0;
-    ps.forEach(d=>{const x=d.data(); if(x.status==="pending") pend.push({id:d.id,x}); else if(x.status==="approved") appr++;});
-    $("sPending").textContent=pend.length; $("sApproved").textContent=appr;
-    $("payMsg").textContent=pend.length+" pending payment(s)";
-    const list=$("payList"); list.innerHTML="";
-    pend.sort((a,b)=>((b.x.createdAt&&b.x.createdAt.seconds)||0)-((a.x.createdAt&&a.x.createdAt.seconds)||0));
-    pend.forEach(p=>{
-      const x=p.x, box=document.createElement("div"); box.className="pay";
-      box.innerHTML='<div class="head"><b>'+(x.email||"—")+'</b><span>'+ (x.plan||"—")+' · '+ (x.price||"") +'</span></div>'+
-        '<div class="hint">Txn: '+(x.txnId||"—")+(x.refCode?(" · ref: "+x.refCode):"")+'</div>';
-      if(x.shot){ const im=document.createElement("img"); im.src=x.shot; box.appendChild(im); }
-      const act=document.createElement("div"); act.className="act";
-      const ok=document.createElement("button"); ok.className="primary"; ok.textContent="Approve";
-      ok.onclick=async()=>{
-        ok.disabled=true;
-        try{
-          const days = x.plan==="monthly"?30:(x.plan==="yearly"?365:0);
-          const until = days ? new Date(Date.now()+days*86400000).toISOString() : null;
-          await dbMod.setDoc(dbMod.doc(db,"users",x.uid), {pro:true, plan:x.plan, expiresAt:until, approvedAt:dbMod.serverTimestamp(), email:x.email||""}, {merge:true});
-          const code = String(x.uid||"MI").slice(0,4).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-          await dbMod.setDoc(dbMod.doc(db,"keys",code), {code:code, uid:x.uid, email:x.email||"", plan:x.plan, expiresAt:until, createdAt:dbMod.serverTimestamp()});
-          await dbMod.updateDoc(dbMod.doc(db,"payments",p.id), {status:"approved", key:code, approvedAt:dbMod.serverTimestamp()});
-          box.insertAdjacentHTML("beforeend", '<div class="hint" style="margin-top:8px;color:#5fffb0">PRO key: <b>'+code+'</b></div>');
-          box.style.opacity=".45"; ok.textContent="Approved ✓";
-        }catch(e){ $("payMsg").textContent="Approve failed: "+(e.message||e); ok.disabled=false; }
-      };
-      const no=document.createElement("button"); no.className="ghost"; no.textContent="Reject";
-      no.onclick=async()=>{ no.disabled=true; try{ await dbMod.updateDoc(dbMod.doc(db,"payments",p.id), {status:"rejected"}); box.style.opacity=".45"; no.textContent="Rejected"; }catch(e){ no.disabled=false; } };
-      act.appendChild(ok); act.appendChild(no); box.appendChild(act); list.appendChild(box);
-    });
-    // users stats
-    const us=await dbMod.getDocs(dbMod.collection(db,"users"));
-    let pro=0; us.forEach(d=>{ if(d.data().pro) pro++; });
-    $("sUsers").textContent=us.size; $("sPro").textContent=pro;
-  }catch(e){ $("payMsg").textContent="Load failed: "+(e.message||e); }
-}
-$("btnReload").onclick=loadAll;
-
-// ---- promo codes ----
-async function loadPromos(){
-  const msg=$("promoMsg"), list=$("promoList");
-  if(!db){ msg.textContent="Sign in first."; return; }
-  list.innerHTML=""; msg.textContent="Loading…";
-  try{
-    const ps=await dbMod.getDocs(dbMod.collection(db,"promos"));
-    msg.textContent=ps.size+" promo(s)";
-    ps.forEach(d=>{
-      const x=d.data();
-      const row=document.createElement("div"); row.className="pay";
-      row.innerHTML='<div class="head"><b>'+d.id+'</b><span>'+ (x.pct||0)+'% off</span></div>'+
-        '<div class="hint">Used: '+(x.used||0)+(x.max?(" / "+x.max):" / ∞")+(x.expiry?(" · until "+x.expiry):"")+'</div>';
-      const del=document.createElement("button"); del.className="ghost"; del.textContent="Delete";
-      del.onclick=async()=>{ try{ await dbMod.deleteDoc(dbMod.doc(db,"promos",d.id)); loadPromos(); }catch(e){ msg.textContent="Delete failed: "+(e.message||e); } };
-      row.appendChild(del); list.appendChild(row);
-    });
-  }catch(e){ msg.textContent="Could not load promos: "+(e.message||e); }
-}
-$("btnPromoReload").onclick=loadPromos;
-$("btnPromoAdd").onclick=async()=>{
-  const msg=$("promoMsg");
-  if(!db){ msg.textContent="Sign in first."; return; }
-  const code=($("p_code").value||"").trim().toUpperCase();
-  const pct=parseInt($("p_pct").value||"0",10)||0;
-  if(!code||pct<=0){ msg.textContent="Enter a code and a discount %."; return; }
-  try{
-    await dbMod.setDoc(dbMod.doc(db,"promos",code), {pct:pct, max:parseInt($("p_max").value||"0",10)||0, expiry:$("p_exp").value||"", used:0, createdAt:dbMod.serverTimestamp()});
-    msg.textContent="Promo created ✓"; $("p_code").value=""; loadPromos();
-  }catch(e){ msg.textContent="Could not create: "+(e.message||e); }
-};
-
-// ---- users list ----
-async function loadUsers(){
-  const msg=$("usersMsg"), list=$("usersList");
-  if(!db){ msg.textContent="Sign in first."; return; }
-  msg.textContent="Loading…"; list.innerHTML="";
-  try{
-    const us=await dbMod.getDocs(dbMod.collection(db,"users"));
-    msg.textContent=us.size+" user(s)";
-    us.forEach(d=>{
-      const x=d.data();
-      const row=document.createElement("div"); row.className="pay";
-      const exp = x.expiresAt ? String(x.expiresAt).slice(0,10) : (x.pro ? "Lifetime" : "—");
-      row.innerHTML='<div class="head"><b>'+(x.email||d.id)+'</b><span>'+(x.pro?("PRO · "+(x.plan||"")):"Free")+'</span></div>'+
-        '<div class="hint">Expires: '+exp+'</div>';
-      const act=document.createElement("div"); act.className="act";
-      const b30=document.createElement("button"); b30.textContent="+30 days";
-      b30.onclick=async()=>{
-        b30.disabled=true;
-        try{
-          const base = x.expiresAt ? new Date(x.expiresAt).getTime() : Date.now();
-          const until = new Date(Math.max(base,Date.now())+30*86400000).toISOString();
-          await dbMod.setDoc(dbMod.doc(db,"users",d.id), {pro:true, plan:x.plan||"monthly", expiresAt:until}, {merge:true});
-          b30.textContent="Done ✓"; loadUsers();
-        }catch(e){ msg.textContent="Failed: "+(e.message||e); b30.disabled=false; }
-      };
-      const blife=document.createElement("button"); blife.className="primary"; blife.textContent="Lifetime";
-      blife.onclick=async()=>{
-        blife.disabled=true;
-        try{ await dbMod.setDoc(dbMod.doc(db,"users",d.id), {pro:true, plan:"lifetime", expiresAt:null}, {merge:true}); blife.textContent="Done ✓"; loadUsers(); }
-        catch(e){ msg.textContent="Failed: "+(e.message||e); blife.disabled=false; }
-      };
-      const brev=document.createElement("button"); brev.className="ghost"; brev.textContent="Revoke";
-      brev.onclick=async()=>{
-        brev.disabled=true;
-        try{ await dbMod.setDoc(dbMod.doc(db,"users",d.id), {pro:false, expiresAt:null}, {merge:true}); brev.textContent="Revoked"; loadUsers(); }
-        catch(e){ msg.textContent="Failed: "+(e.message||e); brev.disabled=false; }
-      };
-      act.appendChild(b30); act.appendChild(blife); act.appendChild(brev);
-      row.appendChild(act); list.appendChild(row);
-    });
-  }catch(e){ msg.textContent="Could not load users: "+(e.message||e); }
-}
-$("btnUsersReload").onclick=()=>{ loadUsers(); loadKeys(); };
-
-async function loadKeys(){
-  const msg=$("keysMsg"), list=$("keysList");
-  if(!db){ msg.textContent="Sign in first."; return; }
-  list.innerHTML=""; msg.textContent="Loading…";
-  try{
-    const ks=await dbMod.getDocs(dbMod.collection(db,"keys"));
-    msg.textContent=ks.size+" member(s)";
-    ks.forEach(d=>{
-      const x=d.data();
-      const row=document.createElement("div"); row.className="pay";
-      const exp = x.expiresAt ? String(x.expiresAt).slice(0,10) : "Lifetime";
-      row.innerHTML='<div class="head"><b>'+(x.note||x.email||"—")+'</b><span>'+(x.plan||"—")+'</span></div>'+
-        '<div class="hint">Key: '+d.id+' · Expires: '+exp+'</div>';
-      list.appendChild(row);
-    });
-  }catch(e){ msg.textContent="Could not load keys: "+(e.message||e); }
-}
-
-// ---- give free PRO key ----
-$("btnGrant").onclick=async()=>{
-  const msg=$("grantMsg"), out=$("grantOut");
-  if(!db){ msg.textContent="Sign in with Google first."; return; }
-  const plan=$("g_plan").value;
-  const note=$("g_name").value.trim();
-  const days = plan==="monthly"?30:(plan==="yearly"?365:0);
-  const until = days ? new Date(Date.now()+days*86400000).toISOString() : null;
-  const code = "MILI-"+Math.random().toString(36).slice(2,6).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-  msg.textContent="Creating…";
-  try{
-    await dbMod.setDoc(dbMod.doc(db,"keys",code), {code:code, plan:plan, expiresAt:until, note:note, createdAt:dbMod.serverTimestamp(), free:true});
-    msg.textContent="Key created ✓";
-    out.hidden=false;
-    out.innerHTML='<div class="pay"><div class="head"><b>'+code+'</b><span>'+plan+'</span></div>'+
-      '<div class="hint">'+(note?("Note: "+note+" · "):"")+(until?("Expires: "+until.slice(0,10)):"No expiry (Lifetime)")+'</div>'+
-      '<div class="act"><button class="primary" id="btnCopyKey">Copy key</button>'+
-      '<button id="btnWaKey">Send on WhatsApp</button></div></div>';
-    $("btnCopyKey").onclick=()=>{try{navigator.clipboard.writeText(code);$("btnCopyKey").textContent="Copied ✓";}catch(e){}};
-    $("btnWaKey").onclick=()=>{
-      const t=encodeURIComponent("MILI AI PRO key: "+code+" — app me Settings → PRO key me daalo. Download: https://abdul-ahad07.github.io/");
-      window.open("https://wa.me/?text="+t,"_blank");
-    };
-  }catch(e){ msg.textContent="Could not create key: "+(e.message||e); }
-};
-
-// ---- site settings ----
 async function loadSite(){
   if(!db) return;
   try{
