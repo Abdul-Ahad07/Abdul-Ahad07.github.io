@@ -273,6 +273,17 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Ctext x='10' y='80' font-size='26' fill='%2319d3ff' font-family='sans-serif'%3EMILI AI%3C/text%3E%3C/svg%3E");
   background-repeat:repeat}
 @media print{body{display:none!important}}
+.dlhelp{margin:0 0 14px;text-align:start;border:1px solid rgba(255,176,32,.45);border-radius:12px;background:rgba(255,176,32,.07)}
+.dlhelp summary{cursor:pointer;list-style:none;padding:12px 14px;font-size:13.5px;font-weight:700;color:#ffd98a;display:flex;justify-content:space-between;gap:8px}
+.dlhelp summary::-webkit-details-marker{display:none}
+.dlhelp summary::after{content:"+";color:#ffd98a;font-size:18px}
+.dlhelp[open] summary::after{content:"–"}
+.dlhelp ol{padding:0 14px 12px 32px;font-size:12.5px;color:#ffe9b8;display:flex;flex-direction:column;gap:6px}
+.dlhelp li{line-height:1.5}
+.dlhelp b{color:#fff}
+.qr{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.qr img{width:110px;height:110px;border-radius:10px;background:#fff;padding:6px}
+.qr span{font-size:12px;color:var(--muted)}
 .sha{margin-top:14px;font-size:11.5px;color:var(--muted);word-break:break-all;text-align:start}
 .sha code{display:block;margin-top:4px;color:#bfe6ff;font-size:11px;font-family:ui-monospace,Consolas,monospace}
 
@@ -394,7 +405,20 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
       <div class="dlbox">
         <h3 data-i18n="dl.name">MILI AI</h3>
         <div class="meta" data-i18n="dl.meta" dir="ltr">APK · 4.1 MB · Android 5.1+</div>
+        <details class="dlhelp">
+          <summary data-i18n="dlhelp.t">Android warning? Tap here — how to install</summary>
+          <ol>
+            <li data-i18n="dlhelp.p">MILI AI is not on the Play Store, so Android shows a warning. It is safe — follow these steps:</li>
+            <li data-i18n="dlhelp.1"><b>Unsafe app blocked / may be harmful</b> → tap <b>More details</b> → <b>Install anyway</b></li>
+            <li data-i18n="dlhelp.2"><b>Install unknown apps</b> → allow it for your browser (Chrome)</li>
+            <li data-i18n="dlhelp.3"><b>App not installed</b> → uninstall the old MILI AI first, then install again</li>
+            <li data-i18n="dlhelp.4"><b>Play Protect scan</b> → it is only because the app is not from the Play Store; tap <b>Install anyway</b></li>
+            <li data-i18n="dlhelp.5"><b>Accessibility blocked (PRO)</b> → App info → 3 dots → <b>Allow restricted settings</b></li>
+            <li data-i18n="dlhelp.6">Battery / autostart (Xiaomi, Vivo, Oppo, Infinix) → turn <b>Autostart</b> on and set battery to <b>No restrictions</b></li>
+          </ol>
+        </details>
         <a class="btn primary mag" href="downloads/MILI_AI_V1.apk" download data-i18n="dl.btn">Download APK</a>
+        <div class="qr"><img src="assets/qr.png" alt="QR code for the MILI AI website"><span data-i18n="dl.qr">Scan with your phone camera to open this page</span></div>
         <div class="sha"><span data-i18n="dl.sha">Verify the APK before installing: size 4.1 MB · SHA-256:</span>
           <code dir="ltr">f8af15473e42b204a4d4f466ca8317073bec6a50a36036282649f775089558cc</code></div>
         <ol class="steps">

@@ -240,6 +240,10 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+    match /keys/{code} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
   }
 }`;
 }
@@ -316,7 +320,10 @@ async function loadAll(){
           const days = x.plan==="monthly"?30:(x.plan==="yearly"?365:0);
           const until = days ? new Date(Date.now()+days*86400000).toISOString() : null;
           await dbMod.setDoc(dbMod.doc(db,"users",x.uid), {pro:true, plan:x.plan, expiresAt:until, approvedAt:dbMod.serverTimestamp(), email:x.email||""}, {merge:true});
-          await dbMod.updateDoc(dbMod.doc(db,"payments",p.id), {status:"approved", approvedAt:dbMod.serverTimestamp()});
+          const code = String(x.uid||"MI").slice(0,4).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+          await dbMod.setDoc(dbMod.doc(db,"keys",code), {code:code, uid:x.uid, email:x.email||"", plan:x.plan, expiresAt:until, createdAt:dbMod.serverTimestamp()});
+          await dbMod.updateDoc(dbMod.doc(db,"payments",p.id), {status:"approved", key:code, approvedAt:dbMod.serverTimestamp()});
+          box.insertAdjacentHTML("beforeend", '<div class="hint" style="margin-top:8px;color:#5fffb0">PRO key: <b>'+code+'</b></div>');
           box.style.opacity=".45"; ok.textContent="Approved ✓";
         }catch(e){ $("payMsg").textContent="Approve failed: "+(e.message||e); ok.disabled=false; }
       };

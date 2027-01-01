@@ -131,7 +131,13 @@ if(!FB.apiKey || !FB.projectId){
       try{
         const snap = await dbMod.getDoc(dbMod.doc(db, "users", user.uid));
         if(snap.exists() && snap.data().pro){
-          document.getElementById("doneTxt").innerHTML = '<span class="ok">You are already PRO ✓</span> — plan: '+(snap.data().plan||"—");
+          let keyTxt = "";
+          try{
+            const ks = await dbMod.getDocs(dbMod.query(dbMod.collection(db,"keys"), dbMod.where("uid","==",user.uid)));
+            ks.forEach(d=>{ if(d.data().code) keyTxt = d.data().code; });
+          }catch(e){}
+          document.getElementById("doneTxt").innerHTML = '<span class="ok">You are PRO ✓</span> — plan: '+(snap.data().plan||"—")+
+            (keyTxt ? '<br>Your PRO key: <b style="color:#00E5FF">'+keyTxt+'</b><br><span style="font-size:12px;color:#8fb4d4">Enter this key in the app → Settings → "Activate PRO".</span>' : '');
           show(step3);
         }
       }catch(e){}
