@@ -29,6 +29,11 @@ input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid 
 input:focus,textarea:focus{outline:none;border-color:var(--c)}
 .paybox{font-size:13px;color:#cfe6f7}
 .paybox b{color:var(--c)}
+.payacct{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.payacct div{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(3,10,26,.6)}
+.payacct span{display:block;font-size:11px;color:var(--muted)}
+.payacct b{font-size:14px}
+.paymethods{margin-top:10px;font-size:12.5px;color:#cfe6f7;letter-spacing:.3px}
 .step{display:none}
 .step.on{display:block}
 .msg{font-size:12.5px;color:var(--c);margin-top:10px;min-height:18px}
@@ -66,8 +71,14 @@ a{color:var(--c)}
     <h2>2 · Pay</h2>
     <div class="paybox">
       <p>Plan: <b id="planTxt">—</b> · Price: <b id="priceTxt">—</b></p>
-      <p style="margin-top:8px">Send the amount to <b>JazzCash / Easypaisa</b> and message us on WhatsApp with your payment proof:</p>
-      <p style="margin-top:6px"><a href="https://wa.me/923144005234" target="_blank" rel="noopener">WhatsApp +92 314 4005234</a></p>
+      <p style="margin-top:10px">Send the amount to this account — you can use any of these apps:</p>
+      <div class="payacct">
+        <div><span>Account name</span><b>Abdul Ahad</b></div>
+        <div><span>Number</span><b dir="ltr">0321 2509343</b></div>
+      </div>
+      <div class="paymethods">Sadapay · EasyPaisa · JazzCash · UPaisa · NayaPay</div>
+      <p class="hint" style="margin-top:6px">Sadapay is preferred. After sending, upload the screenshot + Txn ID below.</p>
+      <p style="margin-top:8px"><a href="https://wa.me/923144005234" target="_blank" rel="noopener">WhatsApp +92 314 4005234</a></p>
     </div>
 
     <label for="refCode">Promo / referral code (optional)</label>
