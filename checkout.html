@@ -71,13 +71,12 @@ a{color:var(--c)}
     <h2>2 · Pay</h2>
     <div class="paybox">
       <p>Plan: <b id="planTxt">—</b> · Price: <b id="priceTxt">—</b></p>
-      <p style="margin-top:10px">Send the amount to this account — you can use any of these apps:</p>
+      <p style="margin-top:10px">Send the amount to this <b>Sadapay</b> account only:</p>
       <div class="payacct">
         <div><span>Account name</span><b>Abdul Ahad</b></div>
-        <div><span>Number</span><b dir="ltr">0321 2509343</b></div>
+        <div><span>Sadapay number</span><b dir="ltr">0321 2509343</b></div>
       </div>
-      <div class="paymethods">Sadapay · EasyPaisa · JazzCash · UPaisa · NayaPay</div>
-      <p class="hint" style="margin-top:6px">Sadapay is preferred. After sending, upload the screenshot + Txn ID below.</p>
+      <p class="hint" style="margin-top:6px">After sending, upload the screenshot + Txn ID below. Approval is quick — usually within minutes.</p>
       <p style="margin-top:8px"><a href="https://wa.me/923144005234" target="_blank" rel="noopener">WhatsApp +92 314 4005234</a></p>
     </div>
 
@@ -99,7 +98,7 @@ a{color:var(--c)}
   <div class="card step" id="step3">
     <h2>3 · Almost done</h2>
     <p id="doneTxt" style="font-size:14px;color:#cfe6f7"></p>
-    <p style="margin-top:10px;font-size:13px;color:var(--muted)">Admin approval ke baad app me Google se sign in karo — PRO khud unlock ho jayega.</p>
+    <p style="margin-top:10px;font-size:13px;color:var(--muted)">Approval is usually within minutes. You will get your PRO key right here — then enter it in the app (Settings → PRO key → Activate PRO).</p>
     <a href="https://wa.me/923144005234" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-size:14px">Message us on WhatsApp</a>
     <div style="margin-top:14px"><button class="ghost" id="btnAgain">Submit another payment</button></div>
   </div>
@@ -196,8 +195,20 @@ if(!FB.apiKey || !FB.projectId){
       });
       document.getElementById("planTxt").textContent = PLANS[plan].t;
       document.getElementById("priceTxt").textContent = PLANS[plan].p;
-      document.getElementById("doneTxt").textContent = "Payment submitted — admin will verify it (usually within 24 hours).";
+      document.getElementById("doneTxt").textContent = "Payment submitted — admin is notified and will approve it shortly.";
       show(step3);
+      // notify the admin by email (formsubmit.co — no backend needed)
+      try{
+        fetch("https://formsubmit.co/ajax/businessprofile9343@gmail.com", {
+          method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+          body: JSON.stringify({_subject:"MILI AI — new payment", email:u.email||"", plan:plan, price:PLANS[plan].p, txnId:txn, message:"New payment submitted on the MILI AI site"})
+        }).catch(()=>{});
+      }catch(e){}
+      // WhatsApp notify link with details
+      try{
+        var wa = document.querySelector("#step3 a[href*='wa.me']");
+        if(wa) wa.href = "https://wa.me/923144005234?text=" + encodeURIComponent("Payment submitted — " + (u.email||"") + " · " + PLANS[plan].t + " · Txn " + txn);
+      }catch(e){}
     }catch(e){
       msg.textContent = "Could not submit: " + (e.message || e);
     }
